@@ -1,4 +1,4 @@
-const firebaseConfig = {
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyDix9XfEnaFf967SCFNc6KbSnxm11a4Dpc",
   authDomain: "nikefamilymall.firebaseapp.com",
   projectId: "nikefamilymall",
