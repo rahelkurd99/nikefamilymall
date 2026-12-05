@@ -4,7 +4,8 @@ service cloud.firestore {
 
     // ONLY PLACE TO EDIT: put your admin email here (the account you made in Firebase > Authentication > Users)
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == 'PUT_YOUR_ADMIN_EMAIL_HERE';
+      return request.auth != null && request.auth.token.email == '
+rahel@nikefamilymall.com';
     }
     function signedIn() { return request.auth != null; }
 
