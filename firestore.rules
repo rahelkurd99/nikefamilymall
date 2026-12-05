@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ONLY PLACE TO EDIT: put your admin email here (the account you made in Firebase > Authentication > Users)
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'PUT_YOUR_ADMIN_EMAIL_HERE';
+    }
+    function signedIn() { return request.auth != null; }
+
+    // products + settings: everyone reads, only the admin writes
+    match /products/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // customer profile: each user writes + reads only their own; the admin reads all
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'customer'
+        && request.resource.data.keys().hasOnly(['uid','name','email','phone','address','photo','role','ts']);
+      allow delete: if isAdmin();
+    }
+
+    // orders: any signed-in customer with a VERIFIED email creates their own; reads only their own; the admin reads all and changes the status
+    match /orders/{id} {
+      allow create: if signedIn() && request.auth.token.email_verified == true
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['userId','name','email','phone','note','items','total','coupon','percent','status','ts']);
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // coupons: only the admin creates / changes; each customer reads only their own
+    match /coupons/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+  }
+}
