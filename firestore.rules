@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ONLY PLACE TO EDIT: put your admin email here. The admin must sign in with email + password.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'PUT_YOUR_ADMIN_EMAIL_HERE'
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function signedIn() { return request.auth != null; }
+
+    // everyone can read the shop; only the admin can change it
+    match /products/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // a customer profile: the customer writes their own, the admin reads all of them
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','email','photo','ts']);
+      allow delete: if isAdmin();
+    }
+
+    // orders: a signed-in customer creates orders for themselves and reads only their own; the admin sees and updates all
+    match /orders/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.keys().hasOnly(['uid','name','email','phone','note','items','total','coupon','percent','status','ts']);
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // coupons: ONLY the admin creates / changes them; each customer reads only their own
+    match /coupons/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+  }
+}
