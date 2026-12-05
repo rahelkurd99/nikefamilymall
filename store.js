@@ -1,3 +1,7 @@
+* WhatsApp auto messages (per language) */
+Object.assign(T.ku,{waHi:'سڵاو، دەمەوێت ئۆردەر بکەم یان زانیاری زیاترم دەوێت.',waAsk:'سڵاو، زانیاری زیاترم دەربارەی ئەم بەرهەمە دەوێت:',waAskBtn:'پرسیار دەربارەی ئەم بەرهەمە'});
+Object.assign(T.en,{waHi:'Hello, I would like to place an order or get more information.',waAsk:'Hello, I would like more information about this product:',waAskBtn:'Ask about this product'});
+Object.assign(T.ar,{waHi:'مرحبا، أريد تقديم طلب أو الحصول على مزيد من المعلومات.',waAsk:'مرحبا، أريد معلومات أكثر عن هذا المنتج:',waAskBtn:'اسأل عن هذا المنتج'});
 /* store.js - the customer page */
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
@@ -13,7 +17,7 @@ function render(){
   $('mapL').href=S.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.addr);
   $('callL').href=S.phone?'tel:'+S.phone:wa;
   [['igL',S.ig],['fbL',S.fb]].forEach(([i,u])=>{$(i).href=u||'#';$(i).style.display=u?'':'none'});
-  document.querySelectorAll('.waL').forEach(a=>a.href=wa);
+  document.querySelectorAll('.waL').forEach(a=>a.href=wa+'?text='+encodeURIComponent(t('waHi')));
   const CI={...DEFIMG};Object.entries(S.catImg||{}).forEach(([k,v])=>{if(v)CI[k]=v});
   $('tiles').innerHTML=CATS.map(c=>{const im=CI[c],n=P.filter(p=>p.cat===c).length;return`<button class="cat" data-c="${c}" data-go="1"><span class="circ" ${im?`style="background-image:url(${im})"`:''}>${im?'':'<span class="lg"></span>'}</span><b>${t(c)}</b><small>${n} ${t('items')}</small></button>`}).join('');
   const hi=$('heroImg');if(hi){hi.style.backgroundImage=CI.hero?`url(${CI.hero})`:'';hi.classList.toggle('has',!!CI.hero)}
@@ -51,7 +55,8 @@ function openP(id,keep){
    <p style="margin-top:12px"><b>${t('qty')}</b></p>
    <div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div>
    <p id="warn" style="color:#d62828;min-height:1.5em;margin-top:8px"></p>
-   <button class="btn" id="addBtn">${t('add')} · ${fmt(cur.price*sel.qty)}</button></div>`;
+   <button class="btn" id="addBtn">${t('add')} · ${fmt(cur.price*sel.qty)}</button>
+   <a class="btn alt" style="text-align:center;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(t('waAsk')+'\n'+pname(cur))}">💬 ${t('waAskBtn')}</a></div>`;
   fillLogos();$('modal').classList.add('open');
 }
 function drawCart(){
