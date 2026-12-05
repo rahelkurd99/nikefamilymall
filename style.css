@@ -329,3 +329,21 @@ html[lang=ar]{--body:"Cairo","Vazirmatn",sans-serif;--head:"Cairo","Reem Kufi",s
   .box .body>.x{position:fixed;inset-block-start:22px;inset-inline-end:24px;z-index:3}
   .card .info>div:first-child{font-size:.92rem}
 }
+/* ===== v8: چارەسەری بۆشایی لای ڕاست/چەپ لە مۆبایل ===== */
+html{overflow-x:hidden;max-width:100%}
+body{overflow-x:clip;max-width:100vw;position:relative}
+img,svg,iframe,video{max-width:100%}
+
+@media(max-width:640px){
+  header{padding:10px 4vw;gap:8px}
+  .logo{font-size:1.05rem;gap:6px;min-width:0}
+  .logo .lg{width:34px;height:34px}
+  .tools{gap:6px;flex-wrap:wrap;min-width:0}
+  .lang button{padding:5px 9px;font-size:.85rem}
+  .cartbtn{padding:6px 10px;font-size:.9rem}
+  .hero,.sec{padding-inline:4vw}
+  .offer{margin-inline:4vw}
+  .hero-text{padding:28px 5vw}
+  .hero .wm,.hero-img .wm{max-width:60%}
+  footer{padding-inline:4vw}
+}
