@@ -17,6 +17,7 @@ Object.assign(T.en,{typesL:'Sport type / use (for the Men, Women, Kids and Shoes
 Object.assign(T.ar,{typesL:'النوع الرياضي / الاستخدام (لأقسام الرجال والنساء والأطفال والأحذية)',typesHint:'الأحذية: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. الملابس: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
 const TYPE_KEYS=['running','training','casual','lifestyle','basketball','tennis','football','sportswear','swimming'];
 let qg='all',lq='',lf='all',lg='all',pcols=[],mixV=['black','white',''];
+const tmHtml=p=>`🕒 ${t('addedAt')}: ${p.ts?fdt(p.ts):'—'}${p.upd&&Math.abs(p.upd-(p.ts||0))>60000?` · ✏️ ${t('updAt')}: ${fdt(p.upd)}`:''}`;
 const agk=p=>{const g=['men','women','kids'].filter(x=>catsOf(p).includes(x));return g.length===1?g[0]:(g.length>1?'uni':'')};
 const MIXES=['black+white','white+black','black+red','black+orange','black+grey','black+yellow','black+pink','black+blue','black+green','white+red','white+blue','white+navy','white+grey','white+green','white+pink','navy+red','navy+orange','grey+white'];
 /* color board: pick ready-made colors, any custom color, or mixes (half/half) */
@@ -42,7 +43,7 @@ function listRows(){
   const L=list.filter(p=>(!q||[p.code,p.n.ku,p.n.en,p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
   const c=$('lcnt');if(c)c.textContent=L.length===list.length?list.length:L.length+' / '+list.length;
   document.querySelectorAll('[data-lf]').forEach(b=>b.classList.toggle('on',b.dataset.lf===lf));document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===lg));
-  return L.length?L.map(p=>`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${p.price?fmt(p.price):'—'}</small></div></div>
+  return L.length?L.map(p=>`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small class="tm" data-tm="${esc(p.id)}">${tmHtml(p)}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${p.price?fmt(p.price):'—'}</small></div></div>
    <div class="stk"><label class="sk ${stCls(p)}"><small>${t('stock')}</small><input type="number" min="0" step="1" data-qtyset="${esc(p.id)}" value="${p.qty===undefined||p.qty===null||p.qty===''?'':p.qty}" placeholder="—"></label>
    <div><button class="pill" data-edit="${esc(p.id)}">${t('edit')}</button><button class="pill" data-del="${esc(p.id)}">${t('del')}</button></div></div></div>`).join(''):`<p class="msg">${t('qNone')}</p>`;
 }
@@ -101,7 +102,7 @@ function ordersCount(){const n=orders.filter(o=>o.status==='pending').length,c=$
 
 const prevHtml=()=>imgs.map((s,i)=>`<div class="pv"><div class="thumb" style="background-image:url(${s})"></div><button class="x" data-rmimg="${i}" aria-label="remove">×</button>${i?'':'<small>★</small>'}</div>`).join('');
 function form(p){
-  return`<div class="panel"><h2>${p?t('editP'):t('addP')}</h2><small>${t('optHint')}</small>
+  return`<div class="panel"><h2>${p?t('editP'):t('addP')}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
    <div class="quick"><label>⚡ ${t('quick')}</label>
    <div class="qg">${[['all','qAll'],['shoes','qShoes'],['clothes','qClothes'],['acc','qAcc']].map(([g,k])=>`<button type="button" class="chip ${g===qg?'on':''}" data-qg="${g}">${t(k)}</button>`).join('')}</div>
    <input id="cs" placeholder="${t('quickPh')}" autocomplete="off"><div class="cres" id="cres"></div><small>${t('qHint')}</small></div>
@@ -212,7 +213,7 @@ document.addEventListener('change',async e=>{
   try{
   if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
   if(e.target.dataset&&e.target.dataset.qtyset){const p=list.find(x=>x.id===e.target.dataset.qtyset),val=e.target.value.trim();
-    if(p){p.qty=val===''?null:Math.max(0,Math.floor(+val||0));await DB.saveProduct(p);e.target.closest('.sk').className='sk '+stCls(p);e.target.value=p.qty===null?'':p.qty}}
+    if(p){p.qty=val===''?null:Math.max(0,Math.floor(+val||0));await DB.saveProduct(p);e.target.closest('.sk').className='sk '+stCls(p);const tm=document.querySelector('[data-tm="'+p.id+'"]');if(tm)tm.textContent=tmHtml(p);e.target.value=p.qty===null?'':p.qty}}
   if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
   if(e.target.dataset&&e.target.dataset.cat&&e.target.files[0]){S.catImg={...(S.catImg||{}),[e.target.dataset.cat]:await readImg(e.target.files[0],e.target.dataset.cat==='hero'?1000:520)};await DB.saveSettings({catImg:S.catImg});panel();$('catMsg').textContent=t('saved')}
   if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';$('imgInfo').textContent=t('imgWork');for(const f of fs)imgs.push(await readImg(f));await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}
@@ -226,3 +227,4 @@ DB.onAdmin((isAdm,u)=>{
   if(!isAdm&&unsub){unsub();unsub=null;orders=[]}
   render();
 });
+startClock();
