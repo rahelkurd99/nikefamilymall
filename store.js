@@ -55,6 +55,7 @@ function render(){
   const q=$('q').value.trim().toLowerCase(),isG=GENS.includes(cat),gsel=isG?'all':gen;
   const base=P.filter(p=>(cat==='all'||pcats(p).includes(cat)||(cat==='sale'&&pct(p))||(cat==='new'&&isNew(p)))&&(!q||Object.values(p.n).join(' ').toLowerCase().includes(q)));
   const byGen=base.filter(p=>gsel==='all'||pgens(p).includes(gsel)),list=byGen.filter(p=>sub==='all'||ptypes(p).includes(sub));
+  if(cat==='all')list.sort((x,y)=>(y.ts||0)-(x.ts||0));   // "All": the newest product first, men / women mixed
   /* sub bar: who is it for (men / women / kids) + sport type */
   const tl=isG?TYPES_G:(cat==='shoes'?TYPES_S:null);let sb='';
   if(!isG)sb+=`<div class="subrow"><b>${t('genBy')}</b><div class="seg">${['all',...GENS].map(g=>`<button type="button" class="g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}<i>${g==='all'?base.length:base.filter(p=>pgens(p).includes(g)).length}</i></button>`).join('')}</div></div>`;
@@ -62,9 +63,9 @@ function render(){
   $('subbar').innerHTML=sb;
   const card=p=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
     <div class="info">${!isG&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${hasPrice(p)?`<span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
-    <div class="dots">${dots(p)}</div></div></button>`;
+    <div class="dots">${dots(p)}</div>${p.ts?`<small class="ago">🕒 ${ago(p.ts)}</small>`:''}</div></button>`;
   /* men and women products are shown in separate, clearly labelled groups */
-  const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&gsel==='all'&&groups.length>=2;
+  const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&cat!=='all'&&gsel==='all'&&groups.length>=2;
   $('grid').innerHTML=list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(card).join('')).join(''):list.map(card).join('')):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
   $('openAcct').hidden=!DB.live;$('openAcct').textContent=U?((U.displayName||U.email||'').split(' ')[0]||'👤'):t('signIn');
   $('couponBox').innerHTML=U?(myC.filter(c=>!c.used).map(c=>`<b>${esc(c.id)}</b><small>-${c.percent}% ${esc(c.note||'')}</small>`).join('')||`<small>${t('noCoupons')}</small>`):'';
@@ -85,6 +86,7 @@ function openP(id,keep){
    <button class="x" data-close="1" aria-label="close">×</button>
    <h2>${esc(pname(cur))}</h2>
     <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
+    ${cur.ts?`<p class="added">🕒 ${t('addedAt')}: <b>${fdt(cur.ts)}</b> · ${ago(cur.ts)}</p>`:''}
    <p>${hasPrice(cur)?`<span class="price">${fmt(cur.price)}</span>${cur.old>cur.price?`<span class="old">${fmt(cur.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</p>
    ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<p class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</p>`:''}
     ${cur.sizes&&cur.sizes.length?`<p style="margin-top:12px"><b>${t('size')}</b></p>
@@ -235,3 +237,4 @@ DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
 /* hidden way to the admin page: tap the logo in the footer 5 times (works on phones). If you rename admin.html, change it here too. */
 let tapN=0,tapT;
 document.addEventListener('click',e=>{if(e.target.closest('footer .logo')){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>tapN=0,1500);if(tapN>=5)location.href='admin.html'}});
+startClock();
