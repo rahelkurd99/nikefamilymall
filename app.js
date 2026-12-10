@@ -81,6 +81,26 @@ const CATS=['men','women','kids','shoes','acc'];
 const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let lang=store.get('nfm_lang','ku');
 const t=k=>T[lang][k]||k;
+/* ---------- time: everything is shown in Iraq time (Asia/Baghdad) ---------- */
+{const N={addedAt:['زیادکراوە لە','Added','أضيف في'],updAt:['دوایین دەستکاری','Last edited','آخر تعديل'],agoNow:['ئێستا','Just now','الآن'],agoM:['{n} خولەک لەمەوپێش','{n} min ago','قبل {n} دقيقة'],agoH:['{n} کاتژمێر لەمەوپێش','{n} h ago','قبل {n} ساعة'],agoD:['{n} ڕۆژ لەمەوپێش','{n} days ago','قبل {n} يوم'],tzNote:['کاتی عێراق','Iraq time','توقيت العراق']};
+ for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
+const TZ='Asia/Baghdad';
+const _loc=()=>{let w={ku:'ckb',ar:'ar',en:'en-GB'}[lang]||'en-GB';try{if(!Intl.DateTimeFormat.supportedLocalesOf([w]).length)w=lang==='ku'?'ar':'en-GB'}catch(e){w='en-GB'}return w+'-u-nu-latn'};
+const _dt=(ts,o)=>{try{return new Intl.DateTimeFormat(_loc(),Object.assign({timeZone:TZ},o)).format(ts)}catch(e){return new Date(ts).toLocaleString()}};
+/* Kurdish (Sorani) month / day names are built by hand, so they show correctly on every browser */
+const KM=['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەممووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
+const _parts=ts=>{const p={};try{new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(ts).forEach(x=>p[x.type]=x.value)}catch(e){const d=new Date(ts);p.year=d.getFullYear();p.month=d.getMonth()+1;p.day=d.getDate()}return p};
+const fdate=ts=>{if(lang==='ku'){const p=_parts(ts);return p.day+' '+KM[p.month-1]+' '+p.year}return _dt(ts,{day:'numeric',month:'short',year:'numeric'})};
+const fshort=ts=>{if(lang==='ku'){const p=_parts(ts);return p.day+' '+KM[p.month-1]}return _dt(ts,{weekday:'short',day:'numeric',month:'short'})};
+const ftime=ts=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ts)}catch(e){return new Date(ts).toTimeString().slice(0,5)}};
+const fdt=ts=>ts?fdate(ts)+' · '+ftime(ts):'';
+function ago(ts){if(!ts)return'';const s=Math.max(0,(Date.now()-ts)/1000),f=(k,n)=>t(k).replace('{n}',n);return s<60?t('agoNow'):s<3600?f('agoM',Math.floor(s/60)):s<86400?f('agoH',Math.floor(s/3600)):s<2592000?f('agoD',Math.floor(s/86400)):fdate(ts)}
+/* the Nike-style clock in the header (shop + admin) */
+function startClock(){const el=document.getElementById('nclock');if(!el)return;const tt=el.querySelector('.t'),dd=el.querySelector('.d');el.title=t('tzNote');
+  let fm;try{fm=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})}catch(e){fm=null}
+  const tick=()=>{const n=Date.now();let h,m,s;if(fm){const p={};fm.formatToParts(n).forEach(x=>p[x.type]=x.value);h=p.hour;m=p.minute;s=+p.second}else{const d=new Date(n);h=String(d.getHours()).padStart(2,'0');m=String(d.getMinutes()).padStart(2,'0');s=d.getSeconds()}
+    tt.innerHTML=h+'<i>:</i>'+m;el.style.setProperty('--s',(s/60*100).toFixed(1)+'%');dd.textContent=fshort(n);el.title=t('tzNote')};
+  tick();setInterval(tick,1000)}
 /* sport types (sections inside Men / Women / Kids and inside Shoes) + labels */
 {const N={training:['ڕاهێنان','Training','تدريب'],running:['ڕاکردن','Running','جري'],football:['تۆپی پێ','Football','كرة القدم'],basketball:['باسکێتبۆڵ','Basketball','كرة السلة'],tennis:['تێنیس','Tennis','تنس'],sportswear:['جلی وەرزشی','Sportswear','ملابس رياضية'],casual:['ڕۆژانە','Casual','كاجوال'],swimming:['مەلە','Swimming','سباحة'],lifestyle:['لایف ستایل','Lifestyle','لايف ستايل'],alltypes:['هەموو جۆرەکان','All types','كل الأنواع'],typeBy:['بەپێی جۆر','By type','حسب النوع'],genBy:['بۆ کێ؟','For','لمن؟'],uni:['یونیسێکس','Unisex','للجنسين'],other:['جۆرەکانی تر','Other','أخرى']};
  for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
@@ -117,7 +137,7 @@ const DB={
  async products(){
   if(LIVE){const s=await fdb.collection('products').get();return s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.ts||0)-(a.ts||0))}
   let p=store.get('nfm2_products',null);if(!p){p=SEED;store.set('nfm2_products',p)}return p},
- async saveProduct(p){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();
+ async saveProduct(p){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();p.upd=Date.now();
   if(LIVE){const d={...p};delete d.id;await fdb.collection('products').doc(p.id).set(d);return}
   const L=await this.products(),i=L.findIndex(x=>x.id===p.id);i<0?L.unshift(p):L[i]=p;store.set('nfm2_products',L)},
  async delProduct(id){if(LIVE){await fdb.collection('products').doc(id).delete();return}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
