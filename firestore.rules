@@ -5,7 +5,7 @@ service cloud.firestore {
     // ============ THE ONLY PLACE TO EDIT ============
     // Put the OWNER's e-mail here (lower-case). The owner has full control and gives roles to everybody else.
     // Use the same account you already made in Firebase > Authentication > Users.
-    function ownerEmail() { return 'rahel@nikefamilymall.com; }
+    function ownerEmail() { return 'rahelrebaz47@gmail.com'; }
     function isOwner() {
       return request.auth != null && request.auth.token.email == ownerEmail();
     }
