@@ -1,163 +1,228 @@
-/* app.js - shared by store + admin: texts (3 languages), data layer (Firebase or demo), helpers */
-const D={ // key:[Kurdish, English, Arabic]
-store:['نایک فامیلی مۆڵ','Nike Family Mall','نايك فاميلي مول'],
-all:['هەموو','All','الكل'],men:['پیاوان','Men','رجال'],women:['ژنان','Women','نساء'],kids:['منداڵان','Kids','أطفال'],shoes:['پێڵاو','Shoes','أحذية'],acc:['ئەکسسوار','Accessories','إكسسوارات'],sale:['داشکاندن','Sale','تخفيضات'],
-search:['گەڕان بۆ بەرهەم...','Search products...','ابحث عن منتج...'],
-heroT:['جلوبەرگی نوێ، هەموو خێزانەکەت','New styles for the whole family','أحدث الأزياء لكل العائلة'],
-heroS:['باشترین جۆر و نرخ بۆ پیاو، ژن و منداڵ','Quality clothing and shoes for men, women and kids','ملابس وأحذية عالية الجودة للرجال والنساء والأطفال'],
-shop:['بڕۆ بۆ بەرهەمەکان','Shop now','تسوق الآن'],
-nHome:['سەرەتا','Home','الرئيسية'],nShop:['بەرهەمەکان','Shop','المنتجات'],nOffer:['ئۆفەر','Offer','العرض'],nWhy:['بۆچی ئێمە','Why us','لماذا نحن'],nLoc:['ناونیشان','Location','الموقع'],
-add:['زیادکردن بۆ سەبەتە','Add to cart','أضف إلى السلة'],cart:['سەبەتە','Cart','السلة'],empty:['سەبەتەکەت بەتاڵە','Your cart is empty','سلتك فارغة'],total:['کۆی گشتی','Total','المجموع'],
-order:['داواکردن بە واتساپ','Order on WhatsApp','اطلب عبر واتساب'],qty:['ژمارە','Quantity','الكمية'],size:['قیاس','Size','المقاس'],color:['ڕەنگ','Color','اللون'],
-pick:['تکایە قیاس و ڕەنگ هەڵبژێرە','Please choose a size and a color','يرجى اختيار المقاس واللون'],none:['هیچ بەرهەمێک نەدۆزرایەوە','No products found','لا توجد منتجات'],
-contact:['پەیوەندی','Contact','تواصل معنا'],addr:['ناونیشان','Address','العنوان'],hours:['کاتی کارکردن','Opening hours','ساعات العمل'],
-floor:['فامیلی مۆڵ، نهۆمی دووەم','Family Mall, 2nd Floor','فاميلي مول، الطابق الثاني'],
-black:['ڕەش','Black','أسود'],white:['سپی','White','أبيض'],red:['سوور','Red','أحمر'],blue:['شین','Blue','أزرق'],green:['سەوز','Green','أخضر'],grey:['خۆڵەمێشی','Grey','رمادي'],beige:['کرێمی','Beige','بيج'],navy:['شینی تۆخ','Navy','كحلي'],
-ann:['🎁 یەکەم سەردان: ٪١٠ داشکاندن + قاوەیەکی خۆڕایی!','🎁 First visit: 10% off + a free coffee!','🎁 أول زيارة: خصم ١٠٪ + قهوة مجانية!'],
-offerT:['یەکەم جارتە سەردانمان دەکەیت؟','Visiting us for the first time?','أول مرة تزورنا؟'],
-offerS:['٪١٠ داشکاندن + قاوەیەکی خۆڕایی','10% off + a free coffee','خصم ١٠٪ + قهوة مجانية'],
-offerD:['کۆپۆنەکەت لێرە وەربگرە و کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Get your coupon here and show it to our staff when you visit the store.','احصل على قسيمتك هنا وأظهرها لموظفينا عند زيارة المتجر.'],
-getC:['کۆپۆنەکەم وەربگرە','Get my coupon','احصل على قسيمتي'],yourC:['کۆپۆنی تۆ','Your coupon','قسيمتك'],coffee:['قاوەیەک لەسەر ئێمە ☕','A coffee on us ☕','قهوة على حسابنا ☕'],
-catsT:['بەپێی جۆر بگەڕێ','Browse by category','تصفح حسب الفئة'],shopT:['بەرهەمەکانمان','Our products','منتجاتنا'],whyT:['بۆچی نایک فامیلی مۆڵ؟','Why Nike Family Mall?','لماذا نايك فاميلي مول؟'],
-w1T:['جۆری باش','Quality you can trust','جودة موثوقة'],w1D:['جل و پێڵاوی بە کوالیتی','Well-made clothes and shoes','ملابس وأحذية متقنة الصنع'],
-w2T:['نرخی گونجاو','Fair prices','أسعار مناسبة'],w2D:['نرخی باش و داشکاندنی بەردەوام','Great prices and regular discounts','أسعار رائعة وخصومات مستمرة'],
-w3T:['بۆ هەموو خێزان','For the whole family','لكل العائلة'],w3D:['پیاو، ژن و منداڵ لە یەک شوێن','Men, women and kids in one place','رجال ونساء وأطفال في مكان واحد'],
-w4T:['داواکردنی ئاسان','Easy ordering','طلب سهل'],w4D:['لە ڕێگەی واتساپەوە داوا بکە','Order through WhatsApp','اطلب عبر واتساب'],
-locT:['سەردانمان بکە','Visit us','زرنا'],dirs:['ڕێنمایی بۆ دووکان','Get directions','احصل على الاتجاهات'],call:['پەیوەندی','Call us','اتصل بنا'],follow:['شوێنمان بکەوە','Follow us','تابعنا'],
-welcome:['بەخێربێیت بۆ نایک فامیلی مۆڵ','Welcome to Nike Family Mall','أهلاً بك في نايك فاميلي مول'],enter:['بچۆ ژوورەوە','Enter','ادخل'],song:['گۆرانی ئەمڕۆ','Song of the day','أغنية اليوم'],
-/* admin */
-admin:['بەڕێوەبردن','Admin','لوحة الإدارة'],login:['چوونەژوورەوە','Log in','تسجيل الدخول'],email:['ئیمەیڵ','Email','البريد الإلكتروني'],pass:['وشەی نهێنی','Password','كلمة المرور'],
-wrong:['زانیارییەکان هەڵەن','Wrong login details','بيانات الدخول خاطئة'],logout:['چوونەدەرەوە','Log out','تسجيل الخروج'],
-addP:['زیادکردنی بەرهەم','Add product','إضافة منتج'],editP:['دەستکاریکردنی بەرهەم','Edit product','تعديل المنتج'],
-nKu:['ناو بە کوردی','Name in Kurdish','الاسم بالكردية'],nEn:['ناو بە ئینگلیزی','Name in English','الاسم بالإنجليزية'],nAr:['ناو بە عەرەبی','Name in Arabic','الاسم بالعربية'],cat:['جۆر','Category','الفئة'],
-price:['نرخ ($)','Price ($)','السعر ($)'],old:['نرخی پێشوو ($) - ئارەزووییە','Old price ($) - optional','السعر السابق ($) - اختياري'],
-sizes:['قیاسەکان (بە کۆما جیا بکەرەوە)','Sizes (separate with commas)','المقاسات (افصل بينها بفواصل)'],colors:['ڕەنگەکان','Colors','الألوان'],img:['وێنە','Photo','الصورة'],
-save:['پاشەکەوتکردن','Save','حفظ'],cancel:['هەڵوەشاندنەوە','Cancel','إلغاء'],del:['سڕینەوە','Delete','حذف'],edit:['دەستکاری','Edit','تعديل'],sure:['دڵنیای لە سڕینەوە؟','Delete this product?','هل تريد حذف هذا المنتج؟'],
-list:['بەرهەمەکان','Products','المنتجات'],set:['ڕێکخستنەکان','Settings','الإعدادات'],wa:['ژمارەی واتساپ (بە کۆدی وڵات، بێ +)','WhatsApp number (with country code, no +)','رقم واتساب (مع رمز الدولة بدون +)'],
-ig:['لینکی ئینستاگرام','Instagram link','رابط إنستغرام'],fb:['لینکی فەیسبووک','Facebook link','رابط فيسبوك'],phone:['ژمارەی تەلەفۆن','Phone number','رقم الهاتف'],map:['لینکی گووگڵ ماپ (ئارەزووییە)','Google Maps link (optional)','رابط خرائط جوجل (اختياري)'],
-yt:['لینکی یوتووب بۆ گۆرانی ئەمڕۆ','YouTube link for today\'s song','رابط يوتيوب لأغنية اليوم'],saved:['پاشەکەوت کرا','Saved','تم الحفظ'],
-exp:['هەڵگرتنی پشتگیری','Download backup','تنزيل نسخة احتياطية'],imp:['هێنانەوەی پشتگیری','Restore backup','استعادة نسخة احتياطية'],newPass:['وشەی نهێنی نوێ (دۆخی تاقیکردنەوە)','New password (demo mode)','كلمة مرور جديدة (وضع تجريبي)'],
-back:['گەڕانەوە بۆ دووکان','Back to store','العودة إلى المتجر'],coupons:['کۆپۆنەکان','Coupons','القسائم'],used:['بەکارهات','Used','تم الاستخدام'],
-demo:['دۆخی تاقیکردنەوە: داتا تەنها لە ناو ئەم وێبگەڕەدایە. Firebase ڕێکبخە.','Demo mode: data stays in this browser only. Set up Firebase.','وضع تجريبي: البيانات تبقى في هذا المتصفح فقط. قم بإعداد Firebase.'],
-fill:['تکایە هەموو خانەکان پڕ بکەرەوە','Please fill in all fields','يرجى ملء جميع الحقول']
-};
-const D2={
-new:['نوێ','New','جديد'],signIn:['چوونەژوورەوە','Sign in','تسجيل الدخول'],
-signInTitle:['بچۆ ژوورەوە بۆ ئەوەی داواکاری بکەیت','Sign in to place orders','سجّل الدخول لإتمام الطلبات'],
-loginHint:['بە Google، Facebook یان Apple بچۆ ژوورەوە.','Sign in with Google, Facebook or Apple.','سجّل الدخول عبر Google أو Facebook أو Apple.'],
-myOrders:['داواکارییەکانم','My orders','طلباتي'],myCoupons:['کۆپۆنەکانم','My coupons','قسائمي'],
-noOrders:['هێشتا داواکاریت نییە','No orders yet','لا توجد طلبات بعد'],
-noCoupons:['هێشتا کۆپۆنت نییە. دووکان بۆت دروست دەکات.','No coupon yet. The store will add one for you.','لا توجد قسيمة بعد. سيضيفها المتجر لك.'],
-place:['ناردنی داواکاری','Place order','إرسال الطلب'],phoneL:['ژمارەی مۆبایل','Mobile number','رقم الهاتف المحمول'],noteL:['ناونیشان / تێبینی','Address / note','العنوان / ملاحظة'],
-noneOpt:['بێ کۆپۆن','No coupon','بدون قسيمة'],needPhone:['ژمارەی مۆبایل بنووسە','Enter your mobile number','أدخل رقم هاتفك'],
-orderOk:['داواکارییەکەت نێردرا ✓ زوو پەیوەندیت پێوە دەکەین.','Your order was sent ✓ We will contact you soon.','تم إرسال طلبك ✓ سنتواصل معك قريباً.'],
-discount:['داشکاندن','Discount','الخصم'],
-s_pending:['چاوەڕوانە','Pending','قيد الانتظار'],s_approved:['پەسەندکرا','Approved','تمت الموافقة'],s_completed:['تەواوبوو','Completed','مكتمل'],s_cancelled:['هەڵوەشێنرایەوە','Cancelled','ملغى'],
-verifyNeed:['تکایە ئیمەیڵەکەت پشتڕاست بکەرەوە (لینکێکمان بۆ ناردووی). دواتر دووبارە داواکاری بنێرە.','Please verify your email (we sent you a link), then place your order again.','يرجى تأكيد بريدك الإلكتروني (أرسلنا لك رابطاً) ثم أعد إرسال الطلب.'],
-verifySent:['لینکی پشتڕاستکردنەوە نێردرا. سەیری ئیمەیڵەکەت بکە (Spam یش).','Verification link sent. Check your email (and spam).','تم إرسال رابط التأكيد. تحقق من بريدك (والرسائل غير المرغوبة).'],
-resend:['دووبارە ناردنی لینک','Resend link','إعادة إرسال الرابط'],forgot:['وشەی نهێنیم لەبیرچووە','Forgot password?','نسيت كلمة المرور؟'],
-resetSent:['لینکی گۆڕینی وشەی نهێنی نێردرا بۆ ئیمەیڵەکەت.','A password reset link was sent to your email.','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.'],enterEmail:['سەرەتا ئیمەیڵەکەت بنووسە','Enter your email first','أدخل بريدك الإلكتروني أولاً'],
-catPhotos:['وێنەکانی ماڵپەڕ (سەرەتا، ئۆفەر، جۆرەکان)','Site photos (hero, offers, categories)','صور الموقع (الواجهة، العروض، الفئات)'],
-hero:['وێنەی سەرەتا','Hero photo','صورة الواجهة'],p1:['وێنەی بانەری ئۆفەر','Offer banner','صورة بنر العرض'],p2:['وێنەی بانەری نوێ','New arrivals banner','صورة بنر الجديد'],
-items:['بەرهەم','items','منتج'],viewAll:['هەمووی ببینە','View all','عرض الكل'],
-upTo:['تا {n}٪ داشکاندن','Up to {n}% off','خصم يصل إلى {n}٪'],promoSale:['ئۆفەری تایبەت','Special offer','عرض خاص'],newArr:['تازە گەیشتووە','New arrivals','وصل حديثاً'],discover:['نوێترین بەرهەمەکان ببینە','Discover the latest','اكتشف الجديد'],
-signUp:['خۆتۆمارکردن','Sign up','إنشاء حساب'],nameL:['ناو','Name','الاسم'],
-errEmail:['ئەم ئیمەیڵە پێشتر بەکارهاتووە','This email is already used','هذا البريد مستخدم بالفعل'],errWeak:['وشەی نهێنی دەبێت ٦ پیت یان زیاتر بێت','Password must be at least 6 characters','يجب أن تكون كلمة المرور 6 أحرف على الأقل'],errCred:['ئیمەیڵ یان وشەی نهێنی هەڵەیە','Wrong email or password','البريد أو كلمة المرور غير صحيحة'],
-getC:['بچۆ ژوورەوە بۆ کۆپۆنەکەت','Sign in to see your coupon','سجّل الدخول لرؤية قسيمتك'],
-offerD:['بچۆ ژوورەوە و کۆپۆنی تایبەت بە خۆت لە هەژمارەکەتدا دەبینیت. کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Sign in and your personal coupon appears in your account. Show it to our staff when you visit the store.','سجّل الدخول لتظهر قسيمتك الشخصية في حسابك. أظهرها لموظفينا عند زيارة المتجر.'],
-orders:['داواکارییەکان','Orders','الطلبات'],noAccess:['ئەم هەژمارە ئادمین نییە. بە ئیمەیڵی ئادمین بچۆ ژوورەوە.','This account is not the admin. Log in with the admin email.','هذا الحساب ليس مشرفاً. سجّل الدخول ببريد المشرف.'],
-customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن','Discount %','نسبة الخصم %'],noteC:['تێبینی (بۆ نموونە: قاوەی خۆڕایی)','Note (e.g. free coffee)','ملاحظة (مثل قهوة مجانية)'],create:['دروستکردن','Create','إنشاء']
-};
-Object.assign(D,D2);
-const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
-const COLORS={black:'#111',white:'#fff',red:'#d62828',blue:'#1d6fe0',green:'#2a9d4b',grey:'#8d8d8d',beige:'#d8c3a5',navy:'#14213d'};
-const CATS=['men','women','kids','shoes','acc'];
-
-const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
-let lang=store.get('nfm_lang','ku');
-const t=k=>T[lang][k]||k;
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>'$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
-const pname=p=>p.n[lang]||p.n.en||p.n.ku;
-
-/* ----- our own emblem. Put your official logo file next to index.html as logo.png and it is used automatically ----- */
-let LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 41L32 14l18 27" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 48h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
-function fillLogos(){document.querySelectorAll('.lg').forEach(e=>{if(!e.firstChild)e.innerHTML=LOGO})}
-{const im=new Image();im.onload=()=>{LOGO='<img src="logo.png" alt="">';document.querySelectorAll('.lg').forEach(e=>e.innerHTML=LOGO)};im.src='logo.png'}
-
-/* ----- data layer: Firebase when configured, otherwise demo mode (localStorage) ----- */
-const CFG=window.FIREBASE_CONFIG||{},LIVE=!!(CFG.apiKey&&window.firebase);
-let fdb=null,fau=null;
-if(LIVE){firebase.initializeApp(CFG);fdb=firebase.firestore();if(firebase.auth)fau=firebase.auth()}
-const DEF={wa:'9647500000000',addr:'Erbil, Iraq',hours:'10:00 - 22:00',phone:'',ig:'',fb:'',map:'',yt:'',pass:'1234',catImg:{}};
-/* default photos (folder img/). Photos uploaded from the admin page replace these. */
-const DEFIMG={hero:'img/hero.jpg',p1:'img/p1.jpg',p2:'img/p2.jpg',men:'img/men.jpg',women:'img/women.jpg',kids:'img/kids.jpg',shoes:'img/shoes.jpg',acc:'img/acc.jpg'};
-const SEED=[
- {id:'1',ts:3,cat:'men',n:{ku:'تیشێرتی وەرزشی',en:'Sport T-shirt',ar:'تيشيرت رياضي'},price:18,old:25,sizes:['S','M','L','XL'],colors:['black','white'],img:''},
- {id:'2',ts:2,cat:'shoes',n:{ku:'پێڵاوی ڕاکردن',en:'Running shoes',ar:'حذاء جري'},price:65,old:0,sizes:['40','41','42','43','44'],colors:['white','red'],img:''},
- {id:'3',ts:1,cat:'kids',n:{ku:'کراسی منداڵان',en:'Kids hoodie',ar:'هودي أطفال'},price:22,old:0,sizes:['4','6','8','10'],colors:['blue','grey'],img:''}];
-const DB={
- live:LIVE,
- /* ---- products + settings (everyone can read, only the admin can write) ---- */
- async products(){
-  if(LIVE){const s=await fdb.collection('products').get();return s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.ts||0)-(a.ts||0))}
-  let p=store.get('nfm2_products',null);if(!p){p=SEED;store.set('nfm2_products',p)}return p},
- async saveProduct(p){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();
-  if(LIVE){const d={...p};delete d.id;await fdb.collection('products').doc(p.id).set(d);return}
-  const L=await this.products(),i=L.findIndex(x=>x.id===p.id);i<0?L.unshift(p):L[i]=p;store.set('nfm2_products',L)},
- async delProduct(id){if(LIVE){await fdb.collection('products').doc(id).delete();return}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
- async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
- async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
- /* ---- customer accounts (Google / Facebook / Apple) ---- */
- onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(cb)},
- async signUp(email,pass,x){
-  const u=(await fau.createUserWithEmailAndPassword(email,pass)).user;
-  if(x.name)await u.updateProfile({displayName:x.name});
-  try{await u.sendEmailVerification()}catch(e){}
-  await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now()});
-  return u},
- async resendVerify(){await fau.currentUser.sendEmailVerification()},
- async reset(email){await fau.sendPasswordResetEmail(email)},
- async signInEmail(email,pass){return (await fau.signInWithEmailAndPassword(email,pass)).user},
- async profile(uid){const d=await fdb.collection('users').doc(uid).get();return d.exists?d.data():{}},
- signOut(){return fau.signOut()},
- async placeOrder(o){return (await fdb.collection('orders').add(o)).id},
- async myOrders(uid){const s=await fdb.collection('orders').where('userId','==',uid).get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
- async myCoupons(uid){const s=await fdb.collection('coupons').where('uid','==',uid).get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
- /* ---- admin only ---- */
- async login(e,p){if(LIVE){try{await fau.signInWithEmailAndPassword(e,p);return true}catch(x){return false}}if(p===(await this.settings()).pass){sessionStorage.setItem('nfm_ok','1');return true}return false},
- async isAdmin(){try{await fdb.collection('users').limit(1).get();return true}catch(e){return false}},
- onAdmin(cb){if(!LIVE){cb(sessionStorage.getItem('nfm_ok')==='1',null);return}fau.onAuthStateChanged(async u=>cb(u?await this.isAdmin():false,u))},
- logout(){if(LIVE)return fau.signOut();sessionStorage.removeItem('nfm_ok')},
- watchOrders(cb){return fdb.collection('orders').orderBy('ts','desc').onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error(e))},
- async setStatus(o,st){await fdb.collection('orders').doc(o.id).update({status:st});if(o.coupon)await fdb.collection('coupons').doc(o.coupon).update({used:st==='approved'||st==='completed'}).catch(()=>{})},
- async users(){const s=await fdb.collection('users').get();return s.docs.map(d=>({id:d.id,...d.data()}))},
- async coupons(){const s=await fdb.collection('coupons').get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
- async createCoupon(c){const code='NFM-'+Math.random().toString(36).slice(2,7).toUpperCase();await fdb.collection('coupons').doc(code).set({...c,used:false,ts:Date.now()})},
- async setCoupon(id,d){await fdb.collection('coupons').doc(id).update(d)},
- async delCoupon(id){await fdb.collection('coupons').doc(id).delete()}
-};
-
-function applyLang(){
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='en'?'ltr':'rtl';
-  document.title=t('store');
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
-  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
-  fillLogos();
+Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)'});Object.assign(T.en,{google:'Sign in with Google (Gmail)'});Object.assign(T.ar,{google:'تسجيل الدخول عبر Google (Gmail)'});
+/* new admin texts */
+Object.assign(T.ku,{g_clothes:'جلوبەرگ',g_shoes:'پێڵاو (٢٩ - ٤٥)',g_kids:'منداڵان (تەمەن)',selAll:'هەموو',clr:'پاککردنەوە',szCustom:'قیاسی تر (بە کۆما جیا بکەرەوە)',catsL:'جۆرەکان (دەتوانیت چەند دانەیەک هەڵبژێریت)',descL:'وەسفی بەرهەم / نووسینی زیاتر (ئارەزووییە)',dKu:'وەسف بە کوردی',dEn:'وەسف بە ئینگلیزی',dAr:'وەسف بە عەرەبی',needCat:'تکایە لانیکەم یەک جۆر هەڵبژێرە'});
+Object.assign(T.en,{g_clothes:'Clothes',g_shoes:'Shoes (29 - 45)',g_kids:'Kids (age)',selAll:'All',clr:'Clear',szCustom:'Other sizes (separate with commas)',catsL:'Categories (you can pick more than one)',descL:'Product description / more details (optional)',dKu:'Description in Kurdish',dEn:'Description in English',dAr:'Description in Arabic',needCat:'Please pick at least one category'});
+Object.assign(T.ar,{g_clothes:'ملابس',g_shoes:'أحذية (29 - 45)',g_kids:'أطفال (العمر)',selAll:'الكل',clr:'مسح',szCustom:'مقاسات أخرى (افصل بينها بفواصل)',catsL:'الفئات (يمكنك اختيار أكثر من فئة)',descL:'وصف المنتج / تفاصيل أكثر (اختياري)',dKu:'الوصف بالكردية',dEn:'الوصف بالإنجليزية',dAr:'الوصف بالعربية',needCat:'يرجى اختيار فئة واحدة على الأقل'});
+Object.assign(T.ku,{quick:'هەڵبژاردنی خێرا لە بەرهەمەکانی دووکان',quickPh:'بگەڕێ... Quest، پێڵاو، جانتا',qAll:'هەموو',qShoes:'پێڵاو',qClothes:'جلوبەرگ',qAcc:'ئەکسسوار',qNone:'هیچ نەدۆزرایەوە',qAdded:'✓ زیادکراوە',qHint:'ناو بە سێ زمان و جۆرەکان خۆکارانە پڕ دەبنەوە. نرخ و ڕەنگ و وێنە خۆت دایبنێ.'});
+Object.assign(T.en,{quick:'Quick pick from the shop stock list',quickPh:'Search... Quest, shoes, bag',qAll:'All',qShoes:'Shoes',qClothes:'Clothes',qAcc:'Accessories',qNone:'Nothing found',qAdded:'✓ Added',qHint:'Names in 3 languages and categories are filled in automatically. Add the price, colors and photos yourself.'});
+Object.assign(T.ar,{quick:'اختيار سريع من قائمة مخزون المحل',quickPh:'ابحث... Quest، حذاء، حقيبة',qAll:'الكل',qShoes:'أحذية',qClothes:'ملابس',qAcc:'إكسسوارات',qNone:'لا توجد نتائج',qAdded:'✓ مضاف',qHint:'تُملأ الأسماء بالثلاث لغات والفئات تلقائياً. أضف السعر والألوان والصور بنفسك.'});
+Object.assign(T.ku,{code:'کۆدی بەرهەم',stock:'ژمارەی ماوە (ستۆک)',stockPh:'بۆ نموونە 12',stockHint:'ئەم ژمارەیە تەنها لێرە دەبینرێت. کاتێک ببێتە 0، لای کڕیار «نەماوە» دەردەکەوێت. بەتاڵی بهێڵەوە ئەگەر نەتەوێت بژمێردرێت.',searchL:'گەڕان بە کۆد یان ناو...',stAll:'هەموو',stLow:'کەم ماوە (٥ یان کەمتر)',stOut:'نەماوە'});
+Object.assign(T.en,{code:'Product code',stock:'Quantity in stock',stockPh:'e.g. 12',stockHint:'Only you see this number here. When it reaches 0 the customer sees "Out of stock". Leave empty if you do not want to track it.',searchL:'Search by code or name...',stAll:'All',stLow:'Low (5 or less)',stOut:'Out of stock'});
+Object.assign(T.ar,{code:'رمز المنتج',stock:'الكمية المتوفرة',stockPh:'مثلاً 12',stockHint:'هذا الرقم يظهر لك هنا فقط. عندما يصبح 0 يرى الزبون «نفذت الكمية». اتركه فارغاً إذا لا تريد تتبعه.',searchL:'ابحث بالرمز أو الاسم...',stAll:'الكل',stLow:'قليل (5 أو أقل)',stOut:'نفذت الكمية'});
+Object.assign(T.ku,{chosenC:'ڕەنگە هەڵبژێردراوەکان',noColors:'هیچ ڕەنگێک هەڵنەبژێردراوە (ئارەزووییە)',boardT:'تەختەی ڕەنگەکان - کلیک بکە بۆ هەڵبژاردن/لابردن',customT:'ڕەنگی دەستی (هەر ڕەنگێک)',addB:'زیادکردن',mixT:'ڕەنگی تێکەڵاو (وەک نیوەی ڕەش و نیوەی سپی)',mixA:'ڕەنگی یەکەم',mixB:'ڕەنگی دووەم',mixC:'ڕەنگی سێیەم (ئارەزووییە)',mixAdd:'زیادکردنی تێکەڵاو',mixReady:'تێکەڵاوی ئامادە',imgWork:'وێنەکان ئامادە دەکرێن...',imgBig:'وێنەکان زۆر قەبارەیان گەورەیە، هەندێکیان بسڕەوە',needName:'تکایە لانیکەم ناوێک بنووسە (بە هەر زمانێک)',optHint:'تەنها ناو پێویستە. هەموو خانەکانی تر ئارەزووین و دەتوانیت دواتر پڕیان بکەیتەوە.',imgNote:'وێنە: بێ سنوور. بۆ ئەوەی هەموو وێنەکان لە یەک بەرهەمدا جێ ببنەوە، خۆکارانە بچووک دەکرێنەوە.'});
+Object.assign(T.en,{chosenC:'Selected colors',noColors:'No color selected (optional)',boardT:'Color board - tap to select / remove',customT:'Custom color (any color)',addB:'Add',mixT:'Mixed color (e.g. half black, half white)',mixA:'First color',mixB:'Second color',mixC:'Third color (optional)',mixAdd:'Add mix',mixReady:'Ready-made mixes',imgWork:'Preparing photos...',imgBig:'The photos are too large, remove some',needName:'Please write at least one name (any language)',optHint:'Only a name is required. Every other field is optional and can be filled later.',imgNote:'Photos: no limit. To fit all photos in one product they are shrunk automatically.'});
+Object.assign(T.ar,{chosenC:'الألوان المختارة',noColors:'لم يتم اختيار لون (اختياري)',boardT:'لوحة الألوان - اضغط للاختيار / الإزالة',customT:'لون مخصص (أي لون)',addB:'إضافة',mixT:'لون مختلط (مثل نصف أسود ونصف أبيض)',mixA:'اللون الأول',mixB:'اللون الثاني',mixC:'اللون الثالث (اختياري)',mixAdd:'إضافة المزيج',mixReady:'مزيج جاهز',imgWork:'جاري تجهيز الصور...',imgBig:'حجم الصور كبير جداً، احذف بعضها',needName:'يرجى كتابة اسم واحد على الأقل (بأي لغة)',optHint:'الاسم فقط مطلوب. باقي الحقول اختيارية ويمكن ملؤها لاحقاً.',imgNote:'الصور: بلا حد. لكي تتسع كل الصور في منتج واحد يتم تصغيرها تلقائياً.'});
+Object.assign(T.ku,{typesL:'جۆری وەرزشی / بەکارهێنان (بۆ بەشەکانی پیاوان، ژنان، منداڵان و پێڵاو)',typesHint:'بۆ پێڵاو: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. بۆ جلوبەرگ: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
+Object.assign(T.en,{typesL:'Sport type / use (for the Men, Women, Kids and Shoes sections)',typesHint:'Shoes: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. Clothes: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
+Object.assign(T.ar,{typesL:'النوع الرياضي / الاستخدام (لأقسام الرجال والنساء والأطفال والأحذية)',typesHint:'الأحذية: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. الملابس: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
+const TYPE_KEYS=['running','training','casual','lifestyle','basketball','tennis','football','sportswear','swimming'];
+let qg='all',lq='',lf='all',lg='all',pcols=[],mixV=['black','white',''];
+const agk=p=>{const g=['men','women','kids'].filter(x=>catsOf(p).includes(x));return g.length===1?g[0]:(g.length>1?'uni':'')};
+const MIXES=['black+white','white+black','black+red','black+orange','black+grey','black+yellow','black+pink','black+blue','black+green','white+red','white+blue','white+navy','white+grey','white+green','white+pink','navy+red','navy+orange','grey+white'];
+/* color board: pick ready-made colors, any custom color, or mixes (half/half) */
+const colorUI=()=>{const ks=Object.keys(COLORS),opt=(v,none)=>(none?`<option value="">—</option>`:'')+ks.filter(k=>k!=='multi').map(k=>`<option value="${k}" ${v===k?'selected':''}>${t(k)}</option>`).join('');
+ return`<div class="cb"><div><b class="cb-h">${t('chosenC')}</b><div class="cb-sel">${pcols.length?pcols.map((c,i)=>`<span class="cchip"><span class="dot" style="background:${cbg(c)}"></span>${esc(cname(c))}<button type="button" data-cdel="${i}" aria-label="remove">×</button></span>`).join(''):`<small>${t('noColors')}</small>`}</div></div>
+ <div><b class="cb-h">${t('boardT')}</b><div class="board">${ks.map(k=>`<button type="button" class="sw2 ${pcols.includes(k)?'on':''}" data-cpick="${k}" style="background:${cbg(k)}" title="${esc(t(k))}" aria-label="${esc(t(k))}"></button>`).join('')}</div></div>
+ <div><b class="cb-h">${t('customT')}</b><div class="row2"><input type="color" id="cc" value="#ff8800"><button type="button" class="pill" data-cadd="1">${t('addB')}</button></div></div>
+ <div><b class="cb-h">${t('mixT')}</b><div class="row2"><span class="mixprev" id="mixprev" style="background:${cbg(mixV.filter(Boolean).join('+'))}"></span>
+  <select id="ma" aria-label="${t('mixA')}">${opt(mixV[0])}</select><select id="mb" aria-label="${t('mixB')}">${opt(mixV[1])}</select><select id="mc" aria-label="${t('mixC')}">${opt(mixV[2],1)}</select>
+  <button type="button" class="pill" data-madd="1">${t('mixAdd')}</button></div></div>
+ <div><b class="cb-h">${t('mixReady')}</b><div class="presets">${MIXES.map(m=>`<button type="button" class="sw2" data-mpre="${m}" style="background:${cbg(m)}" title="${esc(cname(m))}" aria-label="${esc(cname(m))}"></button>`).join('')}</div></div></div>`};
+const colorRefresh=()=>{const b=$('colorbox');if(b)b.innerHTML=colorUI()};
+const addCol=k=>{if(k&&!pcols.includes(k))pcols.push(k)};
+/* photos: no limit on the number. The whole product must stay under ~1 MB, so the photos are shrunk automatically as more are added */
+const IMG_BUDGET=880000,imgBytes=()=>imgs.reduce((x,s)=>x+s.length,0);
+function reenc(src,max,q){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};im.onerror=()=>r(src);im.src=src})}
+async function fitImgs(){let max=800,q=.8;while(imgBytes()>IMG_BUDGET&&max>200){max=Math.floor(max*.85);q=Math.max(.5,q-.03);imgs=await Promise.all(imgs.map(s=>reenc(s,max,q)))}}
+const imgInfo=()=>{const e=$('imgInfo');if(e)e.textContent=imgs.length?`🖼 ${imgs.length} · ${Math.round(imgBytes()/1024)} / ${Math.round(IMG_BUDGET/1024)} KB`:''};
+const stCls=p=>(p.qty===undefined||p.qty===null||p.qty==='')?'':(+p.qty<=0?'out':(+p.qty<=5?'low':'ok'));
+/* product list: search by code or any name, filter by stock, type the quantity right in the row */
+function listRows(){
+  const q=lq.trim().toLowerCase();
+  const L=list.filter(p=>(!q||[p.code,p.n.ku,p.n.en,p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
+  const c=$('lcnt');if(c)c.textContent=L.length===list.length?list.length:L.length+' / '+list.length;
+  document.querySelectorAll('[data-lf]').forEach(b=>b.classList.toggle('on',b.dataset.lf===lf));document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===lg));
+  return L.length?L.map(p=>`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${p.price?fmt(p.price):'—'}</small></div></div>
+   <div class="stk"><label class="sk ${stCls(p)}"><small>${t('stock')}</small><input type="number" min="0" step="1" data-qtyset="${esc(p.id)}" value="${p.qty===undefined||p.qty===null||p.qty===''?'':p.qty}" placeholder="—"></label>
+   <div><button class="pill" data-edit="${esc(p.id)}">${t('edit')}</button><button class="pill" data-del="${esc(p.id)}">${t('del')}</button></div></div></div>`).join(''):`<p class="msg">${t('qNone')}</p>`;
 }
-function setLang(l){lang=l;store.set('nfm_lang',l);applyLang();if(window.render)render();}
-document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
+/* quick-pick list: search the stock list in any of the 3 languages (or the original Excel name) */
+function quickRes(){
+  const el=$('cres');if(!el)return;
+  const q=(($('cs')||{}).value||'').trim().toLowerCase(),C=window.CATALOG||[];
+  const have=new Set(list.map(p=>(p.n.en||'').toLowerCase()));
+  const hit=C.map((c,i)=>({c,i})).filter(({c})=>(qg==='all'||c.d===qg)&&(!q||[c.en,c.ku,c.ar,c.k].join(' ').toLowerCase().includes(q)));
+  el.innerHTML=hit.length?hit.slice(0,40).map(({c,i})=>`<button type="button" class="qi" data-cp="${i}"><b>${esc(c[lang]||c.en)}</b><small dir="ltr">${esc(c.en)}${have.has(c.en.toLowerCase())?' · '+t('qAdded'):''}</small></button>`).join('')+(hit.length>40?`<small class="msg">… ${hit.length}</small>`:''):`<p class="msg">${t('qNone')}</p>`;
+  document.querySelectorAll('[data-qg]').forEach(b=>b.classList.toggle('on',b.dataset.qg===qg));
+}
+function quickPick(i){
+  const c=(window.CATALOG||[])[i];if(!c)return;
+  $('nku').value=c.ku;$('nen').value=c.en;$('nar').value=c.ar;
+  document.querySelectorAll('.cc').forEach(x=>x.checked=c.cats.includes(x.value));
+  document.querySelectorAll('.ty').forEach(x=>x.checked=(c.types||[]).includes(x.value));
+  document.querySelectorAll('.sz').forEach(x=>x.checked=c.sz.includes(x.value));
+  $('sizes').value=c.cs||'';
+  $('code').value=c.code||'';$('qty').value=c.qty!=null?c.qty:'';
+  $('err').textContent='';
+  $('nen').scrollIntoView({behavior:'smooth',block:'center'});
+}
+/* ready-made sizes: tick them instead of typing */
+const SZ={clothes:['XS','S','M','L','XL','XXL','3XL'],shoes:Array.from({length:17},(_,i)=>String(29+i)),kids:['2','4','6','8','10','12','14']};
+const szHtml=cur=>{const all=[].concat(SZ.clothes,SZ.shoes,SZ.kids),custom=cur.filter(x=>all.indexOf(x)<0);
+  return Object.keys(SZ).map(g=>`<div class="szg"><b>${t('g_'+g)}<span><button type="button" class="pill" data-szall="${g}">${t('selAll')}</button><button type="button" class="pill" data-szclr="${g}">${t('clr')}</button></span></b><div>${SZ[g].map(s=>`<label class="szc"><input type="checkbox" class="sz" data-g="${g}" value="${s}" ${cur.indexOf(s)>=0?'checked':''}><span>${s}</span></label>`).join('')}</div></div>`).join('')+
+  `<label>${t('szCustom')}</label><input id="sizes" dir="ltr" placeholder="One Size, 46, 47" value="${esc(custom.join(', '))}">`};
+const catsOf=p=>p?(p.cats&&p.cats.length?p.cats:[p.cat]).filter(Boolean):[];
+/* admin.js - ONLY the admin sees this: orders, products, song, coupons, settings */
+let editing=null,imgs=[],ok=false,gUser=null,list=[],S={},orders=[],users=[],coups=[],unsub=null;
+const app=document.getElementById('app'),$=id=>document.getElementById(id),v=id=>$(id).value.trim();
 
-/* ===== sections (sub-categories) ===== */
-/* Men / Women / Kids use the clothes sections, Shoes uses the shoe sections. Each product has ONE section (chosen in the admin page). */
-const SECS={clothes:['training','running','football','basketball','tennis','sportswear','casual','swimming'],shoes:['running','training','casual','lifestyle','basketball','tennis','football']};
-const SECALL=['training','running','football','basketball','tennis','sportswear','casual','swimming','lifestyle'];
-const secsFor=cs=>cs.includes('shoes')?SECS.shoes:SECS.clothes;
-Object.assign(T.ku,{sec_training:'ڕاهێنان',sec_running:'ڕاکردن',sec_football:'تۆپی پێ',sec_basketball:'باسکێتبۆڵ',sec_tennis:'تێنس',sec_sportswear:'جلی وەرزشی',sec_casual:'ڕۆژانە (کاژواڵ)',sec_swimming:'مەلەکردن',sec_lifestyle:'لایف ستایل',
- secL:'بەش (سێکشن)',secHint:'بۆ نموونە: پیاوان ← ڕۆژانە. بۆ پێڵاو بەشەکانی پێڵاو دەردەکەون.',secNone:'— بەش هەڵبژێرە —',needSec:'تکایە بەشی بەرهەمەکە هەڵبژێرە (سێکشن)',noSec:'بێ بەش',secAll:'هەموو بەشەکان'});
-Object.assign(T.en,{sec_training:'Training',sec_running:'Running',sec_football:'Football',sec_basketball:'Basketball',sec_tennis:'Tennis',sec_sportswear:'Sportswear',sec_casual:'Casual',sec_swimming:'Swimming',sec_lifestyle:'Lifestyle',
- secL:'Section',secHint:'Example: Men → Casual. For shoes the shoe sections are shown.',secNone:'— choose a section —',needSec:'Please choose the product section',noSec:'No section yet',secAll:'All sections'});
-Object.assign(T.ar,{sec_training:'تدريب',sec_running:'جري',sec_football:'كرة القدم',sec_basketball:'كرة السلة',sec_tennis:'تنس',sec_sportswear:'ملابس رياضية',sec_casual:'كاجوال',sec_swimming:'سباحة',sec_lifestyle:'لايف ستايل',
- secL:'القسم',secHint:'مثال: رجال ← كاجوال. للأحذية تظهر أقسام الأحذية.',secNone:'— اختر القسم —',needSec:'يرجى اختيار قسم المنتج',noSec:'بدون قسم',secAll:'كل الأقسام'});
+async function render(){
+  if(!ok){loginView();return}
+  try{
+    [list,S]=await Promise.all([DB.products(),DB.settings()]);
+    if(DB.live){[users,coups]=await Promise.all([DB.users(),DB.coupons()])}
+  }catch(e){app.innerHTML='<div class="panel">'+esc(e.message)+'</div>';return}
+  panel();
+}
+function loginView(){
+  app.innerHTML=`<div class="panel">${gUser?`<p style="color:#d62828">${t('noAccess')}</p>`:''}
+   ${DB.live?`<label>${t('email')}</label><input id="em" type="email" dir="ltr" autocomplete="username">`:`<p>${t('demo')}</p>`}
+   <label>${t('pass')}</label><input type="password" id="pw" autocomplete="current-password"><p id="err" style="color:#d62828"></p>
+   <button class="btn" id="go">${t('login')}</button>${DB.live?`<button class="btn alt" id="gAdm" type="button">${t('google')}</button>`:''}${gUser?`<button class="btn alt" id="out">${t('logout')}</button>`:''}</div>`;
+}
+const ordersHtml=()=>orders.length?orders.map(o=>`<div class="ord ${o.status==='pending'?'fresh':''}">
+  <div class="row"><b>${esc(o.name||o.email)}</b><small>${new Date(o.ts).toLocaleString()}</small></div>
+  <small dir="ltr">${esc(o.email)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></small>
+  ${o.note?`<div>📍 ${esc(o.note)}</div>`:''}
+  <ul>${o.items.map(i=>`<li>${esc((i.n&&(i.n[lang]||i.n.en))||'')} · ${esc(i.size)} · ${cname(i.color)} · ×${i.qty} · ${fmt(i.price*i.qty)}</li>`).join('')}</ul>
+  <div class="row"><b>${fmt(o.total)}</b>${o.coupon?`<small>🎟 ${esc(o.coupon)} (-${o.percent}%)</small>`:''}
+  <select data-st="${esc(o.id)}">${['pending','approved','completed','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${t('s_'+s)}</option>`).join('')}</select></div></div>`).join(''):'<p class="msg">—</p>';
+function ordersCount(){const n=orders.filter(o=>o.status==='pending').length,c=$('ocnt');if(c)c.textContent=n?`(${n} ${t('s_pending')})`:'';document.title=(n?`(${n}) `:'')+'Admin'}
+
+const prevHtml=()=>imgs.map((s,i)=>`<div class="pv"><div class="thumb" style="background-image:url(${s})"></div><button class="x" data-rmimg="${i}" aria-label="remove">×</button>${i?'':'<small>★</small>'}</div>`).join('');
+function form(p){
+  return`<div class="panel"><h2>${p?t('editP'):t('addP')}</h2><small>${t('optHint')}</small>
+   <div class="quick"><label>⚡ ${t('quick')}</label>
+   <div class="qg">${[['all','qAll'],['shoes','qShoes'],['clothes','qClothes'],['acc','qAcc']].map(([g,k])=>`<button type="button" class="chip ${g===qg?'on':''}" data-qg="${g}">${t(k)}</button>`).join('')}</div>
+   <input id="cs" placeholder="${t('quickPh')}" autocomplete="off"><div class="cres" id="cres"></div><small>${t('qHint')}</small></div>
+   <label>${t('nKu')}</label><input id="nku" dir="rtl" value="${esc(p?.n.ku)}">
+   <label>${t('nEn')}</label><input id="nen" dir="ltr" value="${esc(p?.n.en)}">
+   <label>${t('nAr')}</label><input id="nar" dir="rtl" value="${esc(p?.n.ar)}">
+   <label>${t('catsL')}</label><div class="sw ccs">${CATS.map(c=>`<label class="szc"><input type="checkbox" class="cc" value="${c}" ${catsOf(p).includes(c)?'checked':''}><span>${t(c)}</span></label>`).join('')}</div>
+   <label>${t('typesL')}</label><div class="sw ccs">${TYPE_KEYS.map(k=>`<label class="szc"><input type="checkbox" class="ty" value="${k}" ${(p&&p.types||[]).includes(k)?'checked':''}><span>${t(k)}</span></label>`).join('')}</div><small>${t('typesHint')}</small>
+   <label>${t('price')}</label><input id="price" type="number" min="0" step="0.01" value="${p?.price||''}">
+   <label>${t('old')}</label><input id="old" type="number" min="0" step="0.01" value="${p?.old||''}">
+   <label>${t('code')}</label><input id="code" dir="ltr" placeholder="NKDH3158-101" value="${esc(p?.code)}">
+   <label>${t('stock')}</label><input id="qty" type="number" min="0" step="1" placeholder="${t('stockPh')}" value="${p&&p.qty!==undefined&&p.qty!==null&&p.qty!==''?p.qty:''}"><small>${t('stockHint')}</small>
+   <label>${t('sizes').split('(')[0].trim()}</label>${szHtml(p?p.sizes:[])}
+   <label>${t('colors')}</label><div id="colorbox">${colorUI()}</div>
+   <label>${t('descL')}</label>
+   <label>${t('dKu')}</label><textarea id="dku" dir="rtl" rows="3">${esc(p?.desc?.ku)}</textarea>
+   <label>${t('dEn')}</label><textarea id="den" dir="ltr" rows="3">${esc(p?.desc?.en)}</textarea>
+   <label>${t('dAr')}</label><textarea id="dar" dir="rtl" rows="3">${esc(p?.desc?.ar)}</textarea>
+   <label>${t('img')}</label><small>${t('imgNote')}</small><input type="file" id="file" accept="image/*" multiple>
+   <div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small>
+   <p id="err" style="color:#d62828"></p>
+   <div style="display:flex;gap:8px"><button class="btn" id="save">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>`;
+}
+const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
+  <label>${t('customer')}</label><select id="cu">${users.map(u=>`<option value="${esc(u.id)}">${esc(u.name||'')} · ${esc(u.email||'')}</option>`).join('')}</select>
+  <label>${t('percent')}</label><input id="cp" type="number" min="1" max="100" value="10">
+  <label>${t('noteC')}</label><input id="cn">
+  <button class="btn" id="mkC">${t('create')}</button>
+  ${coups.map(c=>`<div class="row"><div><b dir="ltr">${esc(c.id)}</b><br><small>${esc(c.name||'')} · ${esc(c.email||'')}</small></div><small>-${c.percent}% ${esc(c.note||'')}</small>
+  <div><button class="pill" data-cused="${esc(c.id)}">${c.used?'↩':t('used')}</button><button class="pill" data-cdel="${esc(c.id)}">${t('del')}</button></div></div>`).join('')}</div>`;
+const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#2a9d4b"></p></div>`;
+function panel(){
+  const L=DB.live;
+  app.innerHTML=(L?'':`<div class="panel" style="background:#fff4e5">${t('demo')}</div>`)+
+  (L?`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`:'')+
+  `<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
+   <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`+
+  form(editing)+`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
+   <input id="ls" type="search" placeholder="${t('searchL')}" value="${esc(lq)}" autocomplete="off">
+   <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
+   <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
+   <div id="plist">${listRows()}</div></div>`+
+  (L?couponsPanel():'')+
+  catPanel()+
+  `<div class="panel"><h2>${t('set')}</h2>
+   <label>${t('wa')}</label><input id="wa" dir="ltr" value="${esc(S.wa)}">
+   <label>${t('phone')}</label><input id="ph" dir="ltr" value="${esc(S.phone)}">
+   <label>${t('ig')}</label><input id="ig" dir="ltr" placeholder="https://instagram.com/..." value="${esc(S.ig)}">
+   <label>${t('fb')}</label><input id="fb" dir="ltr" placeholder="https://facebook.com/..." value="${esc(S.fb)}">
+   <label>${t('map')}</label><input id="mp" dir="ltr" value="${esc(S.map)}">
+   <label>${t('addr')}</label><input id="addr" value="${esc(S.addr)}">
+   <label>${t('hours')}</label><input id="hrs" value="${esc(S.hours)}">
+   ${L?'':`<label>${t('newPass')}</label><input id="np" type="password">`}
+   <button class="btn" id="saveSet">${t('save')}</button><p id="setMsg" style="color:#2a9d4b"></p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exp">${t('exp')}</button>
+   <label class="btn alt">${t('imp')}<input type="file" id="imp" accept=".json" hidden></label>
+   <button class="btn danger" id="out">${t('logout')}</button></div></div>`;
+  ordersCount();quickRes();imgInfo();
+}
+/* shrink the photo so it is small enough to store */
+function readImg(file,max=800){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+  {const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height)}r(c.toDataURL('image/jpeg',.8))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+document.addEventListener('click',async e=>{
+  const g=s=>e.target.closest(s);
+  try{
+  if(g('#go')){const r=await DB.login(DB.live?v('em'):'',v('pw'));if(!r)$('err').textContent=t('wrong');else if(!DB.live){ok=true;render()}}
+  else if(g('#out')){await DB.logout();if(!DB.live){ok=false;render()}}
+  else if(g('#save')){
+    const price=+v('price')||0,sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value),colors=pcols.slice();
+    if(!v('nku')&&!v('nen')&&!v('nar')){$('err').textContent=t('needName');return}
+    if(imgBytes()>950000){$('err').textContent=t('imgBig');return}
+    const nm=v('nku')||v('nen')||v('nar');
+    await DB.saveProduct({id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code:v('code'),qty:v('qty')===''?null:Math.max(0,Math.floor(+v('qty')||0)),desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old:+v('old')||0,sizes,colors,imgs,img:imgs[0]||''});
+    editing=null;imgs=[];pcols=[];await render();window.scrollTo(0,0);
+  }
+  else if(g('#gAdm')){await DB.signIn('google',false)}
+  else if(g('[data-cpick]')){const k=g('[data-cpick]').dataset.cpick,i=pcols.indexOf(k);i<0?pcols.push(k):pcols.splice(i,1);colorRefresh()}
+  else if(g('[data-cdel]')){pcols.splice(+g('[data-cdel]').dataset.cdel,1);colorRefresh()}
+  else if(g('[data-cadd]')){addCol($('cc').value);colorRefresh()}
+  else if(g('[data-madd]')){const parts=[...new Set(['ma','mb','mc'].map(id=>$(id).value).filter(Boolean))];if(parts.length>1){addCol(parts.join('+'));colorRefresh()}}
+  else if(g('[data-mpre]')){addCol(g('[data-mpre]').dataset.mpre);colorRefresh()}
+  else if(g('[data-lg]')){lg=g('[data-lg]').dataset.lg;$('plist').innerHTML=listRows()}
+  else if(g('[data-lf]')){lf=g('[data-lf]').dataset.lf;$('plist').innerHTML=listRows()}
+  else if(g('[data-cp]')){quickPick(+g('[data-cp]').dataset.cp)}
+  else if(g('[data-qg]')){qg=g('[data-qg]').dataset.qg;quickRes()}
+  else if(g('[data-szall]')){document.querySelectorAll('.sz[data-g="'+g('[data-szall]').dataset.szall+'"]').forEach(c=>c.checked=true)}
+  else if(g('[data-szclr]')){document.querySelectorAll('.sz[data-g="'+g('[data-szclr]').dataset.szclr+'"]').forEach(c=>c.checked=false)}
+  else if(g('[data-rmimg]')){imgs.splice(+g('[data-rmimg]').dataset.rmimg,1);$('prev').innerHTML=prevHtml();imgInfo()}
+  else if(g('#cancel')){editing=null;imgs=[];pcols=[];panel()}
+  else if(g('[data-edit]')){editing=list.find(p=>p.id===g('[data-edit]').dataset.edit);pcols=[...(editing.colors||[])];imgs=editing.imgs&&editing.imgs.length?[...editing.imgs]:(editing.img?[editing.img]:[]);panel();window.scrollTo(0,0)}
+  else if(g('[data-del]')){if(confirm(t('sure'))){await DB.delProduct(g('[data-del]').dataset.del);render()}}
+  else if(g('#mkC')){const u=users.find(x=>x.id===v('cu'));if(!u)return;await DB.createCoupon({uid:u.id,email:u.email||'',name:u.name||'',percent:Math.min(100,+v('cp')||10),note:v('cn')});await render()}
+  else if(g('[data-cused]')){const c=coups.find(x=>x.id===g('[data-cused]').dataset.cused);await DB.setCoupon(c.id,{used:!c.used});await render()}
+  else if(g('[data-cdel]')){if(confirm(t('sure'))){await DB.delCoupon(g('[data-cdel]').dataset.cdel);await render()}}
+  else if(g('[data-catrm]')){S.catImg={...(S.catImg||{}),[g('[data-catrm]').dataset.catrm]:''};await DB.saveSettings({catImg:S.catImg});panel()}
+  else if(g('#saveSong')){await DB.saveSettings({yt:v('yt')});$('songMsg').textContent=t('saved')}
+  else if(g('#saveSet')){const s={wa:v('wa'),phone:v('ph'),ig:v('ig'),fb:v('fb'),map:v('mp'),addr:v('addr'),hours:v('hrs')};
+    if(!DB.live&&$('np')&&v('np'))s.pass=v('np');await DB.saveSettings(s);$('setMsg').textContent=t('saved')}
+  else if(g('#exp')){const a=document.createElement('a');const s={...S};delete s.pass;a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click()}
+  }catch(err){alert(err.message)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
+document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw'))$('go').click()});
+document.addEventListener('change',async e=>{
+  try{
+  if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
+  if(e.target.dataset&&e.target.dataset.qtyset){const p=list.find(x=>x.id===e.target.dataset.qtyset),val=e.target.value.trim();
+    if(p){p.qty=val===''?null:Math.max(0,Math.floor(+val||0));await DB.saveProduct(p);e.target.closest('.sk').className='sk '+stCls(p);e.target.value=p.qty===null?'':p.qty}}
+  if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
+  if(e.target.dataset&&e.target.dataset.cat&&e.target.files[0]){S.catImg={...(S.catImg||{}),[e.target.dataset.cat]:await readImg(e.target.files[0],e.target.dataset.cat==='hero'?1000:520)};await DB.saveSettings({catImg:S.catImg});panel();$('catMsg').textContent=t('saved')}
+  if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';$('imgInfo').textContent=t('imgWork');for(const f of fs)imgs.push(await readImg(f));await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}
+  if(e.target.id==='imp'&&e.target.files[0]){const d=JSON.parse(await e.target.files[0].text());for(const p of d.p)await DB.saveProduct(p);if(d.s)await DB.saveSettings(d.s);render()}
+  }catch(err){alert(err.message)}
+});
+applyLang();
+DB.onAdmin((isAdm,u)=>{
+  ok=isAdm;gUser=u;
+  if(isAdm&&DB.live&&!unsub)unsub=DB.watchOrders(os=>{orders=os;const el=$('orders');if(el)el.innerHTML=ordersHtml();ordersCount()});
+  if(!isAdm&&unsub){unsub();unsub=null;orders=[]}
+  render();
+});
