@@ -19,7 +19,10 @@ const TYPE_KEYS=['running','training','casual','lifestyle','basketball','tennis'
 Object.assign(T.ku,{users:'بەکارهێنەرەکان',uAllN:'هەموو',uNew:'نوێ (٢٤ کاتژمێر)',uActive:'چالاک (٢٤ کاتژمێر)',uTeam:'تیم',uBlockedN:'بلۆک',uAll:'هەموو',uTeamF:'تیم (خاوەن/بەڕێوەبەر/کارمەند)',uCust:'کڕیارەکان',uBlockedF:'بلۆککراوەکان',uSearch:'گەڕان بە ناو، ئیمەیڵ یان ژمارە...',uJoined:'تۆمارکرا',uLast:'دوایین چوونەژوورەوە',ordersN:'داواکاری',r_owner:'خاوەن',r_admin:'بەڕێوەبەر',r_staff:'کارمەند',r_customer:'کڕیار',r_blocked:'بلۆککراو',block:'بلۆک',unblock:'لابردنی بلۆک',you:'تۆ',cBlock:'ئەم کەسە بلۆک بکرێت؟ ناتوانێت ئۆردەر بدات و لە هەژمارەکەی دەردەکرێت.',cUnblock:'بلۆکی ئەم کەسە لابەرێت؟',cRole:'ڕۆڵی ئەم کەسە بگۆڕدرێت بۆ',cDelUser:'پڕۆفایلی ئەم کەسە بسڕدرێتەوە؟ (هەژمارەکەی لە Firebase Authentication ناسڕێتەوە)',rolesInfo:'ڕۆڵەکان چ دەسەڵاتێکیان هەیە؟',d_owner:'دەسەڵاتی تەواو: هەموو شتێک + ڕۆڵدان و کۆنترۆڵکردنی هەمووان.',d_admin:'بەرهەم، داواکاری، کۆپۆن، ڕێکخستنەکان، بینینی بەکارهێنەران و بلۆککردنی کڕیاران.',d_staff:'تەنها بەرهەم و داواکارییەکان.',d_customer:'کڕیاری ئاسایی، دەسەڵاتی بەڕێوەبردنی نییە.',d_blocked:'ناتوانێت ئۆردەر بدات و لە هەژمارەکەی دەردەکرێت.',noAdmin:'تۆ دەسەڵاتی ئەم بەشەت نییە'});
 Object.assign(T.en,{users:'Users',uAllN:'All',uNew:'New (24h)',uActive:'Active (24h)',uTeam:'Team',uBlockedN:'Blocked',uAll:'All',uTeamF:'Team (owner/admin/staff)',uCust:'Customers',uBlockedF:'Blocked',uSearch:'Search by name, e-mail or phone...',uJoined:'Joined',uLast:'Last sign-in',ordersN:'Orders',r_owner:'Owner',r_admin:'Admin',r_staff:'Staff',r_customer:'Customer',r_blocked:'Blocked',block:'Block',unblock:'Unblock',you:'you',cBlock:'Block this person? They cannot place orders and are signed out.',cUnblock:'Unblock this person?',cRole:'Change this person\'s role to',cDelUser:'Delete this person\'s profile? (the account stays in Firebase Authentication)',rolesInfo:'What can each role do?',d_owner:'Full control: everything + gives roles and controls everyone.',d_admin:'Products, orders, coupons, settings, sees users and blocks customers.',d_staff:'Products and orders only.',d_customer:'Normal customer, no management access.',d_blocked:'Cannot place orders and is signed out.',noAdmin:'You do not have access to this section'});
 Object.assign(T.ar,{users:'المستخدمون',uAllN:'الكل',uNew:'جدد (24 ساعة)',uActive:'نشطون (24 ساعة)',uTeam:'الفريق',uBlockedN:'محظورون',uAll:'الكل',uTeamF:'الفريق (مالك/مدير/موظف)',uCust:'الزبائن',uBlockedF:'المحظورون',uSearch:'ابحث بالاسم أو البريد أو الهاتف...',uJoined:'تاريخ التسجيل',uLast:'آخر دخول',ordersN:'الطلبات',r_owner:'المالك',r_admin:'مدير',r_staff:'موظف',r_customer:'زبون',r_blocked:'محظور',block:'حظر',unblock:'إلغاء الحظر',you:'أنت',cBlock:'هل تريد حظر هذا الشخص؟ لن يستطيع الطلب وسيتم تسجيل خروجه.',cUnblock:'إلغاء حظر هذا الشخص؟',cRole:'تغيير دور هذا الشخص إلى',cDelUser:'حذف ملف هذا الشخص؟ (يبقى الحساب في Firebase Authentication)',rolesInfo:'ماذا يستطيع كل دور؟',d_owner:'تحكم كامل: كل شيء + منح الأدوار والتحكم بالجميع.',d_admin:'المنتجات والطلبات والقسائم والإعدادات، يرى المستخدمين ويحظر الزبائن.',d_staff:'المنتجات والطلبات فقط.',d_customer:'زبون عادي بلا صلاحيات إدارة.',d_blocked:'لا يستطيع الطلب ويتم تسجيل خروجه.',noAdmin:'ليس لديك صلاحية لهذا القسم'});
-let role='owner',ufilter='all',uq='';
+Object.assign(T.ku,{dropT:'وێنەکان لێرە دابنێ، یان کلیک بکە بۆ هەڵبژاردن (Ctrl+V یش دەکرێت)',dropS:'هەر چەند وێنەیەک بە یەکجار',copyFrom:'وێنەی بەرهەمێکی تر بەکاربهێنە (بۆ ڕەنگی جیاوازی هەمان بەرهەم)',bulkT:'زیادکردنی وێنە بە کۆمەڵ (خێراترین ڕێگا)',bulkHint:'ناوی هەر وێنەیەک بکە بە کۆدی بەرهەمەکە، بۆ نموونە NKIM6368-001.jpg (وێنەی دووەم: NKIM6368-001_2.jpg). هەموو وێنەکان بە یەکجار هەڵبژێرە، خۆی بەرهەمەکە دەدۆزێتەوە.',bulkDrop:'وێنەکان لێرە دابنێ یان کلیک بکە بۆ هەڵبژاردنی هەموویان',bulkAdd:'زیادکردن بۆ وێنە کۆنەکان',bulkRep:'جێگۆڕکێ (وێنە کۆنەکان دەسڕێنەوە)',bulkOk:'دۆزرایەوە',bulkUn:'نەدۆزرایەوە - بەرهەمەکە خۆت هەڵبژێرە',bulkSave:'پاشەکەوتکردنی هەموو',bulkDone:'✓ وێنەی {n} بەرهەم نوێ کرانەوە',noImg:'بێ وێنە',pickProd:'— بەرهەم هەڵبژێرە —',bulkRead:'خوێندنەوەی وێنەکان...',bulkSaving:'پاشەکەوتکردن...'});
+Object.assign(T.en,{dropT:'Drop photos here or click to choose (Ctrl+V works too)',dropS:'Any number of photos at once',copyFrom:'Use the photos of another product (for another color of the same item)',bulkT:'Bulk photos (the fastest way)',bulkHint:'Name each photo with the product code, e.g. NKIM6368-001.jpg (second photo: NKIM6368-001_2.jpg). Choose all photos at once and each one finds its product.',bulkDrop:'Drop photos here or click to choose all of them',bulkAdd:'Add to existing photos',bulkRep:'Replace (delete the old photos)',bulkOk:'matched',bulkUn:'Not matched - choose the product yourself',bulkSave:'Save all',bulkDone:'✓ Photos updated for {n} products',noImg:'No photo',pickProd:'— choose product —',bulkRead:'Reading photos...',bulkSaving:'Saving...'});
+Object.assign(T.ar,{dropT:'اسحب الصور إلى هنا أو اضغط للاختيار (Ctrl+V يعمل أيضاً)',dropS:'أي عدد من الصور دفعة واحدة',copyFrom:'استخدم صور منتج آخر (للون مختلف من نفس المنتج)',bulkT:'إضافة صور بالجملة (أسرع طريقة)',bulkHint:'سمِّ كل صورة برمز المنتج مثل NKIM6368-001.jpg (الصورة الثانية: NKIM6368-001_2.jpg). اختر كل الصور دفعة واحدة وسيجد كل منها منتجه.',bulkDrop:'اسحب الصور إلى هنا أو اضغط لاختيارها كلها',bulkAdd:'إضافة إلى الصور الحالية',bulkRep:'استبدال (حذف الصور القديمة)',bulkOk:'مطابق',bulkUn:'غير مطابق - اختر المنتج بنفسك',bulkSave:'حفظ الكل',bulkDone:'✓ تم تحديث صور {n} منتج',noImg:'بدون صورة',pickProd:'— اختر المنتج —',bulkRead:'جاري قراءة الصور...',bulkSaving:'جاري الحفظ...'});
+let role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false;
 /* who may do what (the Firestore rules enforce the same thing on the server) */
 const PERM={products:['owner','admin','staff'],orders:['owner','admin','staff'],settings:['owner','admin'],coupons:['owner','admin'],users:['owner','admin'],roles:['owner']};
 const can=k=>!DB.live||(PERM[k]||[]).includes(role);
@@ -61,13 +64,39 @@ const addCol=k=>{if(k&&!pcols.includes(k))pcols.push(k)};
 /* photos: no limit on the number. The whole product must stay under ~1 MB, so the photos are shrunk automatically as more are added */
 const IMG_BUDGET=880000,imgBytes=()=>imgs.reduce((x,s)=>x+s.length,0);
 function reenc(src,max,q){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};im.onerror=()=>r(src);im.src=src})}
-async function fitImgs(){let max=800,q=.8;while(imgBytes()>IMG_BUDGET&&max>200){max=Math.floor(max*.85);q=Math.max(.5,q-.03);imgs=await Promise.all(imgs.map(s=>reenc(s,max,q)))}}
+async function fitList(arr){let max=800,q=.8;while(arr.reduce((x,s)=>x+s.length,0)>IMG_BUDGET&&max>200){max=Math.floor(max*.85);q=Math.max(.5,q-.03);arr=await Promise.all(arr.map(s=>reenc(s,max,q)))}return arr}
+async function fitImgs(){imgs=await fitList(imgs)}
+async function addFiles(fs){fs=[...fs].filter(f=>/^image\//.test(f.type));if(!fs.length||!$('prev'))return;$('imgInfo').textContent=t('imgWork');for(const f of fs)imgs.push(await readImg(f));await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}
+/* ---------- bulk photos: the file name = the product code ---------- */
+const nrm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+const codesOf=p=>String(p.code||'').split(/[,;\s\/]+/).map(nrm).filter(c=>c.length>=4);
+function matchProd(fn){const f=nrm(fn.replace(/\.[^.]+$/,'')),pick=(get,min)=>{let best=null,bl=0;for(const p of list)for(const c of get(p))if(c.length>=min&&f.includes(c)&&c.length>bl){best=p;bl=c.length}return best};
+  let m=pick(codesOf,4)||pick(p=>codesOf(p).map(c=>c.split('-')[0]),5);if(m)return m;
+  const byName=list.filter(p=>f.length>=6&&nrm(p.n.en).includes(f));return byName.length===1?byName[0]:null}
+async function bulkRead(fs){fs=[...fs].filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!fs.length)return;bulkBusy=true;bulkNote='';
+  for(let i=0;i<fs.length;i++){const r=$('bulkres');if(r)r.innerHTML=`<p class="msg">${t('bulkRead')} ${i+1}/${fs.length}</p>`;const m=matchProd(fs[i].name);bulk.push({name:fs[i].name,data:await readImg(fs[i]),pid:m?m.id:''})}
+  bulkBusy=false;bulkRender()}
+function bulkRender(){const r=$('bulkres');if(!r)return;if(!bulk.length){r.innerHTML=bulkNote?`<p class="msg okk">${bulkNote}</p>`:'';return}
+  const ok=bulk.filter(x=>x.pid),un=bulk.map((x,i)=>[x,i]).filter(([x])=>!x.pid),by={};ok.forEach(x=>(by[x.pid]=by[x.pid]||[]).push(x));
+  const opts=`<option value="">${t('pickProd')}</option>`+list.map(p=>`<option value="${esc(p.id)}">${esc(pname(p))}${p.code?' · '+esc(p.code.split(',')[0]):''}</option>`).join('');
+  r.innerHTML=`<p class="msg"><b>${ok.length}</b> ✓ ${t('bulkOk')} · <b>${un.length}</b> ✗</p>`+
+   Object.keys(by).map(pid=>{const p=list.find(x=>x.id===pid);return`<div class="bg"><div><b>${esc(pname(p))}</b><br><small dir="ltr" class="code">${esc((p.code||'').split(',')[0])}</small> <small>×${by[pid].length}</small></div><div class="bth">${by[pid].map(x=>`<span class="bthumb" style="background-image:url(${x.data})" title="${esc(x.name)}"></span>`).join('')}</div></div>`}).join('')+
+   (un.length?`<p class="msg bad">${t('bulkUn')}</p>`+un.map(([x,i])=>`<div class="bg un"><span class="bthumb" style="background-image:url(${x.data})"></span><div><small dir="ltr">${esc(x.name)}</small><select data-bassign="${i}">${opts}</select></div></div>`).join(''):'')+
+   `<button class="btn" id="bulkSave" ${ok.length&&!bulkBusy?'':'disabled'}>${t('bulkSave')}</button>`}
+async function bulkSave(){const mode=(document.querySelector('[name=bm]:checked')||{}).value||'add',by={};bulk.filter(x=>x.pid).forEach(x=>(by[x.pid]=by[x.pid]||[]).push(x));const ids=Object.keys(by);bulkBusy=true;
+  for(let i=0;i<ids.length;i++){$('bulkres').innerHTML=`<p class="msg">${t('bulkSaving')} ${i+1}/${ids.length}</p>`;const p=list.find(x=>x.id===ids[i]),old=mode==='rep'?[]:(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]));
+    const arr=await fitList(old.concat(by[ids[i]].map(x=>x.data)));p.imgs=arr;p.img=arr[0]||'';await DB.saveProduct(p)}
+  bulkBusy=false;bulk=[];bulkNote=t('bulkDone').replace('{n}',ids.length);await render()}
+const bulkPanel=()=>`<div class="panel" id="bulkp"><h2>📸 ${t('bulkT')}</h2><small>${t('bulkHint')}</small>
+  <div class="drop" id="bulkdrop"><b>📷 ${t('bulkDrop')}</b><input type="file" id="bulkf" accept="image/*" multiple></div>
+  <div class="mode"><label><input type="radio" name="bm" value="add" checked> ${t('bulkAdd')}</label><label><input type="radio" name="bm" value="rep"> ${t('bulkRep')}</label></div>
+  <div id="bulkres"></div></div>`;
 const imgInfo=()=>{const e=$('imgInfo');if(e)e.textContent=imgs.length?`🖼 ${imgs.length} · ${Math.round(imgBytes()/1024)} / ${Math.round(IMG_BUDGET/1024)} KB`:''};
 const stCls=p=>(p.qty===undefined||p.qty===null||p.qty==='')?'':(+p.qty<=0?'out':(+p.qty<=5?'low':'ok'));
 /* product list: search by code or any name, filter by stock, type the quantity right in the row */
 function listRows(){
   const q=lq.trim().toLowerCase();
-  const L=list.filter(p=>(!q||[p.code,p.n.ku,p.n.en,p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
+  const L=list.filter(p=>(!q||[p.code,p.n.ku,p.n.en,p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='noimg'&&!(p.img||(p.imgs&&p.imgs.length)))||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
   const c=$('lcnt');if(c)c.textContent=L.length===list.length?list.length:L.length+' / '+list.length;
   document.querySelectorAll('[data-lf]').forEach(b=>b.classList.toggle('on',b.dataset.lf===lf));document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===lg));
   return L.length?L.map(p=>`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small class="tm" data-tm="${esc(p.id)}">${tmHtml(p)}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${p.price?fmt(p.price):'—'}</small></div></div>
@@ -148,7 +177,9 @@ function form(p){
    <label>${t('dKu')}</label><textarea id="dku" dir="rtl" rows="3">${esc(p?.desc?.ku)}</textarea>
    <label>${t('dEn')}</label><textarea id="den" dir="ltr" rows="3">${esc(p?.desc?.en)}</textarea>
    <label>${t('dAr')}</label><textarea id="dar" dir="rtl" rows="3">${esc(p?.desc?.ar)}</textarea>
-   <label>${t('img')}</label><small>${t('imgNote')}</small><input type="file" id="file" accept="image/*" multiple>
+   <label>${t('img')}</label><small>${t('imgNote')}</small>
+   <div class="drop" id="imgdrop"><b>📷 ${t('dropT')}</b><small>${t('dropS')}</small><input type="file" id="file" accept="image/*" multiple></div>
+   <label>${t('copyFrom')}</label><select id="copyf"><option value="">—</option>${list.filter(x=>(!p||x.id!==p.id)&&((x.imgs&&x.imgs.length)||x.img)).map(x=>`<option value="${esc(x.id)}">${esc(pname(x))}${x.code?' · '+esc(x.code.split(',')[0]):''}</option>`).join('')}</select>
    <div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small>
    <p id="err" style="color:#d62828"></p>
    <div style="display:flex;gap:8px"><button class="btn" id="save">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>`;
@@ -167,9 +198,9 @@ function panel(){
   (L?`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`:'')+
   (can('settings')?`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
    <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`:'')+
-  form(editing)+`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
+  form(editing)+bulkPanel()+`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
    <input id="ls" type="search" placeholder="${t('searchL')}" value="${esc(lq)}" autocomplete="off">
-   <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
+   <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut'],['noimg','noImg']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
    <div id="plist">${listRows()}</div></div>`+
   (L&&can('coupons')?couponsPanel():'')+
@@ -188,7 +219,7 @@ function panel(){
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exp">${t('exp')}</button>
    <label class="btn alt">${t('imp')}<input type="file" id="imp" accept=".json" hidden></label>
    <button class="btn danger" id="out">${t('logout')}</button></div></div>`:'');
-  ordersCount();quickRes();imgInfo();
+  ordersCount();quickRes();imgInfo();bulkRender();
 }
 /* shrink the photo so it is small enough to store */
 function readImg(file,max=800){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
@@ -215,6 +246,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-cadd]')){addCol($('cc').value);colorRefresh()}
   else if(g('[data-madd]')){const parts=[...new Set(['ma','mb','mc'].map(id=>$(id).value).filter(Boolean))];if(parts.length>1){addCol(parts.join('+'));colorRefresh()}}
   else if(g('[data-mpre]')){addCol(g('[data-mpre]').dataset.mpre);colorRefresh()}
+  else if(g('#bulkSave')){await bulkSave()}
   else if(g('[data-uf]')){ufilter=g('[data-uf]').dataset.uf;usersRefresh()}
   else if(g('[data-ublock]')){const u=users.find(x=>x.id===g('[data-ublock]').dataset.ublock);if(!u)return;const blk=u.status==='blocked';
     if(!confirm(t(blk?'cUnblock':'cBlock')+'\n\n'+(u.name||'')+' '+(u.email||'')))return;
@@ -242,6 +274,10 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
+/* paste (Ctrl+V) and drag & drop photos */
+document.addEventListener('paste',e=>{const fs=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>/^image\//.test(f.type));if(fs.length&&$('prev')){e.preventDefault();addFiles(fs)}});
+['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{const z=e.target.closest&&e.target.closest('#imgdrop,#bulkdrop');if(!z)return;e.preventDefault();z.classList.toggle('hot',ev==='dragover');if(ev==='drop'){const fs=e.dataTransfer.files;z.id==='bulkdrop'?bulkRead(fs):addFiles(fs)}}));
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop');if(z)z.classList.remove('hot')});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw'))$('go').click()});
 document.addEventListener('change',async e=>{
   try{
@@ -253,7 +289,10 @@ document.addEventListener('change',async e=>{
     if(p){p.qty=val===''?null:Math.max(0,Math.floor(+val||0));await DB.saveProduct(p);e.target.closest('.sk').className='sk '+stCls(p);const tm=document.querySelector('[data-tm="'+p.id+'"]');if(tm)tm.textContent=tmHtml(p);e.target.value=p.qty===null?'':p.qty}}
   if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
   if(e.target.dataset&&e.target.dataset.cat&&e.target.files[0]){S.catImg={...(S.catImg||{}),[e.target.dataset.cat]:await readImg(e.target.files[0],e.target.dataset.cat==='hero'?1000:520)};await DB.saveSettings({catImg:S.catImg});panel();$('catMsg').textContent=t('saved')}
-  if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';$('imgInfo').textContent=t('imgWork');for(const f of fs)imgs.push(await readImg(f));await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}
+  if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';await addFiles(fs)}
+  if(e.target.id==='bulkf'){const fs=[...e.target.files];e.target.value='';await bulkRead(fs)}
+  if(e.target.dataset&&e.target.dataset.bassign!==undefined){bulk[+e.target.dataset.bassign].pid=e.target.value;bulkRender()}
+  if(e.target.id==='copyf'&&e.target.value){const o=list.find(x=>x.id===e.target.value);if(o){const src=o.imgs&&o.imgs.length?o.imgs:(o.img?[o.img]:[]);src.forEach(s=>{if(!imgs.includes(s))imgs.push(s)});e.target.value='';$('imgInfo').textContent=t('imgWork');await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}}
   if(e.target.id==='imp'&&e.target.files[0]){const d=JSON.parse(await e.target.files[0].text());for(const p of d.p)await DB.saveProduct(p);if(d.s)await DB.saveSettings(d.s);render()}
   }catch(err){alert(err.message)}
 });
