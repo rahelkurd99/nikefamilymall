@@ -71,23 +71,11 @@ customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن'
 Object.assign(D,D2);
 const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
 const COLORS={black:'#111',white:'#fff',red:'#d62828',blue:'#1d6fe0',green:'#2a9d4b',grey:'#8d8d8d',beige:'#d8c3a5',navy:'#14213d'};
-/* more colors (name in 3 languages + color). A product color is a key: a ready-made name ('black'), a custom color ('#aabbcc') or a mix of 2-3 parts joined with + ('black+white' = half black, half white) */
-Object.assign(COLORS,{lightgrey:'#d4d4d4',charcoal:'#36454f',brown:'#7b4a2d',tan:'#c19a6b',cream:'#f5efe0',khaki:'#a89f6b',olive:'#6b7a2d',darkgreen:'#0f5132',lime:'#9be22b',mint:'#98e0c0',teal:'#0e8c8c',turquoise:'#2ec4c4',sky:'#7cc4f5',royal:'#2447c9',purple:'#7b3fa0',lavender:'#b9a2e0',pink:'#f48fb1',hotpink:'#e91e8c',lightpink:'#f9d0dc',coral:'#ff7f6b',peach:'#ffcba4',orange:'#f77f00',yellow:'#f6d000',gold:'#d4af37',silver:'#c0c0c0',maroon:'#800020',darkred:'#8b1a1a',multi:'conic-gradient(#e63946,#f6d000,#2a9d4b,#1d6fe0,#9b5de5,#e63946)'});
-{const N={lightgrey:['خۆڵەمێشی کاڵ','Light Grey','رمادي فاتح'],charcoal:['خۆڵەمێشی تۆخ','Charcoal','فحمي'],brown:['قاوەیی','Brown','بني'],tan:['قاوەیی کاڵ','Tan','رملي'],cream:['کرێم','Cream','كريمي'],khaki:['خاکی','Khaki','كاكي'],olive:['زەیتوونی','Olive','زيتي'],darkgreen:['سەوزی تۆخ','Dark Green','أخضر غامق'],lime:['سەوزی کاڵ','Lime','ليموني'],mint:['نەعنایی','Mint','نعناعي'],teal:['شینی دەریایی','Teal','تيل'],turquoise:['فیرۆزەیی','Turquoise','فيروزي'],sky:['شینی ئاسمانی','Sky Blue','سماوي'],royal:['شینی ڕۆیاڵ','Royal Blue','أزرق ملكي'],purple:['مۆر','Purple','بنفسجي'],lavender:['لاڤەندەر','Lavender','لافندر'],pink:['پەمەیی','Pink','وردي'],hotpink:['پەمەیی تۆخ','Hot Pink','فوشي'],lightpink:['پەمەیی کاڵ','Light Pink','وردي فاتح'],coral:['مەرجانی','Coral','مرجاني'],peach:['شەفتالووی','Peach','خوخي'],orange:['پرتەقاڵی','Orange','برتقالي'],yellow:['زەرد','Yellow','أصفر'],gold:['زێڕی','Gold','ذهبي'],silver:['زیوی','Silver','فضي'],maroon:['عەنابی','Maroon','عنابي'],darkred:['سووری تۆخ','Dark Red','أحمر غامق'],multi:['ڕەنگاوڕەنگ','Multicolor','متعدد الألوان']};
- for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
-
 const CATS=['men','women','kids','shoes','acc'];
 
 const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let lang=store.get('nfm_lang','ku');
 const t=k=>T[lang][k]||k;
-/* color helpers: cbg(key) = CSS background (solid or half/half mix), cname(key) = name in the current language */
-const csolid=k=>k[0]==='#'?k:(COLORS[k]||'#ccc');
-function cbg(c){const p=String(c||'').split('+').filter(Boolean);if(!p.length)return'#ccc';if(p.length===1)return csolid(p[0]);const n=p.length;return'linear-gradient(90deg,'+p.map((k,i)=>csolid(k)+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')'}
-function nearestColor(h){const rgb=x=>{x=x.replace('#','');if(x.length===3)x=x.split('').map(c=>c+c).join('');const n=parseInt(x,16);return[n>>16&255,n>>8&255,n&255]};if(!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(h))return'';const a=rgb(h);let best='',bd=1e9;for(const k in COLORS){const v=COLORS[k];if(v[0]!=='#')continue;const b=rgb(v),d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(d<bd){bd=d;best=k}}return best}
-const cname1=k=>k[0]==='#'?t(nearestColor(k)):t(k);
-const cname=c=>c?String(c).split('+').filter(Boolean).map(cname1).join(lang==='en'?' & ':' و '):'';
-
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
 const pname=p=>p.n[lang]||p.n.en||p.n.ku;
@@ -121,17 +109,13 @@ const DB={
  async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
  async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
  /* ---- customer accounts (Google / Facebook / Apple) ---- */
- onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(u=>{if(u&&u.providerData&&u.providerData.some(x=>x.providerId==='google.com'))this.ensureUser(u).catch(()=>{});cb(u)})},
+ onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(cb)},
  async signUp(email,pass,x){
   const u=(await fau.createUserWithEmailAndPassword(email,pass)).user;
   if(x.name)await u.updateProfile({displayName:x.name});
   try{await u.sendEmailVerification()}catch(e){}
   await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now()});
   return u},
- async ensureUser(u){const ref=fdb.collection('users').doc(u.uid),d=await ref.get();if(!d.exists)await ref.set({uid:u.uid,email:u.email||'',name:u.displayName||'',phone:'',address:'',photo:u.photoURL||'',role:'customer',ts:Date.now()})},
- async signIn(n,ensure){const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});let r;
-  try{r=await fau.signInWithPopup(prov)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){await fau.signInWithRedirect(prov);return null}throw e}
-  if(ensure!==false)await this.ensureUser(r.user);return r.user},
  async resendVerify(){await fau.currentUser.sendEmailVerification()},
  async reset(email){await fau.sendPasswordResetEmail(email)},
  async signInEmail(email,pass){return (await fau.signInWithEmailAndPassword(email,pass)).user},
@@ -165,3 +149,15 @@ function applyLang(){
 }
 function setLang(l){lang=l;store.set('nfm_lang',l);applyLang();if(window.render)render();}
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
+
+/* ===== sections (sub-categories) ===== */
+/* Men / Women / Kids use the clothes sections, Shoes uses the shoe sections. Each product has ONE section (chosen in the admin page). */
+const SECS={clothes:['training','running','football','basketball','tennis','sportswear','casual','swimming'],shoes:['running','training','casual','lifestyle','basketball','tennis','football']};
+const SECALL=['training','running','football','basketball','tennis','sportswear','casual','swimming','lifestyle'];
+const secsFor=cs=>cs.includes('shoes')?SECS.shoes:SECS.clothes;
+Object.assign(T.ku,{sec_training:'ڕاهێنان',sec_running:'ڕاکردن',sec_football:'تۆپی پێ',sec_basketball:'باسکێتبۆڵ',sec_tennis:'تێنس',sec_sportswear:'جلی وەرزشی',sec_casual:'ڕۆژانە (کاژواڵ)',sec_swimming:'مەلەکردن',sec_lifestyle:'لایف ستایل',
+ secL:'بەش (سێکشن)',secHint:'بۆ نموونە: پیاوان ← ڕۆژانە. بۆ پێڵاو بەشەکانی پێڵاو دەردەکەون.',secNone:'— بەش هەڵبژێرە —',needSec:'تکایە بەشی بەرهەمەکە هەڵبژێرە (سێکشن)',noSec:'بێ بەش',secAll:'هەموو بەشەکان'});
+Object.assign(T.en,{sec_training:'Training',sec_running:'Running',sec_football:'Football',sec_basketball:'Basketball',sec_tennis:'Tennis',sec_sportswear:'Sportswear',sec_casual:'Casual',sec_swimming:'Swimming',sec_lifestyle:'Lifestyle',
+ secL:'Section',secHint:'Example: Men → Casual. For shoes the shoe sections are shown.',secNone:'— choose a section —',needSec:'Please choose the product section',noSec:'No section yet',secAll:'All sections'});
+Object.assign(T.ar,{sec_training:'تدريب',sec_running:'جري',sec_football:'كرة القدم',sec_basketball:'كرة السلة',sec_tennis:'تنس',sec_sportswear:'ملابس رياضية',sec_casual:'كاجوال',sec_swimming:'سباحة',sec_lifestyle:'لايف ستايل',
+ secL:'القسم',secHint:'مثال: رجال ← كاجوال. للأحذية تظهر أقسام الأحذية.',secNone:'— اختر القسم —',needSec:'يرجى اختيار قسم المنتج',noSec:'بدون قسم',secAll:'كل الأقسام'});
