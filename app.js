@@ -82,6 +82,8 @@ const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==nu
 let lang=store.get('nfm_lang','ku');
 const t=k=>T[lang][k]||k;
 /* ---------- time: everything is shown in Iraq time (Asia/Baghdad) ---------- */
+{const N={blockedMsg:['ئەم هەژمارە بلۆک کراوە. تکایە پەیوەندیمان پێوە بکە.','This account has been blocked. Please contact us.','تم حظر هذا الحساب. يرجى التواصل معنا.']};
+ for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
 {const N={addedAt:['زیادکراوە لە','Added','أضيف في'],updAt:['دوایین دەستکاری','Last edited','آخر تعديل'],agoNow:['ئێستا','Just now','الآن'],agoM:['{n} خولەک لەمەوپێش','{n} min ago','قبل {n} دقيقة'],agoH:['{n} کاتژمێر لەمەوپێش','{n} h ago','قبل {n} ساعة'],agoD:['{n} ڕۆژ لەمەوپێش','{n} days ago','قبل {n} يوم'],tzNote:['کاتی عێراق','Iraq time','توقيت العراق']};
  for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
 const TZ='Asia/Baghdad';
@@ -144,12 +146,31 @@ const DB={
  async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
  async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
  /* ---- customer accounts (Google / Facebook / Apple) ---- */
- onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(u=>{if(u&&u.providerData&&u.providerData.some(x=>x.providerId==='google.com'))this.ensureUser(u).catch(()=>{});cb(u)})},
+ onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(async u=>{if(u&&!u.isAnonymous){let ok=true;try{ok=await this.touchUser(u)}catch(e){}if(ok===false){cb(null);return}}cb(u)})},
+ /* every sign-in: remember the last login time + count, and sign out blocked accounts */
+ async touchUser(u){const ref=fdb.collection('users').doc(u.uid),prov=((u.providerData||[])[0]||{}).providerId||'password';let d;
+  try{d=await ref.get()}catch(e){return true}
+  if(!d.exists){if(prov==='google.com')await ref.set({uid:u.uid,email:u.email||'',name:u.displayName||'',phone:'',address:'',photo:u.photoURL||'',role:'customer',ts:Date.now(),lastLogin:Date.now(),loginCount:1,provider:prov}).catch(()=>{});return true}
+  if(d.data().status==='blocked'){try{await fau.signOut()}catch(e){}alert(t('blockedMsg'));return false}
+  const k='nfm_seen_'+u.uid;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');await ref.update({lastLogin:Date.now(),loginCount:firebase.firestore.FieldValue.increment(1),provider:prov}).catch(()=>{})}
+  return true},
+ /* roles: owner (set in the Firestore rules by e-mail) > admin > staff > customer. Blocked accounts have status 'blocked' */
+ role:'none',
+ async myRole(){if(!LIVE)return'owner';const u=fau.currentUser;if(!u){this.role='none';return'none'}
+  try{await fdb.collection('owner').doc('me').get();this.role='owner';await this.syncOwner(u);return'owner'}catch(e){}
+  try{const d=await fdb.collection('users').doc(u.uid).get(),x=d.exists?d.data():{};this.role=x.status==='blocked'?'blocked':(['admin','staff'].includes(x.role)?x.role:'customer')}catch(e){this.role='customer'}
+  return this.role},
+ async syncOwner(u){try{const ref=fdb.collection('users').doc(u.uid),d=await ref.get(),x=d.exists?d.data():null,b={uid:u.uid,email:u.email||'',name:(x&&x.name)||u.displayName||'',photo:(x&&x.photo)||u.photoURL||'',role:'owner',lastLogin:Date.now(),provider:((u.providerData||[])[0]||{}).providerId||'password'};
+  if(!x)b.ts=Date.now();const k='nfm_own_'+u.uid;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');b.loginCount=firebase.firestore.FieldValue.increment(1)}
+  await ref.set(b,{merge:true})}catch(e){}},
+ async setUser(uid,patch){await fdb.collection('users').doc(uid).update(patch)},
+ async delUser(uid){await fdb.collection('users').doc(uid).delete()},
  async signUp(email,pass,x){
   const u=(await fau.createUserWithEmailAndPassword(email,pass)).user;
   if(x.name)await u.updateProfile({displayName:x.name});
   try{await u.sendEmailVerification()}catch(e){}
-  await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now()});
+  sessionStorage.setItem('nfm_seen_'+u.uid,'1');
+  await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now(),lastLogin:Date.now(),loginCount:1,provider:'password'});
   return u},
  async ensureUser(u){const ref=fdb.collection('users').doc(u.uid),d=await ref.get();if(!d.exists)await ref.set({uid:u.uid,email:u.email||'',name:u.displayName||'',phone:'',address:'',photo:u.photoURL||'',role:'customer',ts:Date.now()})},
  async signIn(n,ensure){const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});let r;
@@ -165,7 +186,7 @@ const DB={
  async myCoupons(uid){const s=await fdb.collection('coupons').where('uid','==',uid).get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
  /* ---- admin only ---- */
  async login(e,p){if(LIVE){try{await fau.signInWithEmailAndPassword(e,p);return true}catch(x){return false}}if(p===(await this.settings()).pass){sessionStorage.setItem('nfm_ok','1');return true}return false},
- async isAdmin(){try{await fdb.collection('users').limit(1).get();return true}catch(e){return false}},
+ async isAdmin(){const r=await this.myRole();return['owner','admin','staff'].includes(r)},
  onAdmin(cb){if(!LIVE){cb(sessionStorage.getItem('nfm_ok')==='1',null);return}fau.onAuthStateChanged(async u=>cb(u?await this.isAdmin():false,u))},
  logout(){if(LIVE)return fau.signOut();sessionStorage.removeItem('nfm_ok')},
  watchOrders(cb){return fdb.collection('orders').orderBy('ts','desc').onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error(e))},
