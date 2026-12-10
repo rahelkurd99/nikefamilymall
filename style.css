@@ -477,3 +477,17 @@ small.tm{display:block;color:var(--muted);font-size:.78rem;line-height:1.6}
 .uact{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);padding-top:10px}
 .uact select{flex:1;min-width:120px}
 .pill.danger{background:#fdecec;border-color:#d62828;color:#b42318}
+
+/* ===== v18: وێنەی خێرا ===== */
+.drop{position:relative;display:grid;gap:4px;place-items:center;text-align:center;padding:22px 14px;border:2.5px dashed var(--accent);border-radius:16px;background:#fff7f1;cursor:pointer;transition:.15s}
+.drop.hot{background:#ffe6d6;transform:scale(1.01)}
+.drop input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}
+.drop small{color:var(--muted)}
+.mode{display:flex;gap:14px;flex-wrap:wrap}
+.panel .mode input[type=radio]{width:auto}
+.mode label{display:flex;gap:6px;align-items:center;font-weight:600}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.bg.un{grid-template-columns:auto minmax(0,1fr);background:#fff8e6;border-color:#f0c060}
+.bth{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.bthumb{display:inline-block;width:46px;height:46px;border-radius:8px;background:#eee center/cover;border:1px solid var(--line)}
+.msg.okk{color:#2a9d4b;font-weight:700}.msg.bad{color:#9a4a00;font-weight:700}
