@@ -10,25 +10,34 @@ Object.assign(T.ar,{waCat:'الفئة',waPrice:'السعر',qualT:'الجودة 
 Object.assign(T.ku,{soldOut:'نەماوە',soldMsg:'ئەم بەرهەمە لە ئێستادا نەماوە',maxQ:'زۆرترین بڕی بەردەستت هەڵبژاردووە'});
 Object.assign(T.en,{soldOut:'Out of stock',soldMsg:'This product is currently out of stock',maxQ:'You have chosen the maximum available amount'});
 Object.assign(T.ar,{soldOut:'نفذت الكمية',soldMsg:'هذا المنتج غير متوفر حالياً',maxQ:'لقد اخترت أقصى كمية متاحة'});
+Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)',or:'یان',askPrice:'نرخ بپرسە',askPriceMsg:'بۆ زانینی نرخ، پەیوەندیمان پێوە بکە لە واتساپ',disc:'ئەمە وێبسایتی فەرمی نییە و لقێکە لە لقەکانی Iraq Fashion and Sport.'});
+Object.assign(T.en,{google:'Continue with Google (Gmail)',or:'or',askPrice:'Ask for price',askPriceMsg:'Contact us on WhatsApp to know the price',disc:'This is not an official website. It is one of the branches of Iraq Fashion and Sport.'});
+Object.assign(T.ar,{google:'المتابعة عبر Google (Gmail)',or:'أو',askPrice:'اسأل عن السعر',askPriceMsg:'تواصل معنا عبر واتساب لمعرفة السعر',disc:'هذا ليس الموقع الرسمي، بل هو أحد فروع Iraq Fashion and Sport.'});
+const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 /* store.js - the customer page */
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
-let P=[],S={...DEF},cat='all',sec='all',gen='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
+let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
 const pct=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0;
 const isNew=p=>(p.ts||0)>1e12&&Date.now()-p.ts<14*864e5; // products added in the last 14 days
-const dots=(p)=>p.colors.map(c=>`<span class="dot" style="background:${COLORS[c]}" title="${t(c)}"></span>`).join('');
+const dots=(p)=>(p.colors||[]).map(c=>`<span class="dot" style="background:${cbg(c)}" title="${esc(cname(c))}"></span>`).join('');
 const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}">${p.img?'':'<span class="lg"></span>'}${pct(p)?`<em class="badge">-${pct(p)}%</em>`:''}${isNew(p)?`<em class="badge new">${t('new')}</em>`:''}${soldOut(p)?`<em class="soldtag">${t('soldOut')}</em>`:''}</div>`;
 
 /* stock: the number is typed in the admin page. Empty = not tracked (always available), 0 = out of stock. The customer only ever sees "out of stock". */
 const stockOf=p=>(p.qty===undefined||p.qty===null||p.qty==='')?Infinity:Math.max(0,+p.qty||0);
 const soldOut=p=>stockOf(p)<=0;
+const hasPrice=p=>+p.price>0;   // price is optional in the admin; no price = "ask for price"
+/* sections: sport types inside Men/Women/Kids and inside Shoes; gender helpers */
+const TYPES_G=['training','running','football','basketball','tennis','sportswear','casual','swimming'],TYPES_S=['running','training','casual','lifestyle','basketball','tennis','football'],GENS=['men','women','kids'];
+let sub='all',gen='all';
+const ptypes=p=>p.types||[];
+const pgens=p=>GENS.filter(g=>pcats(p).includes(g));
+const gk=p=>{const g=pgens(p);return g.length===1?g[0]:(g.length>1?'uni':'')};
 const pcats=p=>(p.cats&&p.cats.length?p.cats:[p.cat]).filter(Boolean);
-/* coloured gender tags (men / women / kids) + the section tag */
-const gtags=p=>['men','women','kids'].filter(g=>pcats(p).includes(g)).map(g=>`<span class="gtag g-${g}">${t(g)}</span>`).join('')+(p.sec?`<span class="gtag s">${t('sec_'+p.sec)}</span>`:'');
 const prodLink=p=>location.href.split('#')[0].split('?')[0]+'?p='+encodeURIComponent(p.id);
 /* the WhatsApp message about one product: name, category, price, chosen size/color and a link that opens that exact product */
-function askMsg(p,x){const L=[t('waAsk'),'🛍 '+pname(p),'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '),'💲 '+t('waPrice')+': '+fmt(p.price)];
-  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color)L.push('🎨 '+t('color')+': '+t(x.color));L.push('🔗 '+prodLink(p));return L.join('\n')}
+function askMsg(p,x){const L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',hasPrice(p)?'💲 '+t('waPrice')+': '+fmt(p.price):''];
+  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color));L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
 
 function render(){
   $('fAddr').textContent=S.addr;$('fAddr2').textContent=S.addr+(S.phone?' · '+S.phone:'');$('fHours').textContent=S.hours;
@@ -43,18 +52,20 @@ function render(){
   const mp=Math.max(0,...P.map(pct)),pp=$('promoPct');if(pp)pp.textContent=mp?t('upTo').replace('{n}',mp):t('sale');
   [['promo1',CI.p1],['promo2',CI.p2]].forEach(([id,im])=>{const e=$(id);if(e)e.style.backgroundImage=im?`linear-gradient(#0007,#0007),url(${im})`:''});
   $('chips').innerHTML=['all',...CATS,'sale','new'].map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${t(c)}</button>`).join('');
-  const q=$('q').value.trim().toLowerCase();
-  /* section buttons: Men / Women / Kids show the clothes sections, Shoes shows a gender row + the shoe sections */
-  const se=$('secs');
-  if(se){const grp=['men','women','kids'].includes(cat)?SECS.clothes:(cat==='shoes'?SECS.shoes:null);
-    if(!grp)se.innerHTML='';else{
-      const base=P.filter(p=>pcats(p).includes(cat)&&(gen==='all'||pcats(p).includes(gen)));
-      const gr=cat==='shoes'?`<div class="srow">${['all','men','women','kids'].map(g=>`<button class="chip g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}</button>`).join('')}</div>`:'';
-      se.innerHTML=gr+`<div class="srow">${['all',...grp].map(k=>{const n=k==='all'?base.length:base.filter(p=>p.sec===k).length;return`<button class="chip ${k===sec?'on':''}" data-sec="${k}">${k==='all'?t('all'):t('sec_'+k)} <small>${n}</small></button>`}).join('')}</div>`}}
-  const list=P.filter(p=>(cat==='all'||pcats(p).includes(cat)||(cat==='sale'&&pct(p))||(cat==='new'&&isNew(p)))&&(sec==='all'||p.sec===sec)&&(gen==='all'||pcats(p).includes(gen))&&(!q||Object.values(p.n).join(' ').toLowerCase().includes(q)));
-  $('grid').innerHTML=list.length?list.map(p=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}">${ph(p)}
-    <div class="info"><div>${esc(pname(p))}</div><div class="gt">${gtags(p)}</div><span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}
-    <div class="dots">${dots(p)}</div></div></button>`).join(''):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
+  const q=$('q').value.trim().toLowerCase(),isG=GENS.includes(cat),gsel=isG?'all':gen;
+  const base=P.filter(p=>(cat==='all'||pcats(p).includes(cat)||(cat==='sale'&&pct(p))||(cat==='new'&&isNew(p)))&&(!q||Object.values(p.n).join(' ').toLowerCase().includes(q)));
+  const byGen=base.filter(p=>gsel==='all'||pgens(p).includes(gsel)),list=byGen.filter(p=>sub==='all'||ptypes(p).includes(sub));
+  /* sub bar: who is it for (men / women / kids) + sport type */
+  const tl=isG?TYPES_G:(cat==='shoes'?TYPES_S:null);let sb='';
+  if(!isG)sb+=`<div class="subrow"><b>${t('genBy')}</b><div class="seg">${['all',...GENS].map(g=>`<button type="button" class="g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}<i>${g==='all'?base.length:base.filter(p=>pgens(p).includes(g)).length}</i></button>`).join('')}</div></div>`;
+  if(tl)sb+=`<div class="subrow types"><b>${t('typeBy')}</b>${['all',...tl].map(k=>{const n=k==='all'?byGen.length:byGen.filter(p=>ptypes(p).includes(k)).length;return`<button type="button" class="chip ${k===sub?'on':''} ${n?'':'zero'}" data-sub="${k}">${t(k==='all'?'alltypes':k)}<i>${n}</i></button>`}).join('')}</div>`;
+  $('subbar').innerHTML=sb;
+  const card=p=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
+    <div class="info">${!isG&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${hasPrice(p)?`<span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
+    <div class="dots">${dots(p)}</div></div></button>`;
+  /* men and women products are shown in separate, clearly labelled groups */
+  const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&gsel==='all'&&groups.length>=2;
+  $('grid').innerHTML=list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(card).join('')).join(''):list.map(card).join('')):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
   $('openAcct').hidden=!DB.live;$('openAcct').textContent=U?((U.displayName||U.email||'').split(' ')[0]||'👤'):t('signIn');
   $('couponBox').innerHTML=U?(myC.filter(c=>!c.used).map(c=>`<b>${esc(c.id)}</b><small>-${c.percent}% ${esc(c.note||'')}</small>`).join('')||`<small>${t('noCoupons')}</small>`):'';
   $('getC').hidden=!DB.live||!!U;
@@ -73,14 +84,14 @@ function openP(id,keep){
   $('box').innerHTML=`<div class="gal">${ph({...cur,img:im[sel.i]||''})}${im.length>1?`<div class="ths">${im.map((s,n)=>`<button class="th ${n===sel.i?'on':''}" data-gi="${n}" style="background-image:url(${s})" aria-label="photo ${n+1}"></button>`).join('')}</div>`:''}</div><div class="body">
    <button class="x" data-close="1" aria-label="close">×</button>
    <h2>${esc(pname(cur))}</h2>
-    <div class="cats">${pcats(cur).map(c=>`<span class="tag ${['men','women','kids'].includes(c)?'gtag g-'+c:''}">${t(c)}</span>`).join('')}${cur.sec?`<span class="tag">${t('sec_'+cur.sec)}</span>`:''}</div>
-   <p><span class="price">${fmt(cur.price)}</span>${cur.old>cur.price?`<span class="old">${fmt(cur.old)}</span>`:''}</p>
+    <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
+   <p>${hasPrice(cur)?`<span class="price">${fmt(cur.price)}</span>${cur.old>cur.price?`<span class="old">${fmt(cur.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</p>
    ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<p class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</p>`:''}
-    <p style="margin-top:12px"><b>${t('size')}</b></p>
-   <div>${cur.sizes.map(s=>`<button class="pill ${s===sel.size?'on':''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-   <p style="margin-top:12px"><b>${t('color')}</b></p>
-   <div class="sw" style="gap:10px">${cur.colors.map(c=>`<button class="dot ${c===sel.color?'on':''}" data-color="${c}" style="background:${COLORS[c]};width:28px;height:28px;padding:0" title="${t(c)}" aria-label="${t(c)}"></button>`).join('')}</div>
-   ${soldOut(cur)?`<p class="soldmsg">${t('soldMsg')}</p>`:`<p style="margin-top:12px"><b>${t('qty')}</b></p>
+    ${cur.sizes&&cur.sizes.length?`<p style="margin-top:12px"><b>${t('size')}</b></p>
+   <div>${cur.sizes.map(s=>`<button class="pill ${s===sel.size?'on':''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
+    ${cur.colors&&cur.colors.length?`<p style="margin-top:12px"><b>${t('color')}</b></p>
+   <div class="sw" style="gap:10px">${cur.colors.map(c=>`<button class="dot ${c===sel.color?'on':''}" data-color="${esc(c)}" style="background:${cbg(c)};width:30px;height:30px;padding:0" title="${esc(cname(c))}" aria-label="${esc(cname(c))}"></button>`).join('')}</div>${sel.color?`<small class="cname">${esc(cname(sel.color))}</small>`:''}`:''}
+   ${soldOut(cur)||!hasPrice(cur)?`<p class="${soldOut(cur)?'soldmsg':'askmsg'}">${soldOut(cur)?t('soldMsg'):t('askPriceMsg')}</p>`:`<p style="margin-top:12px"><b>${t('qty')}</b></p>
    <div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div>
    <p id="warn" style="color:#d62828;min-height:1.5em;margin-top:8px"></p>
    <button class="btn" id="addBtn">${t('add')} · ${fmt(cur.price*sel.qty)}</button>`}
@@ -91,7 +102,7 @@ function openP(id,keep){
 function drawCart(){
   let sum=0;
   const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=soldOut(p);if(!so)sum+=p.price*i.qty;
-    return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc(i.size)} · ${t(i.color)}</small>
+    return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc([i.size,i.color?cname(i.color):''].filter(Boolean).join(' · '))}</small>
     ${so?`<div class="soldtxt">${t('soldOut')}</div>`:`<div class="qty sm"><button data-cq="${n}:-1">−</button><span>${i.qty}</span><button data-cq="${n}:1">+</button></div>`}</div>
     <div>${so?'':fmt(p.price*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
   const cs=myC.filter(c=>!c.used),pc=(cs.find(c=>c.id===selC)||{}).percent||0,disc=sum*pc/100;if(!pc)selC='';
@@ -125,6 +136,7 @@ async function openAcct(){
   if(U)await U.reload().catch(()=>{});
   if(!U){const up=acctMode==='up';
     b.innerHTML=`<div class="body"><button class="x" data-close="1" aria-label="close">×</button>
+   <button class="btn gbtn" id="googleGo">${GSVG} ${t('google')}</button><div class="or"><span>${t('or')}</span></div>
    <div class="tabs"><button class="chip ${up?'':'on'}" data-amode="in">${t('login')}</button><button class="chip ${up?'on':''}" data-amode="up">${t('signUp')}</button></div>
    ${up?`<input id="aName" placeholder="${t('nameL')}" autocomplete="name"><input id="aPhone" type="tel" dir="ltr" placeholder="${t('phoneL')}" autocomplete="tel"><input id="aAddr" placeholder="${t('addr')}">`:''}
    <input id="aEmail" type="email" dir="ltr" placeholder="${t('email')}" autocomplete="email"><input id="aPass" type="password" dir="ltr" placeholder="${t('pass')}" autocomplete="${up?'new-password':'current-password'}">
@@ -149,7 +161,7 @@ const saveCart=()=>{store.set('nfm2_cart',cart);render()};
 function send(){
   let sum=0;
   const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return'';sum+=p.price*i.qty;
-    return`• ${pname(p)} | ${t('size')}: ${i.size} | ${t('color')}: ${t(i.color)} | ×${i.qty} | ${fmt(p.price*i.qty)}\n  ${prodLink(p)}`});
+    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}| ×${i.qty} | ${fmt(p.price*i.qty)}\n  ${prodLink(p)}`});
   const cp=selC;
   const msg=`${t('store')}\n${lines.filter(Boolean).join('\n')}\n${t('total')}: ${fmt(sum)}${cp?'\n'+t('yourC')+': '+cp:''}`;
   window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg),'_blank');
@@ -175,10 +187,11 @@ document.addEventListener('click',e=>{
   else if(g('#mPlay')){if(yp&&yp.getPlayerState)yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo();else want=true}
   else if(g('#mClose')){if(yp&&yp.pauseVideo)yp.pauseVideo();want=false;$('music').hidden=true;$('mOpen').hidden=false}
   else if(g('#mOpen')){$('music').hidden=false;$('mOpen').hidden=true}
-  else if(g('[data-sec]')){sec=g('[data-sec]').dataset.sec;render()}
-  else if(g('[data-gen]')){gen=g('[data-gen]').dataset.gen;sec='all';render()}
-  else if(g('[data-c]')){cat=g('[data-c]').dataset.c;sec='all';gen='all';render();if(g('[data-go]'))$('shop').scrollIntoView({behavior:'smooth'})}
+  else if(g('[data-sub]')){sub=g('[data-sub]').dataset.sub;render()}
+  else if(g('[data-gen]')){gen=g('[data-gen]').dataset.gen;sub='all';render()}
+  else if(g('[data-c]')){const nc=g('[data-c]').dataset.c;if(nc!==cat){sub='all';gen='all'}cat=nc;render();if(g('[data-go]'))$('shop').scrollIntoView({behavior:'smooth'})}
   else if(g('#getC')||g('#openAcct')){openAcct()}
+  else if(g('#googleGo')){oauth('google')}
   else if(g('[data-amode]')){acctMode=g('[data-amode]').dataset.amode;openAcct()}
   else if(g('#authGo')){authGo()}
   else if(g('#resendV')){const b=g('#resendV');DB.resendVerify().then(()=>{b.parentElement.textContent=t('verifySent')}).catch(x=>{b.parentElement.textContent=x.message})}
@@ -191,8 +204,8 @@ document.addEventListener('click',e=>{
   else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;openP(cur.id,true)}
   else if(g('[data-q]')){const mx=Math.min(50,stockOf(cur)),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
   else if(g('#addBtn')){
-    if(!sel.size||!sel.color){$('warn').textContent=t('pick');return}
-    if(soldOut(cur))return;
+    if((cur.sizes&&cur.sizes.length&&!sel.size)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
+    if(soldOut(cur)||!hasPrice(cur))return;
     const f=cart.find(i=>i.id===cur.id&&i.size===sel.size&&i.color===sel.color);
     f?f.qty=Math.min(stockOf(cur),f.qty+sel.qty):cart.push({id:cur.id,size:sel.size,color:sel.color,qty:sel.qty});
     $('modal').classList.remove('open');saveCart();$('drawer').classList.add('open');drawCart();
