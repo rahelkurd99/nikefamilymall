@@ -1,1207 +1,435 @@
-/* catalog.js - the shop's stock list (from the Excel file), names in 3 languages. Used by the admin page to pick a product quickly.
-   k = original name in the Excel, cats = site categories, sz = clothing sizes to tick, cs = other size text, d = group (shoes / clothes / acc), sec = suggested section (running, training, casual ...) */
-window.CATALOG=[
-{
-"k": "I85",
-"en": "I85 · Men's Basketball Shoes",
-"ku": "پێڵاوی باسکێتبۆڵی پیاوان – I85",
-"ar": "حذاء كرة سلة رجالي – I85",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIQ6576-001, NKIQ6576-100",
-"qty": 21,
-"sec": "basketball"
-},
-{
-"k": "JORDAN COURT CONNECT LOW BP",
-"en": "Jordan Court Connect Low · Little Kids' Basketball Shoes",
-"ku": "پێڵاوی باسکێتبۆڵی منداڵانی بچووک – Jordan Court Connect Low",
-"ar": "حذاء كرة سلة للأطفال الصغار – Jordan Court Connect Low",
-"cats": [
-"kids",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIQ6046-101, NKIQ6046-104",
-"qty": 24,
-"sec": "basketball"
-},
-{
-"k": "JORDAN COURT CONNECT LOW",
-"en": "Jordan Court Connect Low · Men's Basketball Shoes",
-"ku": "پێڵاوی باسکێتبۆڵی پیاوان – Jordan Court Connect Low",
-"ar": "حذاء كرة سلة رجالي – Jordan Court Connect Low",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIQ5698-004",
-"qty": 11,
-"sec": "basketball"
-},
-{
-"k": "JORDAN FLIGHT COURT",
-"en": "Jordan Flight Court · Men's Basketball Shoes",
-"ku": "پێڵاوی باسکێتبۆڵی پیاوان – Jordan Flight Court",
-"ar": "حذاء كرة سلة رجالي – Jordan Flight Court",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHF3255-016, NKHF3255-111",
-"qty": 20,
-"sec": "basketball"
-},
-{
-"k": "NIKE ACG PEGASUS TRAIL GTX",
-"en": "Nike ACG Pegasus Trail GORE-TEX · Men's Trail Running Shoes",
-"ku": "پێڵاوی ڕاکردنی ڕێگای سروشتی پیاوان – Nike ACG Pegasus Trail GORE-TEX",
-"ar": "حذاء جري للمسارات الوعرة رجالي – Nike ACG Pegasus Trail GORE-TEX",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIQ1084-001",
-"qty": 10,
-"sec": "running"
-},
-{
-"k": "W NIKE COURT VISION LO 1",
-"en": "Nike Court Vision Low 1 · Women's Sneakers",
-"ku": "پێڵاوی وەرزشی ژنان – Nike Court Vision Low 1",
-"ar": "حذاء رياضي نسائي – Nike Court Vision Low 1",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIM1652-002",
-"qty": 11,
-"sec": "casual"
-},
-{
-"k": "W NIKE COURT VISION LO BE",
-"en": "Nike Court Vision Low BE · Women's Sneakers",
-"ku": "پێڵاوی وەرزشی ژنان – Nike Court Vision Low BE",
-"ar": "حذاء رياضي نسائي – Nike Court Vision Low BE",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKDH3158-100, NKDH3158-101",
-"qty": 26,
-"sec": "casual"
-},
-{
-"k": "NIKE COURT VISION LO NN P",
-"en": "Nike Court Vision Low Next Nature · Men's Sneakers",
-"ku": "پێڵاوی وەرزشی پیاوان – Nike Court Vision Low Next Nature",
-"ar": "حذاء رياضي رجالي – Nike Court Vision Low Next Nature",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHM9862-001",
-"qty": 10,
-"sec": "casual"
-},
-{
-"k": "WMNS NIKE COURT VISION LO SE",
-"en": "Nike Court Vision Low SE · Women's Sneakers",
-"ku": "پێڵاوی وەرزشی ژنان – Nike Court Vision Low SE",
-"ar": "حذاء رياضي نسائي – Nike Court Vision Low SE",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIV5530-101",
-"qty": 9,
-"sec": "casual"
-},
-{
-"k": "NIKE COURT VISION LO TRK3",
-"en": "Nike Court Vision Low TRK3 · Men's Sneakers",
-"ku": "پێڵاوی وەرزشی پیاوان – Nike Court Vision Low TRK3",
-"ar": "حذاء رياضي رجالي – Nike Court Vision Low TRK3",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIV4794-237",
-"qty": 11,
-"sec": "casual"
-},
-{
-"k": "NIKE DOWNSHIFTER 14 PRINT",
-"en": "Nike Downshifter 14 Print · Men's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی پیاوان – Nike Downshifter 14 Print",
-"ar": "حذاء جري رجالي – Nike Downshifter 14 Print",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIV5988-001",
-"qty": 12,
-"sec": "running"
-},
-{
-"k": "NIKE DOWNSHIFTER 14",
-"en": "Nike Downshifter 14 · Men's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی پیاوان – Nike Downshifter 14",
-"ar": "حذاء جري رجالي – Nike Downshifter 14",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIB1895-200, NKIB1895-402",
-"qty": 19,
-"sec": "running"
-},
-{
-"k": "NIKE QUEST 7",
-"en": "Nike Quest 7 · Men's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی پیاوان – Nike Quest 7",
-"ar": "حذاء جري رجالي – Nike Quest 7",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIM6368-001, NKIM6368-003, NKIM6368-006, NKIM6368-200",
-"qty": 44,
-"sec": "running"
-},
-{
-"k": "W NIKE QUEST 7",
-"en": "Nike Quest 7 · Women's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی ژنان – Nike Quest 7",
-"ar": "حذاء جري نسائي – Nike Quest 7",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIM9291-004",
-"qty": 12,
-"sec": "running"
-},
-{
-"k": "NIKE REVOLUTION 8 EASYON",
-"en": "Nike Revolution 8 EasyOn · Men's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی پیاوان – Nike Revolution 8 EasyOn",
-"ar": "حذاء جري رجالي – Nike Revolution 8 EasyOn",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHQ2414-007",
-"qty": 10,
-"sec": "running"
-},
-{
-"k": "W NIKE REVOLUTION 8 EASYON",
-"en": "Nike Revolution 8 EasyOn · Women's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی ژنان – Nike Revolution 8 EasyOn",
-"ar": "حذاء جري نسائي – Nike Revolution 8 EasyOn",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHQ2415-104, NKHQ2415-105",
-"qty": 19,
-"sec": "running"
-},
-{
-"k": "NIKE REVOLUTION 8 PRINT",
-"en": "Nike Revolution 8 Print · Men's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی پیاوان – Nike Revolution 8 Print",
-"ar": "حذاء جري رجالي – Nike Revolution 8 Print",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIR0233-001",
-"qty": 11,
-"sec": "running"
-},
-{
-"k": "W NIKE REVOLUTION 8 PRINT",
-"en": "Nike Revolution 8 Print · Women's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی ژنان – Nike Revolution 8 Print",
-"ar": "حذاء جري نسائي – Nike Revolution 8 Print",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIR0208-001",
-"qty": 11,
-"sec": "running"
-},
-{
-"k": "NIKE REVOLUTION 8",
-"en": "Nike Revolution 8 · Men's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی پیاوان – Nike Revolution 8",
-"ar": "حذاء جري رجالي – Nike Revolution 8",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHJ9198-012",
-"qty": 13,
-"sec": "running"
-},
-{
-"k": "W NIKE REVOLUTION 8",
-"en": "Nike Revolution 8 · Women's Running Shoes",
-"ku": "پێڵاوی ڕاکردنی ژنان – Nike Revolution 8",
-"ar": "حذاء جري نسائي – Nike Revolution 8",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHJ8485-112",
-"qty": 10,
-"sec": "running"
-},
-{
-"k": "TEAM HUSTLE D 12 GS",
-"en": "Nike Team Hustle D 12 · Big Kids' Basketball Shoes",
-"ku": "پێڵاوی باسکێتبۆڵی منداڵانی گەورە – Nike Team Hustle D 12",
-"ar": "حذاء كرة سلة للأطفال الكبار – Nike Team Hustle D 12",
-"cats": [
-"kids",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHF6279-107",
-"qty": 8,
-"sec": "basketball"
-},
-{
-"k": "TEAM HUSTLE D 12 PS",
-"en": "Nike Team Hustle D 12 · Little Kids' Basketball Shoes",
-"ku": "پێڵاوی باسکێتبۆڵی منداڵانی بچووک – Nike Team Hustle D 12",
-"ar": "حذاء كرة سلة للأطفال الصغار – Nike Team Hustle D 12",
-"cats": [
-"kids",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHF6280-107",
-"qty": 11,
-"sec": "basketball"
-},
-{
-"k": "W NIKE V5 RNR",
-"en": "Nike V5 RNR · Women's Sneakers",
-"ku": "پێڵاوی وەرزشی ژنان – Nike V5 RNR",
-"ar": "حذاء رياضي نسائي – Nike V5 RNR",
-"cats": [
-"women",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKHQ7901-012",
-"qty": 10,
-"sec": "casual"
-},
-{
-"k": "VAPOR 17 ACADEMY TF T",
-"en": "Nike Vapor 17 Academy TF · Men's Football Boots (Turf)",
-"ku": "پێڵاوی تۆپی پێی پیاوان (زەوی دەستکرد) – Nike Vapor 17 Academy TF",
-"ar": "حذاء كرة قدم رجالي (عشب صناعي) – Nike Vapor 17 Academy TF",
-"cats": [
-"men",
-"shoes"
-],
-"sz": [],
-"cs": "",
-"d": "shoes",
-"code": "NKIQ2406-900",
-"qty": 12,
-"sec": "football"
-},
-{
-"k": "M NK DF FORM GFX JACKET",
-"en": "Nike Dri-FIT Form · Men's Training Jacket",
-"ku": "جاکێتی ڕاهێنانی پیاوان – Nike Dri-FIT Form",
-"ar": "جاكيت تدريب رجالي – Nike Dri-FIT Form",
-"cats": [
-"men"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM3607-010",
-"qty": 8,
-"sec": "training"
-},
-{
-"k": "M NK DF UV FLEX FLC JOGGER GFX",
-"en": "Nike Dri-FIT UV Flex · Men's Fleece Joggers",
-"ku": "پانتۆڵی جۆگەری فلیسی پیاوان – Nike Dri-FIT UV Flex",
-"ar": "بنطال جوجر فليس رجالي – Nike Dri-FIT UV Flex",
-"cats": [
-"men"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM3605-010",
-"qty": 8,
-"sec": "casual"
-},
-{
-"k": "K NK DF HDY NVLTY",
-"en": "Nike Dri-FIT · Kids' Hoodie",
-"ku": "هۆدی منداڵان – Nike Dri-FIT",
-"ar": "هودي للأطفال – Nike Dri-FIT",
-"cats": [
-"kids"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIO8739-372",
-"qty": 8,
-"sec": "casual"
-},
-{
-"k": "K NK DF PANT NVLTY",
-"en": "Nike Dri-FIT · Kids' Pants",
-"ku": "پانتۆڵی منداڵان – Nike Dri-FIT",
-"ar": "بنطال للأطفال – Nike Dri-FIT",
-"cats": [
-"kids"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIO3382-372",
-"qty": 8,
-"sec": "casual"
-},
-{
-"k": "W NP DF SMLS FZ MIDLAYER",
-"en": "Nike Pro Dri-FIT Seamless · Women's Full-Zip Midlayer",
-"ku": "بلووزی زیپدار ی ژنان – Nike Pro Dri-FIT Seamless",
-"ar": "ميدلاير بسحاب كامل نسائي – Nike Pro Dri-FIT Seamless",
-"cats": [
-"women"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIO4466-010",
-"qty": 9,
-"sec": "training"
-},
-{
-"k": "W NSW CLUB SS TEE ICN FTRA",
-"en": "Nike Sportswear Club · Women's T-Shirt",
-"ku": "تیشێرتی ژنان – Nike Sportswear Club",
-"ar": "تيشيرت نسائي – Nike Sportswear Club",
-"cats": [
-"women"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKDX7906-486",
-"qty": 10,
-"sec": "sportswear"
-},
-{
-"k": "G NSW FLC TOP DANCE FA26",
-"en": "Nike Sportswear Fleece Dance · Girls' Fleece Top",
-"ku": "بلووزی فلیسی کچان – Nike Sportswear Fleece Dance",
-"ar": "توب فليس بناتي – Nike Sportswear Fleece Dance",
-"cats": [
-"kids"
-],
-"sz": [
-"S",
-"M",
-"L"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM5607-211",
-"qty": 6,
-"sec": "sportswear"
-},
-{
-"k": "G NSW FLC PANT FA26",
-"en": "Nike Sportswear Fleece · Girls' Fleece Pants",
-"ku": "پانتۆڵی فلیسی کچان – Nike Sportswear Fleece",
-"ar": "بنطال فليس بناتي – Nike Sportswear Fleece",
-"cats": [
-"kids"
-],
-"sz": [
-"S",
-"M",
-"L"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM4930-211",
-"qty": 6,
-"sec": "sportswear"
-},
-{
-"k": "W NSW TCH FLC WR FZ HDY 2",
-"en": "Nike Sportswear Tech Fleece Windrunner · Women's Full-Zip Hoodie",
-"ku": "هۆدی زیپدار ی ژنان – Nike Sportswear Tech Fleece Windrunner",
-"ar": "هودي بسحاب كامل نسائي – Nike Sportswear Tech Fleece Windrunner",
-"cats": [
-"women"
-],
-"sz": [
-"XS",
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKHV6747-010, NKHV6747-486",
-"qty": 15,
-"sec": "sportswear"
-},
-{
-"k": "W NSW TCH FLC MR JGGER 2",
-"en": "Nike Sportswear Tech Fleece · Women's Joggers",
-"ku": "پانتۆڵی جۆگەری ژنان – Nike Sportswear Tech Fleece",
-"ar": "بنطال جوجر نسائي – Nike Sportswear Tech Fleece",
-"cats": [
-"women"
-],
-"sz": [
-"XS",
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKHV6779-010, NKHV6779-486",
-"qty": 15,
-"sec": "sportswear"
-},
-{
-"k": "W NK STDO FLC MW MR STD OH PNT",
-"en": "Nike Studio Fleece · Women's Fleece Pants",
-"ku": "پانتۆڵی فلیسی ژنان – Nike Studio Fleece",
-"ar": "بنطال فليس نسائي – Nike Studio Fleece",
-"cats": [
-"women"
-],
-"sz": [
-"XS",
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM8078-259",
-"qty": 10,
-"sec": "training"
-},
-{
-"k": "W NK STDO FLC MW OS CROP QZ",
-"en": "Nike Studio Fleece · Women's Oversized Crop Top (Quarter-Zip)",
-"ku": "بلووزی کرۆپی گەورەی ژنان (نیوە زیپ) – Nike Studio Fleece",
-"ar": "توب كروب واسع نسائي (سحاب نصفي) – Nike Studio Fleece",
-"cats": [
-"women"
-],
-"sz": [
-"XS",
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM8501-001, NKIM8501-259",
-"qty": 16,
-"sec": "training"
-},
-{
-"k": "W NK SWOOSH DF PANT",
-"en": "Nike Swoosh Dri-FIT · Women's Pants",
-"ku": "پانتۆڵی ژنان – Nike Swoosh Dri-FIT",
-"ar": "بنطال نسائي – Nike Swoosh Dri-FIT",
-"cats": [
-"women"
-],
-"sz": [
-"XS",
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKIM7581-011",
-"qty": 7,
-"sec": "training"
-},
-{
-"k": "W NK TEMPO DF MR 7/8 PANT",
-"en": "Nike Tempo Dri-FIT · Women's 7/8 Running Pants",
-"ku": "پانتۆڵی ڕاکردنی ٧/٨ ی ژنان – Nike Tempo Dri-FIT",
-"ar": "بنطال جري 7/8 نسائي – Nike Tempo Dri-FIT",
-"cats": [
-"women"
-],
-"sz": [
-"S",
-"M",
-"L"
-],
-"cs": "",
-"d": "clothes",
-"code": "NKHV5764-010",
-"qty": 7,
-"sec": "running"
-},
-{
-"k": "U J ELITE CREW 1PR 144 JM",
-"en": "Jordan Elite Crew Socks (1 pair)",
-"ku": "گۆرەوی Jordan Elite Crew (جووتێک)",
-"ar": "جوارب Jordan Elite Crew (زوج)",
-"cats": [
-"acc"
-],
-"sz": [
-"S",
-"M",
-"L"
-],
-"cs": "",
-"d": "acc",
-"code": "NKIO0494-010",
-"qty": 8,
-"sec": ""
-},
-{
-"k": "LC-LEATHER CARE",
-"en": "Leather Care",
-"ku": "چاودێری چەرم",
-"ar": "منتج العناية بالجلد",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBLCZ_001",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "LW-LEATHER WIPES",
-"en": "Leather Wipes",
-"ku": "دەسڕی چەرم",
-"ar": "مناديل تنظيف الجلد",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBLWZ_001",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "MICROFIBRE TOWEL",
-"en": "Microfibre Towel",
-"ku": "خاولیی مایکرۆفایبەر",
-"ar": "منشفة ميكروفايبر",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBMFT_001",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "NIKE ALPHA WRIST WRAPS GR",
-"en": "Nike Alpha Wrist Wraps",
-"ku": "بەستەری مەچەکی Nike Alpha",
-"ar": "رباط المعصم Nike Alpha",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1014255010",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "NK BRSLA M DUFF - X",
-"en": "Nike Brasilia Duffel Bag (Medium)",
-"ku": "جانتای وەرزشی Nike Brasilia (مامناوەند)",
-"ar": "حقيبة رياضية Nike Brasilia (وسط)",
-"cats": [
-"men",
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKIB4392-010",
-"qty": 5,
-"sec": ""
-},
-{
-"k": "NK BRSLA S DUFF - X",
-"en": "Nike Brasilia Duffel Bag (Small)",
-"ku": "جانتای وەرزشی Nike Brasilia (بچووک)",
-"ar": "حقيبة رياضية Nike Brasilia (صغيرة)",
-"cats": [
-"men",
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKIB4394-010",
-"qty": 5,
-"sec": ""
-},
-{
-"k": "NIKE FUEL JUG 40 OZ CHUG FUTURA",
-"en": "Nike Fuel Jug 40 oz",
-"ku": "بوتڵی ئاوی Nike Fuel Jug (٤٠ ئۆنس)",
-"ar": "زجاجة مياه Nike Fuel Jug (40 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1015981074",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE FUEL JUG 64 OZ CHUG FUTURA",
-"en": "Nike Fuel Jug 64 oz",
-"ku": "بوتڵی ئاوی Nike Fuel Jug (٦٤ ئۆنس)",
-"ar": "زجاجة مياه Nike Fuel Jug (64 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1015982074",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NK GYM CLUB BAG - SP26",
-"en": "Nike Gym Club Bag",
-"ku": "جانتای جیمی Nike Gym Club",
-"ar": "حقيبة النادي الرياضي Nike Gym Club",
-"cats": [
-"women",
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKIH7961-236",
-"qty": 5,
-"sec": ""
-},
-{
-"k": "NK HERITAGE BACKPACK 2.0",
-"en": "Nike Heritage Backpack 2.0",
-"ku": "جانتای پشتی Nike Heritage 2.0",
-"ar": "حقيبة ظهر Nike Heritage 2.0",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKIB4343-010, NKIB4343-320",
-"qty": 10,
-"sec": ""
-},
-{
-"k": "NIKE HERITAGE SWEEP BKPK-TECH",
-"en": "Nike Heritage Sweep Backpack",
-"ku": "جانتای پشتی Nike Heritage Sweep",
-"ar": "حقيبة ظهر Nike Heritage Sweep",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKIV5660-010",
-"qty": 5,
-"sec": ""
-},
-{
-"k": "NK HERITAGE SWEEP-LBR",
-"en": "Nike Heritage Sweep Bag",
-"ku": "جانتای Nike Heritage Sweep",
-"ar": "حقيبة Nike Heritage Sweep",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKIV5664-010",
-"qty": 5,
-"sec": ""
-},
-{
-"k": "NIKE INFINITY GAMETACK DEFLATED",
-"en": "Nike Infinity Gametack Basketball (Deflated)",
-"ku": "تۆپی باسکێتبۆڵ Nike Infinity Gametack (بێ با)",
-"ar": "كرة سلة Nike Infinity Gametack (غير منفوخة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "7",
-"d": "acc",
-"code": "NKN1014275222",
-"qty": 4,
-"sec": ""
-},
-{
-"k": "NIKE LIFTING BELT 4 IN GR",
-"en": "Nike Lifting Belt (4 in)",
-"ku": "پشتێنی بەرزکردنەوەی کێش Nike",
-"ar": "حزام رفع الأثقال Nike (4 إنش)",
-"cats": [
-"acc"
-],
-"sz": [
-"S",
-"M",
-"L",
-"XL"
-],
-"cs": "",
-"d": "acc",
-"code": "NKN1014256091",
-"qty": 10,
-"sec": ""
-},
-{
-"k": "NIKE SS RECHARGE CHUG BOTTLE 24 OZ GRAPH",
-"en": "Nike Recharge Chug Bottle 24 oz (Graphic)",
-"ku": "بوتڵی ئاوی Nike Recharge Chug (٢٤ ئۆنس) - نەخشدار",
-"ar": "زجاجة مياه Nike Recharge Chug (24 أونصة) - مطبوعة",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1009897681",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE SS RECHARGE CHUG BOTTLE 24 OZ K BRY",
-"en": "Nike Recharge Chug Bottle 24 oz (K BRY)",
-"ku": "بوتڵی ئاوی Nike Recharge Chug (٢٤ ئۆنس) - K BRY",
-"ar": "زجاجة مياه Nike Recharge Chug (24 أونصة) - K BRY",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1015215093",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE TR RECHARGE CHUG BOTTLE 24 OZ RFSH",
-"en": "Nike Recharge Chug Bottle 24 oz (Training)",
-"ku": "بوتڵی ئاوی Nike Recharge Chug (٢٤ ئۆنس) - ڕاهێنان",
-"ar": "زجاجة مياه Nike Recharge Chug (24 أونصة) - تدريب",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1007636044",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE SS RECHARGE CHUG BOTTLE 32 OZ GRAPH",
-"en": "Nike Recharge Chug Bottle 32 oz (Graphic)",
-"ku": "بوتڵی ئاوی Nike Recharge Chug (٣٢ ئۆنس) - نەخشدار",
-"ar": "زجاجة مياه Nike Recharge Chug (32 أونصة) - مطبوعة",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1013810428",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE TR RECHARGE SHAKER BOTTLE 16 OZ",
-"en": "Nike Recharge Shaker Bottle 16 oz",
-"ku": "شەیکەری Nike Recharge (١٦ ئۆنس)",
-"ar": "شيكر Nike Recharge (16 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1012242988",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "NIKE TR RECHARGE SHAKER BOTTLE 2.0 24 OZ",
-"en": "Nike Recharge Shaker Bottle 2.0 24 oz",
-"ku": "شەیکەری Nike Recharge 2.0 (٢٤ ئۆنس)",
-"ar": "شيكر Nike Recharge 2.0 (24 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1010724928, NKN1010724988",
-"qty": 16,
-"sec": ""
-},
-{
-"k": "NIKE SS RECHARGE STRAW BOTTLE 24 OZ RFSH",
-"en": "Nike Recharge Straw Bottle 24 oz",
-"ku": "بوتڵی ئاوی Nike Recharge بە قامیشە (٢٤ ئۆنس)",
-"ar": "زجاجة مياه Nike Recharge بقشة (24 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1013795122",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE SS RECHARGE STRAW BOTTLE 32 OZ RFSH",
-"en": "Nike Recharge Straw Bottle 32 oz",
-"ku": "بوتڵی ئاوی Nike Recharge بە قامیشە (٣٢ ئۆنس)",
-"ar": "زجاجة مياه Nike Recharge بقشة (32 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1013796091",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "NIKE TR RENEW RECHARGE CHUG BOTTLE 24 OZ",
-"en": "Nike Renew Recharge Chug Bottle 24 oz",
-"ku": "بوتڵی ئاوی Nike Renew Recharge Chug (٢٤ ئۆنس)",
-"ar": "زجاجة مياه Nike Renew Recharge Chug (24 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1007636642, NKN1007637044, NKN1009669681",
-"qty": 18,
-"sec": ""
-},
-{
-"k": "NIKE TR RENEW RECHARGE STRAW BOTTLE 24 O",
-"en": "Nike Renew Recharge Straw Bottle 24 oz",
-"ku": "بوتڵی ئاوی Nike Renew Recharge بە قامیشە (٢٤ ئۆنس)",
-"ar": "زجاجة مياه Nike Renew Recharge بقشة (24 أونصة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKN1007643923",
-"qty": 6,
-"sec": ""
-},
-{
-"k": "Odor Protector 125 - 125ml",
-"en": "Odor Protector (125 ml)",
-"ku": "پارێزەری بۆنی ناخۆش (١٢٥ مل)",
-"ar": "واقي الروائح الكريهة (125 مل)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKOPZ_125",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "Rubberwood Brush",
-"en": "Rubberwood Sneaker Brush",
-"ku": "فڵچەی دار بۆ پاککردنەوەی پێڵاو",
-"ar": "فرشاة خشبية لتنظيف الأحذية",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKPBR_001",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "BasicKit-box(125ml+brush)",
-"en": "Sneaker Basic Care Kit (125 ml + brush)",
-"ku": "کیتی بنەڕەتی چاودێری پێڵاو (١٢٥ مل + فڵچە)",
-"ar": "طقم العناية الأساسي بالأحذية (125 مل + فرشاة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKSP2_007",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "Sneaker Care Kit",
-"en": "Sneaker Care Kit",
-"ku": "کیتی چاودێری پێڵاو",
-"ar": "طقم العناية بالأحذية",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKSP4_002",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "SNEAKER CLEANER 125ML",
-"en": "Sneaker Cleaner (125 ml)",
-"ku": "پاککەرەوەی پێڵاو (١٢٥ مل)",
-"ar": "منظف الأحذية (125 مل)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBSCZ_125",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "PREMIUM KIT",
-"en": "Sneaker Premium Care Kit",
-"ku": "کیتی تایبەتی چاودێری پێڵاو",
-"ar": "طقم العناية المميز بالأحذية",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBSP4_001",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "SNEAKER PROTECTOR 125ML",
-"en": "Sneaker Protector (125 ml)",
-"ku": "پارێزەری پێڵاو (١٢٥ مل)",
-"ar": "واقي الأحذية (125 مل)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBSPZ_125",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "SNEAKER WIPES",
-"en": "Sneaker Wipes",
-"ku": "دەسڕی پاککردنەوەی پێڵاو",
-"ar": "مناديل تنظيف الأحذية",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "SBSWZ_001",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "30SneakerWipesbox",
-"en": "Sneaker Wipes (Box of 30)",
-"ku": "دەسڕی پاککردنەوەی پێڵاو (سندوقی ٣٠ دانە)",
-"ar": "مناديل تنظيف الأحذية (علبة 30 قطعة)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKSWZ_030",
-"qty": 15,
-"sec": ""
-},
-{
-"k": "SNEAKER WIPES - BOX OF 4",
-"en": "Sneaker Wipes (Box of 4)",
-"ku": "دەسڕی پاککردنەوەی پێڵاو (سندوقی ٤ دانە)",
-"ar": "مناديل تنظيف الأحذية (علبة 4 قطع)",
-"cats": [
-"acc"
-],
-"sz": [],
-"cs": "One Size",
-"d": "acc",
-"code": "NKSWZ_004",
-"qty": 15,
-"sec": ""
+/* style.css - colors are at the top, change them here */
+:root{--body:"Noto Sans Arabic","Poppins",Tahoma,sans-serif;--head:"Noto Kufi Arabic","Poppins",sans-serif;--ink:#111;--bg:#f6f5f2;--card:#fff;--accent:#ff4d00;--line:#e3e1db;--muted:#6b6b6b}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 5vw;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.4rem;letter-spacing:.5px}
+.logo b{color:var(--accent)}
+.tools{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid #555;border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:6px 12px}
+.lang button.on{background:var(--accent)}
+.cartbtn{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:7px 14px;font-weight:700}
+.hero{background:var(--ink);color:#fff;padding:9vh 5vw;border-block-end:6px solid var(--accent)}
+.hero h1{font-size:clamp(2rem,6vw,4.2rem);font-weight:900;line-height:1.1;max-width:14ch}
+.hero p{margin:14px 0 24px;color:#cfcfcf;max-width:46ch}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:700;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.bar{padding:22px 5vw 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:999px}
+.chip{border:1px solid var(--ink);background:none;border-radius:999px;padding:7px 16px}
+.chip.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding:12px 5vw 40px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:pointer;text-align:start;padding:0}
+.card .ph{aspect-ratio:1;background:#ddd center/cover;display:grid;place-items:center;font-size:3rem;font-weight:900;color:#aaa}
+.card .info{padding:12px 14px}
+.old{text-decoration:line-through;color:var(--muted);margin-inline-start:8px;font-size:.9rem}
+.price{font-weight:800}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid #999;display:inline-block}
+.dot.on{outline:3px solid var(--accent);outline-offset:1px}
+.pill{border:1px solid var(--ink);background:none;border-radius:8px;padding:6px 12px;margin:3px}
+.pill.on{background:var(--ink);color:#fff}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:20;padding:14px}
+.modal.open{display:grid}
+.box{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+.box .ph{min-height:300px;background:#ddd center/cover}
+.box .body{padding:20px}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(400px,100%);background:#fff;z-index:30;padding:18px;display:none;flex-direction:column;gap:10px;overflow:auto}
+.drawer.open{display:flex}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.x{background:none;border:0;font-size:1.4rem}
+footer{background:var(--ink);color:#ccc;padding:30px 5vw;display:grid;gap:4px}
+.msg{text-align:center;color:var(--muted);padding:30px}
+/* admin */
+.wrap{max-width:900px;margin:24px auto;padding:0 16px;display:grid;gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px}
+.panel input,.panel select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:100%}
+.panel label{font-weight:600;font-size:.9rem}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw label{display:flex;align-items:center;gap:5px;font-weight:400}
+.sw input{width:auto}
+.thumb{width:56px;height:56px;border-radius:8px;background:#ddd center/cover;flex:none}
+.danger{background:#d62828}
+@media(max-width:640px){.box{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* fonts: Arabic + Kurdish use Noto Kufi/Sans Arabic, English uses Poppins + Bebas Neue */
+html[lang=en]{--body:"Poppins","Segoe UI",sans-serif;--head:"Bebas Neue","Poppins",sans-serif}
+h1,h2,.logo,.big{font-family:var(--head)}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .logo{letter-spacing:1px;font-weight:400}
+html[lang=en] .hero h1{font-size:clamp(2.6rem,8vw,5.5rem)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.announce{background:var(--accent);color:#fff;text-align:center;padding:7px 10px;font-weight:600;font-size:.9rem}
+.logo{text-decoration:none;color:#fff}
+.nav{display:flex;gap:18px}
+.nav a{color:#ddd;text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--accent)}
+.sec{padding:34px 5vw 8px}
+.sec h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:12px}
+.sec .bar,.sec .grid{padding-inline:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border:0;border-radius:14px;min-height:120px;color:#fff;font:800 1.2rem var(--head);padding:14px;text-align:start;background:linear-gradient(135deg,#111,#3a3a3a);position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;inset-inline-end:-20px;inset-block-end:-20px;width:80px;height:80px;border-radius:50%;background:var(--accent);opacity:.9}
+.tile:nth-child(2n)::after{background:#fff;opacity:.15}
+.offer{margin:34px 5vw 0;background:var(--accent);color:#fff;border-radius:18px;padding:36px 6vw;text-align:center}
+.offer h2{font-size:clamp(1.5rem,4vw,2.4rem)}
+.offer .big{font-size:clamp(1.8rem,6vw,3.4rem);margin:8px 0}
+.offer p{max-width:50ch;margin-inline:auto}
+.offer .btn{background:var(--ink);margin-top:14px}
+.coupon{display:grid;gap:4px;margin-top:12px}
+.coupon b{font:800 2rem var(--head);letter-spacing:3px;background:#fff;color:var(--ink);border-radius:10px;padding:6px 18px;justify-self:center;border:2px dashed var(--ink)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.feats div{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:12px;padding:16px}
+.feats p{color:var(--muted);font-size:.92rem}
+.loc{padding-block-end:36px}
+.fab{position:fixed;inset-block-end:18px;inset-inline-start:18px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px;z-index:6;box-shadow:0 4px 14px #0004}
+footer{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding-block:36px}
+footer div{display:grid;gap:8px;align-content:start}
+.soc{display:flex;gap:8px;flex-wrap:wrap}
+.soc a{color:#fff;border:1px solid #555;border-radius:999px;padding:6px 14px;text-decoration:none}
+.soc a:hover{background:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.nav{order:3;width:100%;overflow-x:auto;gap:16px;padding-bottom:4px}}
+
+/* ===== v3: fonts, splash, moving shapes, marquee, music, quantity ===== */
+:root{--body:"Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;--head:"Reem Kufi","Vazirmatn",sans-serif}
+[hidden]{display:none!important}
+h1,h2{font-weight:700}
+.hero h1{font-weight:700}
+.lg{display:inline-block;width:1.4em;height:1.4em;vertical-align:middle;color:inherit}
+.lg svg,.lg img{width:100%;height:100%;display:block;object-fit:contain}
+.logo{display:flex;align-items:center;gap:8px}
+.logo .lg{width:32px;height:32px}
+.hero{position:relative;overflow:hidden;min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero>*:not(.shapes){position:relative;z-index:1}
+.hero .wm{position:absolute;inset-inline-end:-40px;inset-block-end:-50px;width:380px;height:380px;opacity:.09;color:#fff;z-index:0}
+.chip2{background:#ffffff1f;border:1px solid #ffffff55;border-radius:999px;padding:5px 14px;margin-bottom:14px;font-size:.9rem}
+.hero .btn{margin-inline-end:8px;margin-block-end:8px}
+/* moving shapes */
+.shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.shapes i{position:absolute;display:block;opacity:.22;animation:fl 11s ease-in-out infinite}
+.shapes i:nth-child(1){width:90px;height:90px;border:8px solid var(--accent);border-radius:50%;top:12%;inset-inline-start:8%}
+.shapes i:nth-child(2){width:70px;height:70px;border:6px solid #fff;top:64%;inset-inline-start:20%;animation-duration:14s}
+.shapes i:nth-child(3){width:0;height:0;border-inline:36px solid transparent;border-bottom:62px solid var(--accent);top:18%;inset-inline-end:14%;animation-duration:9s}
+.shapes i:nth-child(4){width:150px;height:150px;background:var(--accent);border-radius:42% 58% 60% 40%;opacity:.13;top:56%;inset-inline-end:7%;animation-duration:16s}
+.shapes i:nth-child(5){width:26px;height:26px;background:#fff;border-radius:50%;opacity:.18;top:35%;inset-inline-start:44%;animation-duration:7s}
+.shapes i:nth-child(6){width:120px;height:120px;border:5px dashed #fff;border-radius:50%;top:8%;inset-inline-start:58%;animation-duration:18s}
+.shapes i:nth-child(7){width:130px;height:14px;background:var(--accent);border-radius:99px;top:82%;inset-inline-start:46%;animation-duration:12s}
+.shapes i:nth-child(8){width:110px;height:110px;background:radial-gradient(#fff 2px,transparent 3px) 0 0/16px 16px;top:42%;inset-inline-start:2%;animation-duration:15s}
+.shapes i:nth-child(odd){animation-delay:-4s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-34px) rotate(160deg)}}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;text-align:center;color:#fff;transition:opacity .7s,visibility .7s}
+#splash.out{opacity:0;visibility:hidden}
+.splashin{position:relative;z-index:1;display:grid;gap:14px;justify-items:center;padding:20px}
+.splashin h1{font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.1}
+.splashin h1 b{color:var(--accent)}
+.lg.big{width:120px;height:120px;color:#fff;animation:pop 1.4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+.splashin p{color:#ccc;animation:up 1s .5s both}
+.splashin .btn{animation:up 1s 1s both}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.bartrack{width:min(260px,70vw);height:4px;background:#ffffff30;border-radius:9px;overflow:hidden}
+.bartrack span{display:block;height:100%;background:var(--accent);animation:ld 2.6s ease-out both}
+@keyframes ld{from{width:0}to{width:100%}}
+/* marquee of logos */
+.marq{background:var(--ink);color:#fff;overflow:hidden;direction:ltr;white-space:nowrap;padding:12px 0;margin-top:26px}
+.marq.alt{background:var(--accent);margin-top:34px}
+.track{display:inline-flex;align-items:center;animation:mq 34s linear infinite;font:700 1.05rem var(--head)}
+.track>*{margin-inline-end:26px}
+.track .lg{width:26px;height:26px}
+.marq.rev .track{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* tiles / cards */
+.tile .lg{display:block;width:34px;height:34px;margin-bottom:10px;position:relative;z-index:1}
+.tile{position:relative}
+.card .ph .lg{width:38%;height:38%;color:#bbb}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0002}
+.card .ph{position:relative}
+.badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--accent);color:#fff;font-style:normal;font-weight:700;font-size:.8rem;border-radius:999px;padding:2px 10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.qty button{background:none;border:0;width:38px;height:36px;font-size:1.2rem}
+.qty button:hover{background:var(--ink);color:#fff}
+.qty span{min-width:34px;text-align:center;font-weight:700}
+.qty.sm button{width:28px;height:26px}
+.floor{font:700 1.3rem var(--head);color:var(--accent);margin-bottom:6px}
+.offer{position:relative;overflow:hidden}
+.logorow{grid-column:1/-1;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;opacity:.12;padding-top:10px}
+.logorow .lg{width:34px;height:34px;color:#fff}
+/* music */
+#music{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:12;background:var(--ink);color:#fff;border-radius:14px;overflow:hidden;width:220px;box-shadow:0 6px 20px #0006}
+#ytbox,#music iframe{display:block;width:220px;height:124px}
+.mbar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:.85rem}
+.mbar button{background:var(--accent);color:#fff;border:0;border-radius:8px;width:32px;height:28px;margin-inline-start:6px}
+.fab2{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:12;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.3rem;box-shadow:0 4px 14px #0004}
+.up{position:fixed;inset-block-end:76px;inset-inline-start:18px;z-index:6;width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.up.show{opacity:1;pointer-events:auto}
+/* scroll reveal (only when JS is running) */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.shapes i,.track,.lg.big,.bartrack span{animation:none!important}.js .rv{opacity:1;transform:none}}
+
+/* ===== logo.png (black swoosh on transparent): turned white on dark areas ===== */
+header .lg img,#splash .lg img,.marq .lg img,footer .lg img,.hero .lg img,.tile .lg img{filter:invert(1)}
+.card .ph .lg img{opacity:.22}
+.logo .lg{width:44px}
+.track .lg{width:40px}
+.tile .lg{width:56px}
+.logorow .lg{width:56px}
+.lg.big{width:190px}
+
+/* several photos per product */
+.prevs{display:flex;gap:8px;flex-wrap:wrap}
+.pv{position:relative}
+.pv .x{position:absolute;inset-block-start:-6px;inset-inline-end:-6px;background:#d62828;color:#fff;border-radius:50%;width:22px;height:22px;font-size:1rem;line-height:1;padding:0}
+.pv small{position:absolute;inset-block-end:2px;inset-inline-start:4px;color:#fff;text-shadow:0 0 3px #000}
+.gal{display:flex;flex-direction:column}
+.gal .ph{flex:1}
+.ths{display:flex;gap:6px;padding:8px;overflow-x:auto}
+.th{width:54px;height:54px;flex:none;border-radius:8px;border:2px solid transparent;background:#ddd center/cover;padding:0}
+.th.on{border-color:var(--accent)}
+
+/* ===== v4: fonts per language, accounts, orders ===== */
+@font-face{font-family:"Rudaw";src:url("fonts/rudawbold.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+html[lang=ku]{--body:"Rudaw","Vazirmatn",sans-serif;--head:"Rudaw","Reem Kufi","Vazirmatn",sans-serif}
+html[lang=ar]{--body:"Cairo","Vazirmatn",sans-serif;--head:"Cairo","Reem Kufi",sans-serif}
+.badge.new{inset-inline-start:auto;inset-inline-end:10px;background:#111}
+.box.one{grid-template-columns:1fr;max-width:480px}
+.box h3{margin-top:14px}
+.oauth{display:grid;gap:8px;margin-top:10px}
+.drawer input,.drawer select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%}
+.btn.danger{background:#d62828;color:#fff;border:0}
+.ord{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.ord.fresh{border-color:var(--accent);background:#fff6f1}
+.ord ul{margin:0;padding-inline-start:18px;font-size:.92rem}
+
+/* customer sign in / sign up form */
+.box.one .body{display:grid;gap:10px;align-content:start}
+.box.one .body input{padding:11px 12px;border:1px solid var(--line);border-radius:8px;width:100%}
+.tabs{display:flex;gap:8px}
+.warnbox{background:#fff4e5;border:1px solid #ffd9a8;border-radius:8px;padding:8px 10px;font-size:.9rem}
+.linkb{background:none;border:0;color:var(--accent);text-decoration:underline;padding:4px}
+
+/* category tiles with photos (photos are added from the admin page) */
+.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s}
+.tile:hover{transform:translateY(-4px)}
+.tile.photo{background-size:cover;background-position:center}
+.tile.photo::after{display:none}
+
+/* ===== v5: hero card, round categories, promo banners ===== */
+.hero{background:none;color:inherit;padding:18px 5vw 0;border:0;min-height:0;display:block}
+.hero-card{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:26px;display:grid;grid-template-columns:1.1fr .9fr;min-height:400px;box-shadow:0 14px 40px #0003}
+.hero-text{position:relative;z-index:1;padding:44px 4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
+.hero-text p{margin:10px 0 18px}
+.hero-img{position:relative;background:#222 center/cover;min-height:260px;display:grid;place-items:center;border-inline-start:6px solid var(--accent)}
+.hero-img .wm{position:static;width:55%;height:55%;opacity:.14;color:#fff}
+.hero-img.has .wm{display:none}
+.mini{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:.88rem;color:#ddd}
+.mini i{font-style:normal}
+@media(max-width:760px){.hero-card{grid-template-columns:1fr}.hero-img{order:-1;min-height:200px;border-inline-start:0;border-block-end:6px solid var(--accent)}}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+.cat{background:none;border:0;display:grid;justify-items:center;gap:4px;padding:4px}
+.cat .circ{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#111,#3a3a3a) center/cover;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 6px 18px #0002;transition:transform .3s,box-shadow .3s}
+.cat .circ .lg{width:52px;height:40px;color:#fff}
+.cat:hover .circ{transform:scale(1.07);box-shadow:0 10px 24px #0003}
+.cat small{color:var(--muted)}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.promo{border:0;border-radius:20px;min-height:210px;background:linear-gradient(135deg,#111,#3a3a3a) center/cover;color:#fff;text-align:start;padding:26px;display:flex;align-items:flex-end;transition:transform .3s}
+.promo:nth-child(2){background-color:var(--accent);background-image:linear-gradient(135deg,var(--accent),#c43a00)}
+.promo:hover{transform:translateY(-4px)}
+.promo div{display:grid;gap:8px;justify-items:start}
+.promo small{opacity:.85}
+.promo b{font:700 clamp(1.4rem,3.5vw,2.1rem)/1.15 var(--head)}
+.promo .btn{background:#fff;color:var(--ink);padding:8px 20px}
+@media(max-width:640px){.promos{grid-template-columns:1fr}}
+.shophead{display:flex;justify-content:space-between;align-items:baseline}
+.card{border-radius:18px}
+
+/* v6 fixes: English logo reads left-to-right in every language, two product columns on phones */
+.logo{direction:ltr}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card .info{padding:10px}.cat .circ{width:88px;height:88px}.tiles{gap:16px}}
+
+/* ===== v7: وێنەی بەرهەم بە تەواوی دەربکەوێت + ناوەڕۆکی جوانتر ===== */
+.card .ph{aspect-ratio:4/5;background-color:#fff;background-size:contain;background-repeat:no-repeat;background-position:center;background-origin:content-box;padding:8px;border-bottom:1px solid var(--line)}
+.card .info{padding:14px 16px;display:grid;gap:6px}
+.card .info>div:first-child{font-weight:700;font-size:1rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.card .price{color:var(--accent);font-size:1.15rem}
+.card .dots{margin-top:2px}
+.box{max-width:880px}
+.gal{position:sticky;top:0;align-self:start;background:#fff}
+.gal .ph{flex:none;aspect-ratio:1;min-height:0;background-color:#fff;background-size:contain;background-repeat:no-repeat;background-position:center;background-origin:content-box;padding:10px;border:0}
+.ths{padding:10px 12px;gap:8px;border-top:1px solid var(--line)}
+.th{width:62px;height:62px;background-color:#fff;background-size:contain;background-repeat:no-repeat;background-position:center;border:2px solid var(--line)}
+.th.on{border-color:var(--accent)}
+.box .body{position:relative;padding:28px 26px;display:flex;flex-direction:column;gap:4px;background:#fafaf8}
+.box .body>.x{position:absolute;inset-block-start:10px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0002;line-height:1}
+.box .body h2{font-size:1.5rem;line-height:1.3;margin:6px 0 4px;padding-inline-end:36px}
+.box .body .price{font-size:1.6rem;color:var(--accent)}
+.box .body .old{font-size:1.05rem}
+.box .body p b{font-size:.95rem;color:var(--muted);font-weight:600}
+.box .body .pill{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;margin:4px;min-width:46px;font-weight:600}
+.box .body .pill:hover{border-color:var(--ink)}
+.box .body .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.box .body .sw .dot{border:2px solid #fff;box-shadow:0 0 0 1px #bbb}
+.box .body .sw .dot.on{box-shadow:0 0 0 3px var(--accent)}
+.box #addBtn{margin-top:10px;padding:14px 26px;font-size:1.05rem;width:100%;box-shadow:0 6px 16px #ff4d0040}
+@media(max-width:640px){
+  .gal{position:static}
+  .box .body{padding:20px 18px}
+  .box .body>.x{position:fixed;inset-block-start:22px;inset-inline-end:24px;z-index:3}
+  .card .info>div:first-child{font-size:.92rem}
 }
-];
+
+/* ===== v8: چارەسەری بۆشایی لای ڕاست/چەپ لە مۆبایل ===== */
+html{overflow-x:hidden;max-width:100%}
+body{overflow-x:clip;max-width:100vw;position:relative}
+img,svg,iframe,video{max-width:100%}
+@media(max-width:640px){
+  header{padding:10px 4vw;gap:8px}
+  .logo{font-size:1.05rem;gap:6px;min-width:0}
+  .logo .lg{width:34px;height:34px}
+  .tools{gap:6px;flex-wrap:wrap;min-width:0}
+  .lang button{padding:5px 9px;font-size:.85rem}
+  .cartbtn{padding:6px 10px;font-size:.9rem}
+  .hero,.sec{padding-inline:4vw}
+  .offer{margin-inline:4vw}
+  .hero-text{padding:28px 5vw}
+  .hero .wm,.hero-img .wm{max-width:60%}
+  footer{padding-inline:4vw}
+}
+
+/* ===== v9: چارەسەری پارێزەر بۆ مۆبایل ===== */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.hero-card{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px){.hero-card{grid-template-columns:1.1fr .9fr}}
+.box{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:640px){
+  .box{grid-template-columns:minmax(0,1fr)}
+  .promos{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hero-text,.hero-img,.card,.info,.gal,.body{min-width:0}
+.hero h1,.card .info,.box h2{overflow-wrap:anywhere}
+.gal .ph,.box .ph{position:relative}
+.drawer{height:100vh;height:100dvh;max-width:100vw;box-shadow:0 0 0 100vmax #0007}
+.modal{max-width:100vw}
+
+/* ===== v10: فۆنتی ڕوداو بۆ هەموو تێکستە کوردییەکان + پارێزەر ئەگەر جاڤاسکریپت کار نەکرد ===== */
+html[lang=ku] body,html[lang=ku] body *{font-family:"Rudaw","Vazirmatn",Tahoma,sans-serif}
+html[lang=ku] button,html[lang=ku] input,html[lang=ku] select,html[lang=ku] textarea{font-family:"Rudaw","Vazirmatn",Tahoma,sans-serif}
+html:not(.js) #splash{animation:splashFail .4s 5s forwards}
+@keyframes splashFail{to{opacity:0;visibility:hidden}}
+
+/* ===== v11: قیاس و جۆرەکان بە هەڵبژاردن + وەسفی بەرهەم ===== */
+.panel textarea{padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:100%;font:inherit;resize:vertical}
+.szg{margin:4px 0 8px}
+.szg>b{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.95rem;margin-bottom:4px}
+.szg>b .pill{padding:3px 10px;font-size:.8rem;margin:0 0 0 4px}
+.panel .szc{display:inline-block;position:relative;margin:3px;font-weight:600;cursor:pointer}
+.panel .szc input{position:absolute;opacity:0;width:0;height:0}
+.panel .szc span{display:inline-block;min-width:44px;text-align:center;padding:7px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;user-select:none}
+.panel .szc input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel .szc input:focus-visible+span{outline:2px solid var(--accent)}
+.box .body .cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.box .body .tag{font-size:.8rem;padding:3px 12px;border-radius:99px;background:#ebe9e3;color:var(--muted)}
+.box .body .desc{white-space:pre-line;line-height:1.9;margin:8px 0 4px}
+.box .body .qual{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+.box .body .qual ul{padding-inline-start:20px;margin:6px 0 0;line-height:1.9;color:#444}
+
+/* ===== v12: هەڵبژاردنی خێرا لە لیستی دووکان (ئێکسڵ) ===== */
+.quick{background:#fff4ec;border:1.5px dashed var(--accent);border-radius:12px;padding:12px;display:grid;gap:8px}
+.quick>small{color:var(--muted)}
+.qg{display:flex;gap:6px;flex-wrap:wrap}
+.qg .chip{padding:5px 14px;font-size:.9rem}
+.cres{display:grid;gap:6px;max-height:320px;overflow:auto}
+.cres .qi{display:grid;gap:2px;text-align:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:inherit}
+.cres .qi:hover,.cres .qi:focus-visible{border-color:var(--accent);background:#fffaf6}
+.cres .qi small{color:var(--muted);text-align:start}
+
+/* ===== v13: ستۆک، کۆد و گەڕان ===== */
+.card.so .ph{filter:grayscale(1);opacity:.55}
+.card.so .info{opacity:.6}
+.soldtag{position:absolute;inset-inline:0;bottom:0;background:#000b;color:#fff;font-style:normal;font-weight:700;text-align:center;padding:7px 4px;font-size:.9rem;z-index:2}
+.gal .ph .soldtag{font-size:1.05rem;padding:10px 4px}
+.soldmsg{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#fdecec;color:#b42318;font-weight:700;text-align:center}
+.row.so{opacity:.6}
+.soldtxt{color:#b42318;font-weight:700;font-size:.9rem;margin-top:4px}
+.code{color:var(--ink);background:#f0eee8;padding:1px 6px;border-radius:6px;font-family:monospace;font-size:.78rem}
+.stk{display:grid;gap:6px;justify-items:end}
+.sk{display:grid;gap:2px;justify-items:center;padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600}
+.sk small{font-size:.7rem;color:var(--muted)}
+.sk input{width:72px;text-align:center;padding:5px;border:0;border-bottom:1px solid var(--line);font:inherit;background:transparent}
+.sk.ok{border-color:#2a9d4b}
+.sk.low{border-color:#f0a020;background:#fff8e6}
+.sk.out{border-color:#d62828;background:#fdecec}
+
+/* ===== v14: تەختەی ڕەنگ، گووگڵ، تێبینی کۆتایی ===== */
+footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;border-top:1px solid #ffffff26;padding-top:14px;margin-top:6px;line-height:1.8}
+.askp{color:var(--accent);font-weight:700}
+.askmsg{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#fff4ec;color:#9a4a00;font-weight:700;text-align:center}
+.cname{display:block;margin-top:6px;color:var(--muted)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#222;border:1.5px solid var(--line);box-shadow:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:8px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cb{display:grid;gap:10px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+.cb-h{font-size:.9rem}
+.cb-sel{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
+.cchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 6px 3px 10px;font-size:.85rem}
+.cchip .dot{width:20px;height:20px}
+.cchip button{border:0;background:#eee;border-radius:50%;width:20px;height:20px;line-height:1;padding:0;cursor:pointer}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:8px}
+.sw2{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;padding:0;cursor:pointer}
+.sw2.on{box-shadow:0 0 0 3px var(--accent)}
+.cb .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cb input[type=color]{width:48px;height:40px;padding:2px;border-radius:8px}
+.cb select{flex:1;min-width:110px}
+.mixprev{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets .sw2{width:34px}
+#imgInfo{color:var(--muted)}
+
+/* ===== v15: بەشەکان (جۆر) و جیاکردنەوەی پیاوان / ژنان / منداڵان ===== */
+.subbar{padding:6px 5vw 4px;display:grid;gap:10px}
+.subrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.subrow>b{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;color:#333}
+.seg button i,.types .chip i{font-style:normal;opacity:.65;font-size:.78em;margin-inline-start:5px;font-weight:600}
+.seg button.on{color:#fff}
+.seg button.g-all.on{background:var(--ink)}
+.seg button.g-men.on{background:#1d6fe0}
+.seg button.g-women.on{background:#e91e8c}
+.seg button.g-kids.on{background:#f77f00}
+.seg button.g-men:not(.on){color:#1d6fe0}.seg button.g-women:not(.on){color:#e91e8c}.seg button.g-kids:not(.on){color:#f77f00}
+.types .chip.zero{opacity:.4}
+.gtag{display:inline-block;width:fit-content;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;background:#6b7280}
+.gtag.g-men{background:#1d6fe0}.gtag.g-women{background:#e91e8c}.gtag.g-kids{background:#f77f00}
+.card[data-g=men]{border-top:3px solid #1d6fe0}
+.card[data-g=women]{border-top:3px solid #e91e8c}
+.card[data-g=kids]{border-top:3px solid #f77f00}
+.card[data-g=uni]{border-top:3px solid #6b7280}
+.grphead{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:18px 0 2px;padding-bottom:8px;border-bottom:3px solid #6b7280;font-size:1.15rem}
+.grphead small{margin-inline-start:auto;background:#eee;border-radius:99px;padding:2px 12px;font-size:.8rem;color:#555}
+.grphead .gdot{width:14px;height:14px;border-radius:50%;background:#6b7280}
+.grphead.g-men{border-color:#1d6fe0;color:#1d6fe0}.grphead.g-men .gdot{background:#1d6fe0}
+.grphead.g-women{border-color:#e91e8c;color:#e91e8c}.grphead.g-women .gdot{background:#e91e8c}
+.grphead.g-kids{border-color:#f77f00;color:#f77f00}.grphead.g-kids .gdot{background:#f77f00}
+.box .body .tag.g-men{background:#e3eeff;color:#1d6fe0}
+.box .body .tag.g-women{background:#fde3f0;color:#c2185b}
+.box .body .tag.g-kids{background:#fff0dc;color:#c25e00}
+.box .body .tag.ty{background:#e8f5ec;color:#1b6b34}
+@media(max-width:640px){.subbar{padding-inline:4vw}.seg button{padding:6px 10px}}
+
+/* admin: ڕەنگی جیاکەرەوەی پیاوان / ژنان / منداڵان */
+.panel .szc input.cc[value=men]:checked+span{background:#1d6fe0;border-color:#1d6fe0}
+.panel .szc input.cc[value=women]:checked+span{background:#e91e8c;border-color:#e91e8c}
+.panel .szc input.cc[value=kids]:checked+span{background:#f77f00;border-color:#f77f00}
+.panel .szc input.ty:checked+span{background:#1b6b34;border-color:#1b6b34}
+.chip.g-men.on{background:#1d6fe0;border-color:#1d6fe0}.chip.g-women.on{background:#e91e8c;border-color:#e91e8c}.chip.g-kids.on{background:#f77f00;border-color:#f77f00}
+.row .tag.ty{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;background:#e8f5ec;color:#1b6b34}
