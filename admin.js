@@ -16,6 +16,33 @@ Object.assign(T.ku,{typesL:'جۆری وەرزشی / بەکارهێنان (بۆ �
 Object.assign(T.en,{typesL:'Sport type / use (for the Men, Women, Kids and Shoes sections)',typesHint:'Shoes: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. Clothes: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
 Object.assign(T.ar,{typesL:'النوع الرياضي / الاستخدام (لأقسام الرجال والنساء والأطفال والأحذية)',typesHint:'الأحذية: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. الملابس: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
 const TYPE_KEYS=['running','training','casual','lifestyle','basketball','tennis','football','sportswear','swimming'];
+Object.assign(T.ku,{users:'بەکارهێنەرەکان',uAllN:'هەموو',uNew:'نوێ (٢٤ کاتژمێر)',uActive:'چالاک (٢٤ کاتژمێر)',uTeam:'تیم',uBlockedN:'بلۆک',uAll:'هەموو',uTeamF:'تیم (خاوەن/بەڕێوەبەر/کارمەند)',uCust:'کڕیارەکان',uBlockedF:'بلۆککراوەکان',uSearch:'گەڕان بە ناو، ئیمەیڵ یان ژمارە...',uJoined:'تۆمارکرا',uLast:'دوایین چوونەژوورەوە',ordersN:'داواکاری',r_owner:'خاوەن',r_admin:'بەڕێوەبەر',r_staff:'کارمەند',r_customer:'کڕیار',r_blocked:'بلۆککراو',block:'بلۆک',unblock:'لابردنی بلۆک',you:'تۆ',cBlock:'ئەم کەسە بلۆک بکرێت؟ ناتوانێت ئۆردەر بدات و لە هەژمارەکەی دەردەکرێت.',cUnblock:'بلۆکی ئەم کەسە لابەرێت؟',cRole:'ڕۆڵی ئەم کەسە بگۆڕدرێت بۆ',cDelUser:'پڕۆفایلی ئەم کەسە بسڕدرێتەوە؟ (هەژمارەکەی لە Firebase Authentication ناسڕێتەوە)',rolesInfo:'ڕۆڵەکان چ دەسەڵاتێکیان هەیە؟',d_owner:'دەسەڵاتی تەواو: هەموو شتێک + ڕۆڵدان و کۆنترۆڵکردنی هەمووان.',d_admin:'بەرهەم، داواکاری، کۆپۆن، ڕێکخستنەکان، بینینی بەکارهێنەران و بلۆککردنی کڕیاران.',d_staff:'تەنها بەرهەم و داواکارییەکان.',d_customer:'کڕیاری ئاسایی، دەسەڵاتی بەڕێوەبردنی نییە.',d_blocked:'ناتوانێت ئۆردەر بدات و لە هەژمارەکەی دەردەکرێت.',noAdmin:'تۆ دەسەڵاتی ئەم بەشەت نییە'});
+Object.assign(T.en,{users:'Users',uAllN:'All',uNew:'New (24h)',uActive:'Active (24h)',uTeam:'Team',uBlockedN:'Blocked',uAll:'All',uTeamF:'Team (owner/admin/staff)',uCust:'Customers',uBlockedF:'Blocked',uSearch:'Search by name, e-mail or phone...',uJoined:'Joined',uLast:'Last sign-in',ordersN:'Orders',r_owner:'Owner',r_admin:'Admin',r_staff:'Staff',r_customer:'Customer',r_blocked:'Blocked',block:'Block',unblock:'Unblock',you:'you',cBlock:'Block this person? They cannot place orders and are signed out.',cUnblock:'Unblock this person?',cRole:'Change this person\'s role to',cDelUser:'Delete this person\'s profile? (the account stays in Firebase Authentication)',rolesInfo:'What can each role do?',d_owner:'Full control: everything + gives roles and controls everyone.',d_admin:'Products, orders, coupons, settings, sees users and blocks customers.',d_staff:'Products and orders only.',d_customer:'Normal customer, no management access.',d_blocked:'Cannot place orders and is signed out.',noAdmin:'You do not have access to this section'});
+Object.assign(T.ar,{users:'المستخدمون',uAllN:'الكل',uNew:'جدد (24 ساعة)',uActive:'نشطون (24 ساعة)',uTeam:'الفريق',uBlockedN:'محظورون',uAll:'الكل',uTeamF:'الفريق (مالك/مدير/موظف)',uCust:'الزبائن',uBlockedF:'المحظورون',uSearch:'ابحث بالاسم أو البريد أو الهاتف...',uJoined:'تاريخ التسجيل',uLast:'آخر دخول',ordersN:'الطلبات',r_owner:'المالك',r_admin:'مدير',r_staff:'موظف',r_customer:'زبون',r_blocked:'محظور',block:'حظر',unblock:'إلغاء الحظر',you:'أنت',cBlock:'هل تريد حظر هذا الشخص؟ لن يستطيع الطلب وسيتم تسجيل خروجه.',cUnblock:'إلغاء حظر هذا الشخص؟',cRole:'تغيير دور هذا الشخص إلى',cDelUser:'حذف ملف هذا الشخص؟ (يبقى الحساب في Firebase Authentication)',rolesInfo:'ماذا يستطيع كل دور؟',d_owner:'تحكم كامل: كل شيء + منح الأدوار والتحكم بالجميع.',d_admin:'المنتجات والطلبات والقسائم والإعدادات، يرى المستخدمين ويحظر الزبائن.',d_staff:'المنتجات والطلبات فقط.',d_customer:'زبون عادي بلا صلاحيات إدارة.',d_blocked:'لا يستطيع الطلب ويتم تسجيل خروجه.',noAdmin:'ليس لديك صلاحية لهذا القسم'});
+let role='owner',ufilter='all',uq='';
+/* who may do what (the Firestore rules enforce the same thing on the server) */
+const PERM={products:['owner','admin','staff'],orders:['owner','admin','staff'],settings:['owner','admin'],coupons:['owner','admin'],users:['owner','admin'],roles:['owner']};
+const can=k=>!DB.live||(PERM[k]||[]).includes(role);
+const isTeam=u=>['owner','admin','staff'].includes(u.role);
+const meBar=()=>DB.live?`<div class="panel me"><span>👤 <b dir="ltr">${esc(gUser&&gUser.email||'')}</b></span> <span class="rb r-${role}">${t('r_'+role)}</span><button class="pill" data-out="1">${t('logout')}</button></div>`:'';
+const ustats=()=>{const n=Date.now(),d=864e5;return[[t('uAllN'),users.length],[t('uNew'),users.filter(u=>u.ts>n-d).length],[t('uActive'),users.filter(u=>u.lastLogin>n-d).length],[t('uTeam'),users.filter(isTeam).length],[t('uBlockedN'),users.filter(u=>u.status==='blocked').length]].map(([l,c])=>`<div><b>${c}</b><small>${l}</small></div>`).join('')};
+function usersRows(){
+  const q=uq.trim().toLowerCase(),me=gUser?gUser.uid:'';
+  const L=users.filter(u=>(!q||[u.name,u.email,u.phone].join(' ').toLowerCase().includes(q))&&(ufilter==='all'||(ufilter==='team'&&isTeam(u))||(ufilter==='cust'&&!isTeam(u))||(ufilter==='blocked'&&u.status==='blocked'))).sort((a,b)=>(b.lastLogin||b.ts||0)-(a.lastLogin||a.ts||0));
+  const c=$('ucnt');if(c)c.textContent=L.length===users.length?users.length:L.length+' / '+users.length;
+  document.querySelectorAll('[data-uf]').forEach(b=>b.classList.toggle('on',b.dataset.uf===ufilter));
+  return L.length?L.map(u=>{const blk=u.status==='blocked',self=u.id===me||u.role==='owner',canBlock=!self&&(role==='owner'||(role==='admin'&&!isTeam(u))),nOrd=orders.filter(o=>o.userId===u.id).length,rk=blk?'blocked':(u.role||'customer');
+    return`<div class="usr ${blk?'blk':''}"><div class="uav" style="${u.photo?`background-image:url(${esc(u.photo)})`:''}">${u.photo?'':esc((u.name||u.email||'?').trim()[0]||'?').toUpperCase()}</div>
+    <div class="uinfo"><b>${esc(u.name||'—')}</b> <span class="rb r-${rk}">${t('r_'+rk)}</span>${u.id===me?` <small>(${t('you')})</small>`:''}<br><small dir="ltr">${esc(u.email||'')}</small>${u.phone?` · <small dir="ltr">${esc(u.phone)}</small>`:''}
+    <br><small>🆕 ${t('uJoined')}: ${u.ts?fdt(u.ts):'—'}</small><br><small>🔑 ${t('uLast')}: ${u.lastLogin?fdt(u.lastLogin)+' · '+ago(u.lastLogin):'—'} · ×${u.loginCount||0}</small>${u.provider?` <small class="pv">${u.provider==='google.com'?'Google':'Email'}</small>`:''}<br><small>🧾 ${t('ordersN')}: ${nOrd}</small>${blk&&u.statusAt?`<br><small class="bad">⛔ ${esc(u.statusBy||'')} · ${fdt(u.statusAt)}</small>`:''}</div>
+    <div class="uact">${can('roles')&&!self?`<select data-urole="${esc(u.id)}">${['customer','staff','admin'].map(r=>`<option value="${r}" ${(u.role||'customer')===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select>`:''}${canBlock?`<button class="pill ${blk?'':'danger'}" data-ublock="${esc(u.id)}">${blk?t('unblock'):t('block')}</button>`:''}${can('roles')&&!self?`<button class="pill" data-udel="${esc(u.id)}">${t('del')}</button>`:''}</div></div>`}).join(''):`<p class="msg">${t('qNone')}</p>`;
+}
+const usersPanel=()=>`<div class="panel"><h2>👥 ${t('users')} (<span id="ucnt">${users.length}</span>)</h2><div class="ustats" id="ustats">${ustats()}</div>
+  <details class="rhelp"><summary>${t('rolesInfo')}</summary><ul>${['owner','admin','staff','customer','blocked'].map(r=>`<li><span class="rb r-${r}">${t('r_'+r)}</span> ${t('d_'+r)}</li>`).join('')}</ul></details>
+  <input id="us" type="search" placeholder="${t('uSearch')}" value="${esc(uq)}" autocomplete="off">
+  <div class="qg">${[['all','uAll'],['team','uTeamF'],['cust','uCust'],['blocked','uBlockedF']].map(([k,l])=>`<button type="button" class="chip ${k===ufilter?'on':''}" data-uf="${k}">${t(l)}</button>`).join('')}</div>
+  <div class="ulist" id="ulist">${usersRows()}</div></div>`;
+const usersRefresh=()=>{const l=$('ulist');if(l)l.innerHTML=usersRows();const s=$('ustats');if(s)s.innerHTML=ustats()};
 let qg='all',lq='',lf='all',lg='all',pcols=[],mixV=['black','white',''];
 const tmHtml=p=>`🕒 ${t('addedAt')}: ${p.ts?fdt(p.ts):'—'}${p.upd&&Math.abs(p.upd-(p.ts||0))>60000?` · ✏️ ${t('updAt')}: ${fdt(p.upd)}`:''}`;
 const agk=p=>{const g=['men','women','kids'].filter(x=>catsOf(p).includes(x));return g.length===1?g[0]:(g.length>1?'uni':'')};
@@ -81,7 +108,7 @@ async function render(){
   if(!ok){loginView();return}
   try{
     [list,S]=await Promise.all([DB.products(),DB.settings()]);
-    if(DB.live){[users,coups]=await Promise.all([DB.users(),DB.coupons()])}
+    if(DB.live){users=can('users')?await DB.users():[];coups=can('coupons')?await DB.coupons():[]}
   }catch(e){app.innerHTML='<div class="panel">'+esc(e.message)+'</div>';return}
   panel();
 }
@@ -136,18 +163,19 @@ const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
 const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#2a9d4b"></p></div>`;
 function panel(){
   const L=DB.live;
-  app.innerHTML=(L?'':`<div class="panel" style="background:#fff4e5">${t('demo')}</div>`)+
+  app.innerHTML=meBar()+(L?'':`<div class="panel" style="background:#fff4e5">${t('demo')}</div>`)+
   (L?`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`:'')+
-  `<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
-   <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`+
+  (can('settings')?`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
+   <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`:'')+
   form(editing)+`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
    <input id="ls" type="search" placeholder="${t('searchL')}" value="${esc(lq)}" autocomplete="off">
    <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
    <div id="plist">${listRows()}</div></div>`+
-  (L?couponsPanel():'')+
-  catPanel()+
-  `<div class="panel"><h2>${t('set')}</h2>
+  (L&&can('coupons')?couponsPanel():'')+
+  (L&&can('users')?usersPanel():'')+
+  (can('settings')?catPanel():'')+
+  (can('settings')?`<div class="panel"><h2>${t('set')}</h2>
    <label>${t('wa')}</label><input id="wa" dir="ltr" value="${esc(S.wa)}">
    <label>${t('phone')}</label><input id="ph" dir="ltr" value="${esc(S.phone)}">
    <label>${t('ig')}</label><input id="ig" dir="ltr" placeholder="https://instagram.com/..." value="${esc(S.ig)}">
@@ -159,7 +187,7 @@ function panel(){
    <button class="btn" id="saveSet">${t('save')}</button><p id="setMsg" style="color:#2a9d4b"></p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exp">${t('exp')}</button>
    <label class="btn alt">${t('imp')}<input type="file" id="imp" accept=".json" hidden></label>
-   <button class="btn danger" id="out">${t('logout')}</button></div></div>`;
+   <button class="btn danger" id="out">${t('logout')}</button></div></div>`:'');
   ordersCount();quickRes();imgInfo();
 }
 /* shrink the photo so it is small enough to store */
@@ -171,6 +199,7 @@ document.addEventListener('click',async e=>{
   const g=s=>e.target.closest(s);
   try{
   if(g('#go')){const r=await DB.login(DB.live?v('em'):'',v('pw'));if(!r)$('err').textContent=t('wrong');else if(!DB.live){ok=true;render()}}
+  else if(g('[data-out]')){await DB.logout();if(!DB.live){ok=false;render()}}
   else if(g('#out')){await DB.logout();if(!DB.live){ok=false;render()}}
   else if(g('#save')){
     const price=+v('price')||0,sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value),colors=pcols.slice();
@@ -186,6 +215,11 @@ document.addEventListener('click',async e=>{
   else if(g('[data-cadd]')){addCol($('cc').value);colorRefresh()}
   else if(g('[data-madd]')){const parts=[...new Set(['ma','mb','mc'].map(id=>$(id).value).filter(Boolean))];if(parts.length>1){addCol(parts.join('+'));colorRefresh()}}
   else if(g('[data-mpre]')){addCol(g('[data-mpre]').dataset.mpre);colorRefresh()}
+  else if(g('[data-uf]')){ufilter=g('[data-uf]').dataset.uf;usersRefresh()}
+  else if(g('[data-ublock]')){const u=users.find(x=>x.id===g('[data-ublock]').dataset.ublock);if(!u)return;const blk=u.status==='blocked';
+    if(!confirm(t(blk?'cUnblock':'cBlock')+'\n\n'+(u.name||'')+' '+(u.email||'')))return;
+    const patch={status:blk?'active':'blocked',statusBy:gUser.email||'',statusAt:Date.now()};await DB.setUser(u.id,patch);Object.assign(u,patch);usersRefresh()}
+  else if(g('[data-udel]')){const u=users.find(x=>x.id===g('[data-udel]').dataset.udel);if(!u||!confirm(t('cDelUser')+'\n\n'+(u.name||'')+' '+(u.email||'')))return;await DB.delUser(u.id);users=users.filter(x=>x.id!==u.id);usersRefresh()}
   else if(g('[data-lg]')){lg=g('[data-lg]').dataset.lg;$('plist').innerHTML=listRows()}
   else if(g('[data-lf]')){lf=g('[data-lf]').dataset.lf;$('plist').innerHTML=listRows()}
   else if(g('[data-cp]')){quickPick(+g('[data-cp]').dataset.cp)}
@@ -206,12 +240,15 @@ document.addEventListener('click',async e=>{
   else if(g('#exp')){const a=document.createElement('a');const s={...S};delete s.pass;a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click()}
   }catch(err){alert(err.message)}
 });
-document.addEventListener('input',e=>{if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
+document.addEventListener('input',e=>{if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw'))$('go').click()});
 document.addEventListener('change',async e=>{
   try{
   if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
+  if(e.target.dataset&&e.target.dataset.urole){const u=users.find(x=>x.id===e.target.dataset.urole),nr=e.target.value;
+    if(!u)return;if(!confirm(t('cRole')+' «'+t('r_'+nr)+'»\n\n'+(u.name||'')+' '+(u.email||''))){e.target.value=u.role||'customer';return}
+    const patch={role:nr,roleBy:gUser.email||'',roleAt:Date.now()};await DB.setUser(u.id,patch);Object.assign(u,patch);usersRefresh()}
   if(e.target.dataset&&e.target.dataset.qtyset){const p=list.find(x=>x.id===e.target.dataset.qtyset),val=e.target.value.trim();
     if(p){p.qty=val===''?null:Math.max(0,Math.floor(+val||0));await DB.saveProduct(p);e.target.closest('.sk').className='sk '+stCls(p);const tm=document.querySelector('[data-tm="'+p.id+'"]');if(tm)tm.textContent=tmHtml(p);e.target.value=p.qty===null?'':p.qty}}
   if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
@@ -222,7 +259,7 @@ document.addEventListener('change',async e=>{
 });
 applyLang();
 DB.onAdmin((isAdm,u)=>{
-  ok=isAdm;gUser=u;
+  ok=isAdm;gUser=u;role=DB.live?(DB.role||'customer'):'owner';
   if(isAdm&&DB.live&&!unsub)unsub=DB.watchOrders(os=>{orders=os;const el=$('orders');if(el)el.innerHTML=ordersHtml();ordersCount()});
   if(!isAdm&&unsub){unsub();unsub=null;orders=[]}
   render();
