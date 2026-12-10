@@ -1,5 +1,5 @@
 /* catalog.js - the shop's stock list (from the Excel file), names in 3 languages. Used by the admin page to pick a product quickly.
-   k = original name in the Excel, cats = site categories, sz = clothing sizes to tick, cs = other size text, d = group (shoes / clothes / acc) */
+   k = original name in the Excel, cats = site categories, sz = clothing sizes to tick, cs = other size text, d = group (shoes / clothes / acc), sec = suggested section (running, training, casual ...) */
 window.CATALOG=[
 {
 "k": "I85",
@@ -14,7 +14,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIQ6576-001, NKIQ6576-100",
-"qty": 21
+"qty": 21,
+"sec": "basketball"
 },
 {
 "k": "JORDAN COURT CONNECT LOW BP",
@@ -29,7 +30,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIQ6046-101, NKIQ6046-104",
-"qty": 24
+"qty": 24,
+"sec": "basketball"
 },
 {
 "k": "JORDAN COURT CONNECT LOW",
@@ -44,7 +46,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIQ5698-004",
-"qty": 11
+"qty": 11,
+"sec": "basketball"
 },
 {
 "k": "JORDAN FLIGHT COURT",
@@ -59,7 +62,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHF3255-016, NKHF3255-111",
-"qty": 20
+"qty": 20,
+"sec": "basketball"
 },
 {
 "k": "NIKE ACG PEGASUS TRAIL GTX",
@@ -74,7 +78,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIQ1084-001",
-"qty": 10
+"qty": 10,
+"sec": "running"
 },
 {
 "k": "W NIKE COURT VISION LO 1",
@@ -89,7 +94,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIM1652-002",
-"qty": 11
+"qty": 11,
+"sec": "casual"
 },
 {
 "k": "W NIKE COURT VISION LO BE",
@@ -104,7 +110,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKDH3158-100, NKDH3158-101",
-"qty": 26
+"qty": 26,
+"sec": "casual"
 },
 {
 "k": "NIKE COURT VISION LO NN P",
@@ -119,7 +126,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHM9862-001",
-"qty": 10
+"qty": 10,
+"sec": "casual"
 },
 {
 "k": "WMNS NIKE COURT VISION LO SE",
@@ -134,7 +142,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIV5530-101",
-"qty": 9
+"qty": 9,
+"sec": "casual"
 },
 {
 "k": "NIKE COURT VISION LO TRK3",
@@ -149,7 +158,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIV4794-237",
-"qty": 11
+"qty": 11,
+"sec": "casual"
 },
 {
 "k": "NIKE DOWNSHIFTER 14 PRINT",
@@ -164,7 +174,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIV5988-001",
-"qty": 12
+"qty": 12,
+"sec": "running"
 },
 {
 "k": "NIKE DOWNSHIFTER 14",
@@ -179,7 +190,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIB1895-200, NKIB1895-402",
-"qty": 19
+"qty": 19,
+"sec": "running"
 },
 {
 "k": "NIKE QUEST 7",
@@ -194,7 +206,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIM6368-001, NKIM6368-003, NKIM6368-006, NKIM6368-200",
-"qty": 44
+"qty": 44,
+"sec": "running"
 },
 {
 "k": "W NIKE QUEST 7",
@@ -209,7 +222,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIM9291-004",
-"qty": 12
+"qty": 12,
+"sec": "running"
 },
 {
 "k": "NIKE REVOLUTION 8 EASYON",
@@ -224,7 +238,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHQ2414-007",
-"qty": 10
+"qty": 10,
+"sec": "running"
 },
 {
 "k": "W NIKE REVOLUTION 8 EASYON",
@@ -239,7 +254,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHQ2415-104, NKHQ2415-105",
-"qty": 19
+"qty": 19,
+"sec": "running"
 },
 {
 "k": "NIKE REVOLUTION 8 PRINT",
@@ -254,7 +270,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIR0233-001",
-"qty": 11
+"qty": 11,
+"sec": "running"
 },
 {
 "k": "W NIKE REVOLUTION 8 PRINT",
@@ -269,7 +286,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIR0208-001",
-"qty": 11
+"qty": 11,
+"sec": "running"
 },
 {
 "k": "NIKE REVOLUTION 8",
@@ -284,7 +302,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHJ9198-012",
-"qty": 13
+"qty": 13,
+"sec": "running"
 },
 {
 "k": "W NIKE REVOLUTION 8",
@@ -299,7 +318,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHJ8485-112",
-"qty": 10
+"qty": 10,
+"sec": "running"
 },
 {
 "k": "TEAM HUSTLE D 12 GS",
@@ -314,7 +334,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHF6279-107",
-"qty": 8
+"qty": 8,
+"sec": "basketball"
 },
 {
 "k": "TEAM HUSTLE D 12 PS",
@@ -329,7 +350,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHF6280-107",
-"qty": 11
+"qty": 11,
+"sec": "basketball"
 },
 {
 "k": "W NIKE V5 RNR",
@@ -344,7 +366,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKHQ7901-012",
-"qty": 10
+"qty": 10,
+"sec": "casual"
 },
 {
 "k": "VAPOR 17 ACADEMY TF T",
@@ -359,7 +382,8 @@ window.CATALOG=[
 "cs": "",
 "d": "shoes",
 "code": "NKIQ2406-900",
-"qty": 12
+"qty": 12,
+"sec": "football"
 },
 {
 "k": "M NK DF FORM GFX JACKET",
@@ -378,7 +402,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM3607-010",
-"qty": 8
+"qty": 8,
+"sec": "training"
 },
 {
 "k": "M NK DF UV FLEX FLC JOGGER GFX",
@@ -397,7 +422,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM3605-010",
-"qty": 8
+"qty": 8,
+"sec": "casual"
 },
 {
 "k": "K NK DF HDY NVLTY",
@@ -416,7 +442,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIO8739-372",
-"qty": 8
+"qty": 8,
+"sec": "casual"
 },
 {
 "k": "K NK DF PANT NVLTY",
@@ -435,7 +462,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIO3382-372",
-"qty": 8
+"qty": 8,
+"sec": "casual"
 },
 {
 "k": "W NP DF SMLS FZ MIDLAYER",
@@ -454,7 +482,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIO4466-010",
-"qty": 9
+"qty": 9,
+"sec": "training"
 },
 {
 "k": "W NSW CLUB SS TEE ICN FTRA",
@@ -473,7 +502,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKDX7906-486",
-"qty": 10
+"qty": 10,
+"sec": "sportswear"
 },
 {
 "k": "G NSW FLC TOP DANCE FA26",
@@ -491,7 +521,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM5607-211",
-"qty": 6
+"qty": 6,
+"sec": "sportswear"
 },
 {
 "k": "G NSW FLC PANT FA26",
@@ -509,7 +540,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM4930-211",
-"qty": 6
+"qty": 6,
+"sec": "sportswear"
 },
 {
 "k": "W NSW TCH FLC WR FZ HDY 2",
@@ -529,7 +561,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKHV6747-010, NKHV6747-486",
-"qty": 15
+"qty": 15,
+"sec": "sportswear"
 },
 {
 "k": "W NSW TCH FLC MR JGGER 2",
@@ -549,7 +582,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKHV6779-010, NKHV6779-486",
-"qty": 15
+"qty": 15,
+"sec": "sportswear"
 },
 {
 "k": "W NK STDO FLC MW MR STD OH PNT",
@@ -569,7 +603,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM8078-259",
-"qty": 10
+"qty": 10,
+"sec": "training"
 },
 {
 "k": "W NK STDO FLC MW OS CROP QZ",
@@ -589,7 +624,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM8501-001, NKIM8501-259",
-"qty": 16
+"qty": 16,
+"sec": "training"
 },
 {
 "k": "W NK SWOOSH DF PANT",
@@ -609,7 +645,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKIM7581-011",
-"qty": 7
+"qty": 7,
+"sec": "training"
 },
 {
 "k": "W NK TEMPO DF MR 7/8 PANT",
@@ -627,7 +664,8 @@ window.CATALOG=[
 "cs": "",
 "d": "clothes",
 "code": "NKHV5764-010",
-"qty": 7
+"qty": 7,
+"sec": "running"
 },
 {
 "k": "U J ELITE CREW 1PR 144 JM",
@@ -645,7 +683,8 @@ window.CATALOG=[
 "cs": "",
 "d": "acc",
 "code": "NKIO0494-010",
-"qty": 8
+"qty": 8,
+"sec": ""
 },
 {
 "k": "LC-LEATHER CARE",
@@ -659,7 +698,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBLCZ_001",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "LW-LEATHER WIPES",
@@ -673,7 +713,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBLWZ_001",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "MICROFIBRE TOWEL",
@@ -687,7 +728,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBMFT_001",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "NIKE ALPHA WRIST WRAPS GR",
@@ -701,7 +743,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1014255010",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "NK BRSLA M DUFF - X",
@@ -716,7 +759,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKIB4392-010",
-"qty": 5
+"qty": 5,
+"sec": ""
 },
 {
 "k": "NK BRSLA S DUFF - X",
@@ -731,7 +775,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKIB4394-010",
-"qty": 5
+"qty": 5,
+"sec": ""
 },
 {
 "k": "NIKE FUEL JUG 40 OZ CHUG FUTURA",
@@ -745,7 +790,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1015981074",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE FUEL JUG 64 OZ CHUG FUTURA",
@@ -759,7 +805,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1015982074",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NK GYM CLUB BAG - SP26",
@@ -774,7 +821,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKIH7961-236",
-"qty": 5
+"qty": 5,
+"sec": ""
 },
 {
 "k": "NK HERITAGE BACKPACK 2.0",
@@ -788,7 +836,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKIB4343-010, NKIB4343-320",
-"qty": 10
+"qty": 10,
+"sec": ""
 },
 {
 "k": "NIKE HERITAGE SWEEP BKPK-TECH",
@@ -802,7 +851,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKIV5660-010",
-"qty": 5
+"qty": 5,
+"sec": ""
 },
 {
 "k": "NK HERITAGE SWEEP-LBR",
@@ -816,7 +866,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKIV5664-010",
-"qty": 5
+"qty": 5,
+"sec": ""
 },
 {
 "k": "NIKE INFINITY GAMETACK DEFLATED",
@@ -830,7 +881,8 @@ window.CATALOG=[
 "cs": "7",
 "d": "acc",
 "code": "NKN1014275222",
-"qty": 4
+"qty": 4,
+"sec": ""
 },
 {
 "k": "NIKE LIFTING BELT 4 IN GR",
@@ -849,7 +901,8 @@ window.CATALOG=[
 "cs": "",
 "d": "acc",
 "code": "NKN1014256091",
-"qty": 10
+"qty": 10,
+"sec": ""
 },
 {
 "k": "NIKE SS RECHARGE CHUG BOTTLE 24 OZ GRAPH",
@@ -863,7 +916,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1009897681",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE SS RECHARGE CHUG BOTTLE 24 OZ K BRY",
@@ -877,7 +931,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1015215093",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE TR RECHARGE CHUG BOTTLE 24 OZ RFSH",
@@ -891,7 +946,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1007636044",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE SS RECHARGE CHUG BOTTLE 32 OZ GRAPH",
@@ -905,7 +961,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1013810428",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE TR RECHARGE SHAKER BOTTLE 16 OZ",
@@ -919,7 +976,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1012242988",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "NIKE TR RECHARGE SHAKER BOTTLE 2.0 24 OZ",
@@ -933,7 +991,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1010724928, NKN1010724988",
-"qty": 16
+"qty": 16,
+"sec": ""
 },
 {
 "k": "NIKE SS RECHARGE STRAW BOTTLE 24 OZ RFSH",
@@ -947,7 +1006,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1013795122",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE SS RECHARGE STRAW BOTTLE 32 OZ RFSH",
@@ -961,7 +1021,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1013796091",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "NIKE TR RENEW RECHARGE CHUG BOTTLE 24 OZ",
@@ -975,7 +1036,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1007636642, NKN1007637044, NKN1009669681",
-"qty": 18
+"qty": 18,
+"sec": ""
 },
 {
 "k": "NIKE TR RENEW RECHARGE STRAW BOTTLE 24 O",
@@ -989,7 +1051,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKN1007643923",
-"qty": 6
+"qty": 6,
+"sec": ""
 },
 {
 "k": "Odor Protector 125 - 125ml",
@@ -1003,7 +1066,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKOPZ_125",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "Rubberwood Brush",
@@ -1017,7 +1081,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKPBR_001",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "BasicKit-box(125ml+brush)",
@@ -1031,7 +1096,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKSP2_007",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "Sneaker Care Kit",
@@ -1045,7 +1111,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKSP4_002",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "SNEAKER CLEANER 125ML",
@@ -1059,7 +1126,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBSCZ_125",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "PREMIUM KIT",
@@ -1073,7 +1141,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBSP4_001",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "SNEAKER PROTECTOR 125ML",
@@ -1087,7 +1156,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBSPZ_125",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "SNEAKER WIPES",
@@ -1101,7 +1171,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "SBSWZ_001",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "30SneakerWipesbox",
@@ -1115,7 +1186,8 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKSWZ_030",
-"qty": 15
+"qty": 15,
+"sec": ""
 },
 {
 "k": "SNEAKER WIPES - BOX OF 4",
@@ -1129,6 +1201,7 @@ window.CATALOG=[
 "cs": "One Size",
 "d": "acc",
 "code": "NKSWZ_004",
-"qty": 15
+"qty": 15,
+"sec": ""
 }
 ];
