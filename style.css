@@ -369,21 +369,67 @@ html:not(.js) #splash{animation:splashFail .4s 5s forwards}
 .sk.low{border-color:#f0a020;background:#fff8e6}
 .sk.out{border-color:#d62828;background:#fdecec}
 
+/* ===== v14: تەختەی ڕەنگ، گووگڵ، تێبینی کۆتایی ===== */
+footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;border-top:1px solid #ffffff26;padding-top:14px;margin-top:6px;line-height:1.8}
+.askp{color:var(--accent);font-weight:700}
+.askmsg{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#fff4ec;color:#9a4a00;font-weight:700;text-align:center}
+.cname{display:block;margin-top:6px;color:var(--muted)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#222;border:1.5px solid var(--line);box-shadow:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:8px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cb{display:grid;gap:10px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+.cb-h{font-size:.9rem}
+.cb-sel{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
+.cchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 6px 3px 10px;font-size:.85rem}
+.cchip .dot{width:20px;height:20px}
+.cchip button{border:0;background:#eee;border-radius:50%;width:20px;height:20px;line-height:1;padding:0;cursor:pointer}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:8px}
+.sw2{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;padding:0;cursor:pointer}
+.sw2.on{box-shadow:0 0 0 3px var(--accent)}
+.cb .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cb input[type=color]{width:48px;height:40px;padding:2px;border-radius:8px}
+.cb select{flex:1;min-width:110px}
+.mixprev{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets .sw2{width:34px}
+#imgInfo{color:var(--muted)}
 
-/* ===== sections + gender tags ===== */
-.secs{display:grid;gap:8px;padding:0 0 8px}
-.srow{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0}
-.srow .chip small{opacity:.6;margin-inline-start:4px}
-.chip.g-men.on,.chip.g-women.on,.chip.g-kids.on{color:#fff;border-color:transparent}
-.chip.g-men.on{background:#0b4fa8}.chip.g-women.on{background:#b0125c}.chip.g-kids.on{background:#17803a}
-.gt,.gts{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}
-.gtag{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#eceae5;color:#444;font-style:normal}
-.gtag.g-men,.box .body .tag.g-men{background:#e2eefc;color:#0b4fa8}
-.gtag.g-women,.box .body .tag.g-women{background:#fde4ef;color:#b0125c}
-.gtag.g-kids,.box .body .tag.g-kids{background:#e1f6e6;color:#17803a}
-.gtag.g-shoes{background:#fff0dc;color:#a45a00}
-.gtag.s{background:#111;color:#fff}
-.secsel{padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;max-width:160px;background:#fff}
-.secsel.warn{border-color:#d62828;background:#fff3f3}
-#lsec{padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:100%}
-@media(max-width:640px){.srow{flex-wrap:nowrap;overflow-x:auto}.srow .chip{flex:none}}
+/* ===== v15: بەشەکان (جۆر) و جیاکردنەوەی پیاوان / ژنان / منداڵان ===== */
+.subbar{padding:6px 5vw 4px;display:grid;gap:10px}
+.subrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.subrow>b{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;color:#333}
+.seg button i,.types .chip i{font-style:normal;opacity:.65;font-size:.78em;margin-inline-start:5px;font-weight:600}
+.seg button.on{color:#fff}
+.seg button.g-all.on{background:var(--ink)}
+.seg button.g-men.on{background:#1d6fe0}
+.seg button.g-women.on{background:#e91e8c}
+.seg button.g-kids.on{background:#f77f00}
+.seg button.g-men:not(.on){color:#1d6fe0}.seg button.g-women:not(.on){color:#e91e8c}.seg button.g-kids:not(.on){color:#f77f00}
+.types .chip.zero{opacity:.4}
+.gtag{display:inline-block;width:fit-content;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;background:#6b7280}
+.gtag.g-men{background:#1d6fe0}.gtag.g-women{background:#e91e8c}.gtag.g-kids{background:#f77f00}
+.card[data-g=men]{border-top:3px solid #1d6fe0}
+.card[data-g=women]{border-top:3px solid #e91e8c}
+.card[data-g=kids]{border-top:3px solid #f77f00}
+.card[data-g=uni]{border-top:3px solid #6b7280}
+.grphead{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:18px 0 2px;padding-bottom:8px;border-bottom:3px solid #6b7280;font-size:1.15rem}
+.grphead small{margin-inline-start:auto;background:#eee;border-radius:99px;padding:2px 12px;font-size:.8rem;color:#555}
+.grphead .gdot{width:14px;height:14px;border-radius:50%;background:#6b7280}
+.grphead.g-men{border-color:#1d6fe0;color:#1d6fe0}.grphead.g-men .gdot{background:#1d6fe0}
+.grphead.g-women{border-color:#e91e8c;color:#e91e8c}.grphead.g-women .gdot{background:#e91e8c}
+.grphead.g-kids{border-color:#f77f00;color:#f77f00}.grphead.g-kids .gdot{background:#f77f00}
+.box .body .tag.g-men{background:#e3eeff;color:#1d6fe0}
+.box .body .tag.g-women{background:#fde3f0;color:#c2185b}
+.box .body .tag.g-kids{background:#fff0dc;color:#c25e00}
+.box .body .tag.ty{background:#e8f5ec;color:#1b6b34}
+@media(max-width:640px){.subbar{padding-inline:4vw}.seg button{padding:6px 10px}}
+
+/* admin: ڕەنگی جیاکەرەوەی پیاوان / ژنان / منداڵان */
+.panel .szc input.cc[value=men]:checked+span{background:#1d6fe0;border-color:#1d6fe0}
+.panel .szc input.cc[value=women]:checked+span{background:#e91e8c;border-color:#e91e8c}
+.panel .szc input.cc[value=kids]:checked+span{background:#f77f00;border-color:#f77f00}
+.panel .szc input.ty:checked+span{background:#1b6b34;border-color:#1b6b34}
+.chip.g-men.on{background:#1d6fe0;border-color:#1d6fe0}.chip.g-women.on{background:#e91e8c;border-color:#e91e8c}.chip.g-kids.on{background:#f77f00;border-color:#f77f00}
+.row .tag.ty{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;background:#e8f5ec;color:#1b6b34}
