@@ -491,3 +491,14 @@ small.tm{display:block;color:var(--muted);font-size:.78rem;line-height:1.6}
 .bth{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
 .bthumb{display:inline-block;width:46px;height:46px;border-radius:8px;background:#eee center/cover;border:1px solid var(--line)}
 .msg.okk{color:#2a9d4b;font-weight:700}.msg.bad{color:#9a4a00;font-weight:700}
+
+/* ===== v19: ڕیزکردنی وێنەکان ===== */
+.prevs{direction:ltr}
+.prevs .pv{display:grid;gap:4px;justify-items:center;padding:4px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:grab}
+.prevs .pv .thumb{width:88px;height:88px}
+.prevs .pv[draggable=true]:active{cursor:grabbing;opacity:.6}
+.prevs .pv .x{inset-block-start:-8px;inset-inline-end:-8px;direction:ltr}
+.mv{display:flex;gap:4px;align-items:center}
+.mv button,.mv .st{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:#f4f2ec;padding:0;font-size:.8rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.mv button:disabled{opacity:.3;cursor:default}
+.mv .st.on{background:#ffe9a8;border-color:#e0b000;color:#a37a00}
