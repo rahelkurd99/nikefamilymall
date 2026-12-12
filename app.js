@@ -142,7 +142,12 @@ const DB={
  async saveProduct(p){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();p.upd=Date.now();
   if(LIVE){const d={...p};delete d.id;await fdb.collection('products').doc(p.id).set(d);return}
   const L=await this.products(),i=L.findIndex(x=>x.id===p.id);i<0?L.unshift(p):L[i]=p;store.set('nfm2_products',L)},
- async delProduct(id){if(LIVE){await fdb.collection('products').doc(id).delete();return}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
+ /* big photos are stored apart from the product: shared photos + one list per color variant */
+ async photos(id){if(LIVE){const s=await fdb.collection('products').doc(id).collection('photos').get(),o={};s.docs.forEach(d=>o[d.id]=(d.data().imgs||[]));return o}return store.get('nfm2_ph_'+id,{})},
+ async savePhotos(id,map){if(LIVE){const col=fdb.collection('products').doc(id).collection('photos'),old=await col.get(),jobs=[];
+   old.docs.forEach(d=>{if(!(map[d.id]&&map[d.id].length))jobs.push(col.doc(d.id).delete())});Object.keys(map).forEach(k=>{if(map[k]&&map[k].length)jobs.push(col.doc(k).set({imgs:map[k]}))});await Promise.all(jobs);return}
+  store.set('nfm2_ph_'+id,map)},
+ async delProduct(id){if(LIVE){try{const s=await fdb.collection('products').doc(id).collection('photos').get();await Promise.all(s.docs.map(d=>d.ref.delete()))}catch(e){}await fdb.collection('products').doc(id).delete();return}try{localStorage.removeItem('nfm2_ph_'+id)}catch(e){}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
  async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
  async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
  /* ---- customer accounts (Google / Facebook / Apple) ---- */
