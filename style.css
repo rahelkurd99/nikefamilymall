@@ -502,3 +502,29 @@ small.tm{display:block;color:var(--muted);font-size:.78rem;line-height:1.6}
 .mv button,.mv .st{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:#f4f2ec;padding:0;font-size:.8rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 .mv button:disabled{opacity:.3;cursor:default}
 .mv .st.on{background:#ffe9a8;border-color:#e0b000;color:#a37a00}
+
+/* ===== v20: جۆرەکان (ڕەنگەکان) وەک variant + نیشانەی زیادکراو ===== */
+.vars{display:grid;gap:10px}
+.vcard{display:grid;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.vcard.act{border-color:var(--accent);box-shadow:0 0 0 3px #ff4d0026}
+.vcard.nocol{background:#fffaf0}
+.vhead{display:flex;align-items:center;gap:10px}
+.vhead b{flex:1}
+.vdot{border:0;background:transparent;padding:0;cursor:pointer}
+.vdot .dot{display:block;width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb}
+.vgrid{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.vgrid label{display:grid;gap:3px;font-size:.8rem;color:var(--muted)}
+.drop.mini{padding:12px 10px}
+.hintact{display:block;color:var(--accent);font-weight:700;margin:4px 0}
+.cb small.bad{color:#9a4a00;font-weight:700}
+.qcount{display:block;color:var(--muted)}
+.qrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}
+.qrow.done .qi{opacity:.55;background:#f1f8f3;border-color:#bfe3c9}
+.qchk{position:relative;display:grid;place-items:center;width:44px;cursor:pointer}
+.panel .qchk input{position:absolute;opacity:0;width:0;height:0}
+.qchk span{width:26px;height:26px;border-radius:8px;border:2px solid #bbb;background:#fff;display:grid;place-items:center}
+.qchk input:checked+span{background:#2a9d4b;border-color:#2a9d4b}
+.qchk input:checked+span::after{content:"✓";color:#fff;font-weight:700}
+
+.sw .dot.so{opacity:.4;cursor:not-allowed;position:relative}
+.sw .dot.so::after{content:"";position:absolute;inset:-2px;background:linear-gradient(45deg,transparent 46%,#d62828 46% 54%,transparent 54%);border-radius:50%}
