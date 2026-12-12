@@ -17,6 +17,16 @@ window.CATALOG=[
 "qty": 21,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKIQ6576-001",
+"q": 10
+},
+{
+"c": "NKIQ6576-100",
+"q": 11
+}
 ]
 },
 {
@@ -35,6 +45,16 @@ window.CATALOG=[
 "qty": 24,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKIQ6046-101",
+"q": 12
+},
+{
+"c": "NKIQ6046-104",
+"q": 12
+}
 ]
 },
 {
@@ -53,6 +73,12 @@ window.CATALOG=[
 "qty": 11,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKIQ5698-004",
+"q": 11
+}
 ]
 },
 {
@@ -71,6 +97,16 @@ window.CATALOG=[
 "qty": 20,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKHF3255-016",
+"q": 10
+},
+{
+"c": "NKHF3255-111",
+"q": 10
+}
 ]
 },
 {
@@ -89,6 +125,12 @@ window.CATALOG=[
 "qty": 10,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIQ1084-001",
+"q": 10
+}
 ]
 },
 {
@@ -108,6 +150,12 @@ window.CATALOG=[
 "types": [
 "lifestyle",
 "casual"
+],
+"vs": [
+{
+"c": "NKIM1652-002",
+"q": 11
+}
 ]
 },
 {
@@ -127,6 +175,16 @@ window.CATALOG=[
 "types": [
 "lifestyle",
 "casual"
+],
+"vs": [
+{
+"c": "NKDH3158-100",
+"q": 13
+},
+{
+"c": "NKDH3158-101",
+"q": 13
+}
 ]
 },
 {
@@ -146,6 +204,12 @@ window.CATALOG=[
 "types": [
 "lifestyle",
 "casual"
+],
+"vs": [
+{
+"c": "NKHM9862-001",
+"q": 10
+}
 ]
 },
 {
@@ -165,6 +229,12 @@ window.CATALOG=[
 "types": [
 "lifestyle",
 "casual"
+],
+"vs": [
+{
+"c": "NKIV5530-101",
+"q": 9
+}
 ]
 },
 {
@@ -184,6 +254,12 @@ window.CATALOG=[
 "types": [
 "lifestyle",
 "casual"
+],
+"vs": [
+{
+"c": "NKIV4794-237",
+"q": 11
+}
 ]
 },
 {
@@ -202,6 +278,12 @@ window.CATALOG=[
 "qty": 12,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIV5988-001",
+"q": 12
+}
 ]
 },
 {
@@ -220,6 +302,16 @@ window.CATALOG=[
 "qty": 19,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIB1895-200",
+"q": 9
+},
+{
+"c": "NKIB1895-402",
+"q": 10
+}
 ]
 },
 {
@@ -238,6 +330,24 @@ window.CATALOG=[
 "qty": 44,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIM6368-001",
+"q": 11
+},
+{
+"c": "NKIM6368-003",
+"q": 10
+},
+{
+"c": "NKIM6368-006",
+"q": 12
+},
+{
+"c": "NKIM6368-200",
+"q": 11
+}
 ]
 },
 {
@@ -256,6 +366,12 @@ window.CATALOG=[
 "qty": 12,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIM9291-004",
+"q": 12
+}
 ]
 },
 {
@@ -274,6 +390,12 @@ window.CATALOG=[
 "qty": 10,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKHQ2414-007",
+"q": 10
+}
 ]
 },
 {
@@ -292,6 +414,16 @@ window.CATALOG=[
 "qty": 19,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKHQ2415-104",
+"q": 10
+},
+{
+"c": "NKHQ2415-105",
+"q": 9
+}
 ]
 },
 {
@@ -310,6 +442,12 @@ window.CATALOG=[
 "qty": 11,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIR0233-001",
+"q": 11
+}
 ]
 },
 {
@@ -328,6 +466,12 @@ window.CATALOG=[
 "qty": 11,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIR0208-001",
+"q": 11
+}
 ]
 },
 {
@@ -346,6 +490,12 @@ window.CATALOG=[
 "qty": 13,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKHJ9198-012",
+"q": 13
+}
 ]
 },
 {
@@ -364,6 +514,12 @@ window.CATALOG=[
 "qty": 10,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKHJ8485-112",
+"q": 10
+}
 ]
 },
 {
@@ -382,6 +538,12 @@ window.CATALOG=[
 "qty": 8,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKHF6279-107",
+"q": 8
+}
 ]
 },
 {
@@ -400,6 +562,12 @@ window.CATALOG=[
 "qty": 11,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKHF6280-107",
+"q": 11
+}
 ]
 },
 {
@@ -419,6 +587,12 @@ window.CATALOG=[
 "types": [
 "lifestyle",
 "casual"
+],
+"vs": [
+{
+"c": "NKHQ7901-012",
+"q": 10
+}
 ]
 },
 {
@@ -437,6 +611,12 @@ window.CATALOG=[
 "qty": 12,
 "types": [
 "football"
+],
+"vs": [
+{
+"c": "NKIQ2406-900",
+"q": 12
+}
 ]
 },
 {
@@ -459,6 +639,12 @@ window.CATALOG=[
 "qty": 8,
 "types": [
 "training"
+],
+"vs": [
+{
+"c": "NKIM3607-010",
+"q": 8
+}
 ]
 },
 {
@@ -481,6 +667,12 @@ window.CATALOG=[
 "qty": 8,
 "types": [
 "training"
+],
+"vs": [
+{
+"c": "NKIM3605-010",
+"q": 8
+}
 ]
 },
 {
@@ -503,6 +695,12 @@ window.CATALOG=[
 "qty": 8,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKIO8739-372",
+"q": 8
+}
 ]
 },
 {
@@ -525,6 +723,12 @@ window.CATALOG=[
 "qty": 8,
 "types": [
 "basketball"
+],
+"vs": [
+{
+"c": "NKIO3382-372",
+"q": 8
+}
 ]
 },
 {
@@ -547,6 +751,12 @@ window.CATALOG=[
 "qty": 9,
 "types": [
 "training"
+],
+"vs": [
+{
+"c": "NKIO4466-010",
+"q": 9
+}
 ]
 },
 {
@@ -569,6 +779,12 @@ window.CATALOG=[
 "qty": 10,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKDX7906-486",
+"q": 10
+}
 ]
 },
 {
@@ -590,6 +806,12 @@ window.CATALOG=[
 "qty": 6,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKIM5607-211",
+"q": 6
+}
 ]
 },
 {
@@ -611,6 +833,12 @@ window.CATALOG=[
 "qty": 6,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKIM4930-211",
+"q": 6
+}
 ]
 },
 {
@@ -634,6 +862,16 @@ window.CATALOG=[
 "qty": 15,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKHV6747-010",
+"q": 8
+},
+{
+"c": "NKHV6747-486",
+"q": 7
+}
 ]
 },
 {
@@ -657,6 +895,16 @@ window.CATALOG=[
 "qty": 15,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKHV6779-010",
+"q": 8
+},
+{
+"c": "NKHV6779-486",
+"q": 7
+}
 ]
 },
 {
@@ -680,6 +928,12 @@ window.CATALOG=[
 "qty": 10,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKIM8078-259",
+"q": 10
+}
 ]
 },
 {
@@ -703,6 +957,16 @@ window.CATALOG=[
 "qty": 16,
 "types": [
 "sportswear"
+],
+"vs": [
+{
+"c": "NKIM8501-001",
+"q": 8
+},
+{
+"c": "NKIM8501-259",
+"q": 8
+}
 ]
 },
 {
@@ -726,6 +990,12 @@ window.CATALOG=[
 "qty": 7,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKIM7581-011",
+"q": 7
+}
 ]
 },
 {
@@ -747,6 +1017,12 @@ window.CATALOG=[
 "qty": 7,
 "types": [
 "running"
+],
+"vs": [
+{
+"c": "NKHV5764-010",
+"q": 7
+}
 ]
 },
 {
@@ -766,7 +1042,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIO0494-010",
 "qty": 8,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIO0494-010",
+"q": 8
+}
+]
 },
 {
 "k": "LC-LEATHER CARE",
@@ -781,7 +1063,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBLCZ_001",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBLCZ_001",
+"q": 15
+}
+]
 },
 {
 "k": "LW-LEATHER WIPES",
@@ -796,7 +1084,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBLWZ_001",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBLWZ_001",
+"q": 15
+}
+]
 },
 {
 "k": "MICROFIBRE TOWEL",
@@ -811,7 +1105,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBMFT_001",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBMFT_001",
+"q": 15
+}
+]
 },
 {
 "k": "NIKE ALPHA WRIST WRAPS GR",
@@ -826,7 +1126,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1014255010",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1014255010",
+"q": 15
+}
+]
 },
 {
 "k": "NK BRSLA M DUFF - X",
@@ -842,7 +1148,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIB4392-010",
 "qty": 5,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIB4392-010",
+"q": 5
+}
+]
 },
 {
 "k": "NK BRSLA S DUFF - X",
@@ -858,7 +1170,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIB4394-010",
 "qty": 5,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIB4394-010",
+"q": 5
+}
+]
 },
 {
 "k": "NIKE FUEL JUG 40 OZ CHUG FUTURA",
@@ -873,7 +1191,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1015981074",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1015981074",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE FUEL JUG 64 OZ CHUG FUTURA",
@@ -888,7 +1212,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1015982074",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1015982074",
+"q": 6
+}
+]
 },
 {
 "k": "NK GYM CLUB BAG - SP26",
@@ -904,7 +1234,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIH7961-236",
 "qty": 5,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIH7961-236",
+"q": 5
+}
+]
 },
 {
 "k": "NK HERITAGE BACKPACK 2.0",
@@ -919,7 +1255,17 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIB4343-010, NKIB4343-320",
 "qty": 10,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIB4343-010",
+"q": 5
+},
+{
+"c": "NKIB4343-320",
+"q": 5
+}
+]
 },
 {
 "k": "NIKE HERITAGE SWEEP BKPK-TECH",
@@ -934,7 +1280,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIV5660-010",
 "qty": 5,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIV5660-010",
+"q": 5
+}
+]
 },
 {
 "k": "NK HERITAGE SWEEP-LBR",
@@ -949,7 +1301,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKIV5664-010",
 "qty": 5,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKIV5664-010",
+"q": 5
+}
+]
 },
 {
 "k": "NIKE INFINITY GAMETACK DEFLATED",
@@ -964,7 +1322,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1014275222",
 "qty": 4,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1014275222",
+"q": 4
+}
+]
 },
 {
 "k": "NIKE LIFTING BELT 4 IN GR",
@@ -984,7 +1348,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1014256091",
 "qty": 10,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1014256091",
+"q": 10
+}
+]
 },
 {
 "k": "NIKE SS RECHARGE CHUG BOTTLE 24 OZ GRAPH",
@@ -999,7 +1369,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1009897681",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1009897681",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE SS RECHARGE CHUG BOTTLE 24 OZ K BRY",
@@ -1014,7 +1390,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1015215093",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1015215093",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE TR RECHARGE CHUG BOTTLE 24 OZ RFSH",
@@ -1029,7 +1411,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1007636044",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1007636044",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE SS RECHARGE CHUG BOTTLE 32 OZ GRAPH",
@@ -1044,7 +1432,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1013810428",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1013810428",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE TR RECHARGE SHAKER BOTTLE 16 OZ",
@@ -1059,7 +1453,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1012242988",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1012242988",
+"q": 15
+}
+]
 },
 {
 "k": "NIKE TR RECHARGE SHAKER BOTTLE 2.0 24 OZ",
@@ -1074,7 +1474,17 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1010724928, NKN1010724988",
 "qty": 16,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1010724928",
+"q": 8
+},
+{
+"c": "NKN1010724988",
+"q": 8
+}
+]
 },
 {
 "k": "NIKE SS RECHARGE STRAW BOTTLE 24 OZ RFSH",
@@ -1089,7 +1499,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1013795122",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1013795122",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE SS RECHARGE STRAW BOTTLE 32 OZ RFSH",
@@ -1104,7 +1520,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1013796091",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1013796091",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE TR RENEW RECHARGE CHUG BOTTLE 24 OZ",
@@ -1119,7 +1541,21 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1007636642, NKN1007637044, NKN1009669681",
 "qty": 18,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1007636642",
+"q": 6
+},
+{
+"c": "NKN1007637044",
+"q": 6
+},
+{
+"c": "NKN1009669681",
+"q": 6
+}
+]
 },
 {
 "k": "NIKE TR RENEW RECHARGE STRAW BOTTLE 24 O",
@@ -1134,7 +1570,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKN1007643923",
 "qty": 6,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKN1007643923",
+"q": 6
+}
+]
 },
 {
 "k": "Odor Protector 125 - 125ml",
@@ -1149,7 +1591,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKOPZ_125",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKOPZ_125",
+"q": 15
+}
+]
 },
 {
 "k": "Rubberwood Brush",
@@ -1164,7 +1612,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKPBR_001",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKPBR_001",
+"q": 15
+}
+]
 },
 {
 "k": "BasicKit-box(125ml+brush)",
@@ -1179,7 +1633,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKSP2_007",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKSP2_007",
+"q": 15
+}
+]
 },
 {
 "k": "Sneaker Care Kit",
@@ -1194,7 +1654,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKSP4_002",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKSP4_002",
+"q": 15
+}
+]
 },
 {
 "k": "SNEAKER CLEANER 125ML",
@@ -1209,7 +1675,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBSCZ_125",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBSCZ_125",
+"q": 15
+}
+]
 },
 {
 "k": "PREMIUM KIT",
@@ -1224,7 +1696,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBSP4_001",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBSP4_001",
+"q": 15
+}
+]
 },
 {
 "k": "SNEAKER PROTECTOR 125ML",
@@ -1239,7 +1717,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBSPZ_125",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBSPZ_125",
+"q": 15
+}
+]
 },
 {
 "k": "SNEAKER WIPES",
@@ -1254,7 +1738,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "SBSWZ_001",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "SBSWZ_001",
+"q": 15
+}
+]
 },
 {
 "k": "30SneakerWipesbox",
@@ -1269,7 +1759,13 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKSWZ_030",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKSWZ_030",
+"q": 15
+}
+]
 },
 {
 "k": "SNEAKER WIPES - BOX OF 4",
@@ -1284,6 +1780,12 @@ window.CATALOG=[
 "d": "acc",
 "code": "NKSWZ_004",
 "qty": 15,
-"types": []
+"types": [],
+"vs": [
+{
+"c": "NKSWZ_004",
+"q": 15
+}
+]
 }
 ];
