@@ -40,7 +40,8 @@ const gimgs=(p,color)=>{const ph=PH[p.id]||{},vs=p.variants||[],v=vOf(p,color);
   return p.img?[p.img]:[]};   // price is optional in the admin; no price = "ask for price"
 /* sections: sport types inside Men/Women/Kids and inside Shoes; gender helpers */
 const TYPES_G=['training','running','football','basketball','tennis','sportswear','casual','swimming'],TYPES_S=['running','training','casual','lifestyle','basketball','tennis','football'],GENS=['men','women','kids'];
-let sub='all',gen='all';
+let sub='all',gen='all',loaded=false;
+const skel=n=>Array.from({length:n},()=>'<div class="card sk"><div class="ph"></div><div class="info"><i></i><i></i></div></div>').join('');
 const ptypes=p=>p.types||[];
 const pgens=p=>GENS.filter(g=>pcats(p).includes(g));
 const gk=p=>{const g=pgens(p);return g.length===1?g[0]:(g.length>1?'uni':'')};
@@ -72,12 +73,14 @@ function render(){
   if(!isG)sb+=`<div class="subrow"><b>${t('genBy')}</b><div class="seg">${['all',...GENS].map(g=>`<button type="button" class="g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}<i>${g==='all'?base.length:base.filter(p=>pgens(p).includes(g)).length}</i></button>`).join('')}</div></div>`;
   if(tl)sb+=`<div class="subrow types"><b>${t('typeBy')}</b>${['all',...tl].map(k=>{const n=k==='all'?byGen.length:byGen.filter(p=>ptypes(p).includes(k)).length;return`<button type="button" class="chip ${k===sub?'on':''} ${n?'':'zero'}" data-sub="${k}">${t(k==='all'?'alltypes':k)}<i>${n}</i></button>`}).join('')}</div>`;
   $('subbar').innerHTML=sb;
-  const card=p=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
-    <div class="info">${!isG&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${hasPrice(p)?`<span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
+  const card=(p,tag=!isG)=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
+    <div class="info">${tag&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${hasPrice(p)?`<span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
     <div class="dots">${dots(p)}</div>${p.ts?`<small class="ago">🕒 ${ago(p.ts)}</small>`:''}</div></button>`;
   /* men and women products are shown in separate, clearly labelled groups */
   const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&cat!=='all'&&gsel==='all'&&groups.length>=2;
-  $('grid').innerHTML=list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(card).join('')).join(''):list.map(card).join('')):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
+  /* newest products right under the first screen */
+  const fresh=[...P].sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,10);$('strip').innerHTML=loaded?fresh.map(p=>card(p,true)).join(''):skel(5);$('fresh').hidden=loaded&&!fresh.length;
+  $('grid').innerHTML=!loaded?skel(8):list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(p=>card(p)).join('')).join(''):list.map(p=>card(p)).join('')):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
   $('openAcct').hidden=!DB.live;$('openAcct').textContent=U?((U.displayName||U.email||'').split(' ')[0]||'👤'):t('signIn');
   $('couponBox').innerHTML=U?(myC.filter(c=>!c.used).map(c=>`<b>${esc(c.id)}</b><small>-${c.percent}% ${esc(c.note||'')}</small>`).join('')||`<small>${t('noCoupons')}</small>`):'';
   $('getC').hidden=!DB.live||!!U;
@@ -183,22 +186,22 @@ function send(){
 
 /* ----- splash ----- */
 function hideSplash(){$('splash').classList.add('out');document.body.style.overflow='';}
-document.body.style.overflow='hidden';setTimeout(hideSplash,7000);
+document.body.style.overflow='hidden';setTimeout(hideSplash,3500);
 
 /* ----- music: YouTube link comes from the admin ----- */
 let yp=null,want=false;
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
-function initMusic(){
-  const id=ytId(S.yt);$('music').hidden=!id;$('mOpen').hidden=true;if(!id)return;
+let ytLoading=false;
+function ensureYT(){const id=ytId(S.yt);if(!id||yp||ytLoading)return;ytLoading=true;
   const mk=()=>{yp=new YT.Player('ytbox',{width:220,height:124,videoId:id,playerVars:{playsinline:1,controls:0,rel:0,loop:1,playlist:id},
     events:{onReady:()=>{if(want)yp.playVideo()},onStateChange:e=>{$('mPlay').textContent=e.data===1?'⏸':'▶'}}})};
-  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
-}
+  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
+function initMusic(){const id=ytId(S.yt);$('music').hidden=!id;$('mOpen').hidden=true;if(!id)return;if(want)ensureYT()}
 
 document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s);
-  if(g('#enter')){want=true;if(yp&&yp.playVideo)yp.playVideo();hideSplash()}
-  else if(g('#mPlay')){if(yp&&yp.getPlayerState)yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo();else want=true}
+  if(g('#enter')){want=true;ensureYT();if(yp&&yp.playVideo)yp.playVideo();hideSplash()}
+  else if(g('#mPlay')){if(yp&&yp.getPlayerState)yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo();else{want=true;ensureYT()}}
   else if(g('#mClose')){if(yp&&yp.pauseVideo)yp.pauseVideo();want=false;$('music').hidden=true;$('mOpen').hidden=false}
   else if(g('#mOpen')){$('music').hidden=false;$('mOpen').hidden=true}
   else if(g('[data-sub]')){sub=g('[data-sub]').dataset.sub;render()}
@@ -240,8 +243,11 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 
 applyLang();render();
-(async()=>{try{[P,S]=await Promise.all([DB.products(),DB.settings()])}catch(e){console.error(e)}render();initMusic();
-  const m=location.search.match(/[?&]p=([^&]+)/);if(m){const id=decodeURIComponent(m[1]);if(P.find(x=>x.id===id)){hideSplash();openP(id)}}})();
+const t0=Date.now();let firstData=true;
+DB.watchProducts(L=>{P=L;loaded=true;render();
+  if(firstData){firstData=false;const m=location.search.match(/[?&]p=([^&]+)/);
+    if(m&&P.find(x=>x.id===decodeURIComponent(m[1]))){hideSplash();openP(decodeURIComponent(m[1]))}else setTimeout(hideSplash,Math.max(250,1400-(Date.now()-t0)))}});
+DB.settings().then(x=>{S=x;render();initMusic()}).catch(e=>{console.error(e);initMusic()});
 DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
   if(u){const pr=await DB.profile(u.uid).catch(()=>({}));if(pr.phone&&!store.get('nfm_phone',''))store.set('nfm_phone',pr.phone);if(pr.address&&!oNote)oNote=pr.address}
   render()});
