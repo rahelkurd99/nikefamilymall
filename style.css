@@ -528,3 +528,14 @@ small.tm{display:block;color:var(--muted);font-size:.78rem;line-height:1.6}
 
 .sw .dot.so{opacity:.4;cursor:not-allowed;position:relative}
 .sw .dot.so::after{content:"";position:absolute;inset:-2px;background:linear-gradient(45deg,transparent 46%,#d62828 46% 54%,transparent 54%);border-radius:50%}
+
+/* ===== v21: خێرایی - skeleton، نوێترین بەرهەمەکان ===== */
+@keyframes shimmer{to{background-position:-200% 0}}
+.card.sk{pointer-events:none}
+.card.sk .ph{background:linear-gradient(100deg,#e8e6e0 30%,#f6f4ef 50%,#e8e6e0 70%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;aspect-ratio:4/5}
+.card.sk .info i{display:block;height:12px;border-radius:6px;margin:8px 0;background:#e8e6e0;width:70%}
+.card.sk .info i+i{width:40%}
+.fresh .strip{display:flex;gap:12px;overflow-x:auto;margin-inline:-5vw;padding:4px 5vw 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.fresh .strip .card{flex:0 0 156px;scroll-snap-align:start}
+.fresh[hidden]{display:none}
+#music div#ytbox:empty{display:none}
