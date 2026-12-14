@@ -28,7 +28,10 @@ Object.assign(T.ar,{dropT:'اسحب الصور إلى هنا أو اضغط لل�
 Object.assign(T.ku,{vNoColor:'ڕەنگ دیاری نەکراوە',vPick:'کلیک بکە و دواتر ڕەنگێک لە تەختەکە هەڵبژێرە',vPhotos:'وێنەی ئەم ڕەنگە (ڕایبکێشە یان کلیک بکە)',vAdd:'جۆرێکی نوێ (ڕەنگێکی نوێ)',vHint:'ڕەنگی هەندێک جۆر دیاری نەکراوە. کلیک بکە لەسەر ڕەنگێک لە تەختەی خوارەوە.',vDelAsk:'ئەم جۆرە و وێنەکانی دەسڕێنەوە. دڵنیایت؟',vActHint:'⬇ ڕەنگەکە بۆ ئەو جۆرە دادەنرێت کە هەڵتبژاردووە',boardT2:'تەختەی ڕەنگەکان - کلیک بکە بۆ زیادکردنی جۆرێکی نوێ بەو ڕەنگە',vIntro:'هەر ڕەنگێک جۆرێکە لەناو هەمان بەرهەم: کۆد، ستۆک و وێنەی تایبەتی خۆی هەیە. ناو، نرخ، قیاس و وەسف تەنها یەکجار دەنووسرێت.',imgShared:'وێنەی هاوبەش (بۆ هەموو ڕەنگەکان)',imgNote2:'ئارەزووییە: تەنها ئەو وێنانە کە بۆ هەموو ڕەنگەکان دەشێن. وێنەی تایبەتی هەر ڕەنگێک لە ژێر خۆی دابنێ.',shared:'هاوبەش',qMark:'وەک زیادکراو دیاری بکە / لایببە',qVars:'ڕەنگ/کۆد',qsAll:'هەموو',qsTodo:'زیادنەکراوە',qsDone:'زیادکراوە',qMarkAll:'هەمووی دیاری بکە',qUnmarkAll:'هەمووی لابەرە',qHint2:'خانەی تیک: دیاریبکە کامیان زیاد کراون'});
 Object.assign(T.en,{vNoColor:'No color chosen',vPick:'Click, then choose a color on the board',vPhotos:'Photos of this color (drop or click)',vAdd:'New variant (new color)',vHint:'Some variants have no color. Click a color on the board below.',vDelAsk:'This variant and its photos will be deleted. Sure?',vActHint:'⬇ The color goes to the variant you selected',boardT2:'Color board - click to add a new variant with that color',vIntro:'Each color is a variant of the same product: its own code, stock and photos. Name, price, sizes and description are written only once.',imgShared:'Shared photos (for all colors)',imgNote2:'Optional: only photos that fit every color. Put each color\'s own photos under that color.',shared:'shared',qMark:'Mark / unmark as added',qVars:'colors/codes',qsAll:'All',qsTodo:'Not added',qsDone:'Added',qMarkAll:'Mark all shown',qUnmarkAll:'Unmark all shown',qHint2:'Tick box: mark which ones are already added'});
 Object.assign(T.ar,{vNoColor:'لم يُحدد اللون',vPick:'اضغط ثم اختر لوناً من اللوحة',vPhotos:'صور هذا اللون (اسحب أو اضغط)',vAdd:'نوع جديد (لون جديد)',vHint:'بعض الأنواع بلا لون. اضغط على لون من اللوحة أدناه.',vDelAsk:'سيتم حذف هذا النوع وصوره. هل أنت متأكد؟',vActHint:'⬇ سيُوضع اللون للنوع الذي اخترته',boardT2:'لوحة الألوان - اضغط لإضافة نوع جديد بهذا اللون',vIntro:'كل لون هو نوع من نفس المنتج: له رمزه ومخزونه وصوره. الاسم والسعر والمقاسات والوصف تُكتب مرة واحدة.',imgShared:'صور مشتركة (لكل الألوان)',imgNote2:'اختياري: الصور التي تناسب كل الألوان فقط. ضع صور كل لون تحت لونه.',shared:'مشترك',qMark:'تحديد / إلغاء كمضاف',qVars:'ألوان/رموز',qsAll:'الكل',qsTodo:'غير مضاف',qsDone:'مضاف',qMarkAll:'حدد الكل',qUnmarkAll:'إلغاء الكل',qHint2:'مربع الاختيار: حدد ما تمت إضافته'});
-let role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[];
+Object.assign(T.ku,{optT:'خێراکردنی وێبسایت (چاککردنی وێنەکان)',optHint:'ئەگەر وێبسایتەکە درەنگ دەکرێتەوە و زۆر ئینتەرنێت دەخوات، دوگمەکە دابگرە. وێنە گەورەکانی بەرهەمە کۆنەکان دەگوازێتەوە بۆ شوێنێکی جیا و وێنەیەکی بچووک بۆ کارتەکان دروست دەکات. یەکجار دەیکەیت، وێنەکانت ناسڕێنەوە.',optSize:'قەبارەی داتای بەرهەمەکان کە کڕیار دایدەبەزێنێت',optHeavy:'بەرهەمی قورس',optGo:'چاککردن',optDone:'✓ {n} بەرهەم چاک کرا. قەبارە: {a} KB ← {b} KB',optNone:'✓ هیچ بەرهەمێکی قورس نییە، هەموو شتێک خێرایە.'});
+Object.assign(T.en,{optT:'Speed up the website (optimize photos)',optHint:'If the site opens slowly and uses a lot of data, press this. It moves the big photos of old products to a separate place and makes a small picture for the cards. Do it once. Your photos are not deleted.',optSize:'Data size of the products (what the customer downloads)',optHeavy:'Heavy products',optGo:'Optimize',optDone:'✓ {n} products optimized. Size: {a} KB ← {b} KB',optNone:'✓ No heavy products, everything is fast.'});
+Object.assign(T.ar,{optT:'تسريع الموقع (تحسين الصور)',optHint:'إذا كان الموقع يفتح ببطء ويستهلك بيانات كثيرة اضغط هنا. ينقل الصور الكبيرة للمنتجات القديمة إلى مكان منفصل وينشئ صورة صغيرة للبطاقات. مرة واحدة فقط ولا تُحذف صورك.',optSize:'حجم بيانات المنتجات (ما يحمّله الزبون)',optHeavy:'منتجات ثقيلة',optGo:'تحسين',optDone:'✓ تم تحسين {n} منتج. الحجم: {a} KB ← {b} KB',optNone:'✓ لا توجد منتجات ثقيلة، كل شيء سريع.'});
+let role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false;
 let vars=[],vAct=null;
 const newVid=()=>'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 /* which Excel items are already added: automatic (same name exists) or marked by hand */
@@ -122,6 +125,17 @@ async function bulkSave(){const mode=(document.querySelector('[name=bm]:checked'
     for(const k in byP[ids[i]])m[k]=await fitList((mode==='rep'?[]:(m[k]||[])).concat(byP[ids[i]][k]));
     await DB.savePhotos(p.id,m);p.imgs=[];p.img=await thumbOf(m,p);await DB.saveProduct(p)}
   bulkBusy=false;bulk=[];bulkNote=t('bulkDone').replace('{n}',ids.length);await render()}
+/* ---------- speed: move big photos out of the product and make a small picture for the cards ---------- */
+const isHeavy=p=>(p.imgs&&p.imgs.length)||(p.img||'').length>60000;
+const dataKB=()=>Math.round((JSON.stringify(list).length+JSON.stringify((S&&S.catImg)||{}).length)/1024);
+const optPanel=()=>`<div class="panel" id="optp"><h2>⚡ ${t('optT')}</h2><small>${t('optHint')}</small>
+  <div class="ustats"><div><b>${dataKB()} KB</b><small>${t('optSize')}</small></div><div><b>${list.filter(isHeavy).length}</b><small>${t('optHeavy')}</small></div></div>
+  <button class="btn" id="optGo">${t('optGo')}</button><div id="optres">${optNote?`<p class="msg okk">${optNote}</p>`:''}</div></div>`;
+async function optimizeAll(){if(optBusy)return;optBusy=true;const before=dataKB(),res=$('optres'),heavy=list.filter(isHeavy);let n=0;
+  for(let i=0;i<heavy.length;i++){const p=heavy[i];if(res)res.innerHTML=`<p class="msg">${t('bulkSaving')} ${i+1}/${heavy.length}</p>`;
+    const m=await loadPh(p);for(const k in m)m[k]=await fitList(m[k]);await DB.savePhotos(p.id,m);p.imgs=[];p.img=await thumbOf(m,p);await DB.saveProduct(p,true);n++}
+  if(can('settings')&&S.catImg&&Object.keys(S.catImg).length){const ci={};for(const k in S.catImg){const x=S.catImg[k];ci[k]=x?await reenc(x,k==='hero'?900:360,.7):''}await DB.saveSettings({catImg:ci});S.catImg=ci}
+  optBusy=false;await render();optNote=n||true?(n?t('optDone').replace('{n}',n).replace('{a}',before).replace('{b}',dataKB()):t('optNone')):'';const r=$('optres');if(r)r.innerHTML=`<p class="msg okk">${optNote}</p>`;const k=document.querySelector('#optp .ustats');if(k)k.innerHTML=`<div><b>${dataKB()} KB</b><small>${t('optSize')}</small></div><div><b>${list.filter(isHeavy).length}</b><small>${t('optHeavy')}</small></div>`}
 const bulkPanel=()=>`<div class="panel" id="bulkp"><h2>📸 ${t('bulkT')}</h2><small>${t('bulkHint')}</small>
   <div class="drop" id="bulkdrop"><b>📷 ${t('bulkDrop')}</b><input type="file" id="bulkf" accept="image/*" multiple></div>
   <div class="mode"><label><input type="radio" name="bm" value="add" checked> ${t('bulkAdd')}</label><label><input type="radio" name="bm" value="rep"> ${t('bulkRep')}</label></div>
@@ -239,7 +253,7 @@ function panel(){
   (L?`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`:'')+
   (can('settings')?`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
    <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`:'')+
-  form(editing)+bulkPanel()+`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
+  form(editing)+bulkPanel()+(DB.live&&can('products')?optPanel():'')+`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
    <input id="ls" type="search" placeholder="${t('searchL')}" value="${esc(lq)}" autocomplete="off">
    <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut'],['noimg','noImg']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
@@ -296,6 +310,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-qmark]')){const on=g('[data-qmark]').dataset.qmark==='1';qHit.forEach(i=>{catDone[ckey(window.CATALOG[i])]=on});saveCD();quickRes()}
   else if(g('[data-qs]')){qs=g('[data-qs]').dataset.qs;quickRes()}
   else if(g('#bulkSave')){await bulkSave()}
+  else if(g('#optGo')){await optimizeAll()}
   else if(g('[data-uf]')){ufilter=g('[data-uf]').dataset.uf;usersRefresh()}
   else if(g('[data-ublock]')){const u=users.find(x=>x.id===g('[data-ublock]').dataset.ublock);if(!u)return;const blk=u.status==='blocked';
     if(!confirm(t(blk?'cUnblock':'cBlock')+'\n\n'+(u.name||'')+' '+(u.email||'')))return;
