@@ -13,11 +13,11 @@ pick:['تکایە قیاس و ڕەنگ هەڵبژێرە','Please choose a size a
 contact:['پەیوەندی','Contact','تواصل معنا'],addr:['ناونیشان','Address','العنوان'],hours:['کاتی کارکردن','Opening hours','ساعات العمل'],
 floor:['فامیلی مۆڵ، نهۆمی دووەم','Family Mall, 2nd Floor','فاميلي مول، الطابق الثاني'],
 black:['ڕەش','Black','أسود'],white:['سپی','White','أبيض'],red:['سوور','Red','أحمر'],blue:['شین','Blue','أزرق'],green:['سەوز','Green','أخضر'],grey:['خۆڵەمێشی','Grey','رمادي'],beige:['کرێمی','Beige','بيج'],navy:['شینی تۆخ','Navy','كحلي'],
-ann:['🎁 یەکەم سەردان: ٪١٠ داشکاندن!','🎁 First visit: 10% off!','🎁 أول زيارة: خصم ١٠٪!'],
+ann:['🎁 یەکەم سەردان: ٪١٠ داشکاندن + قاوەیەکی خۆڕایی!','🎁 First visit: 10% off + a free coffee!','🎁 أول زيارة: خصم ١٠٪ + قهوة مجانية!'],
 offerT:['یەکەم جارتە سەردانمان دەکەیت؟','Visiting us for the first time?','أول مرة تزورنا؟'],
-offerS:['٪١٠ داشکاندن','10% off','خصم ١٠٪'],
+offerS:['٪١٠ داشکاندن + قاوەیەکی خۆڕایی','10% off + a free coffee','خصم ١٠٪ + قهوة مجانية'],
 offerD:['کۆپۆنەکەت لێرە وەربگرە و کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Get your coupon here and show it to our staff when you visit the store.','احصل على قسيمتك هنا وأظهرها لموظفينا عند زيارة المتجر.'],
-getC:['کۆپۆنەکەم وەربگرە','Get my coupon','احصل على قسيمتي'],yourC:['کۆپۆنی تۆ','Your coupon','قسيمتك'],
+getC:['کۆپۆنەکەم وەربگرە','Get my coupon','احصل على قسيمتي'],yourC:['کۆپۆنی تۆ','Your coupon','قسيمتك'],coffee:['قاوەیەک لەسەر ئێمە ☕','A coffee on us ☕','قهوة على حسابنا ☕'],
 catsT:['بەپێی جۆر بگەڕێ','Browse by category','تصفح حسب الفئة'],shopT:['بەرهەمەکانمان','Our products','منتجاتنا'],whyT:['بۆچی نایک فامیلی مۆڵ؟','Why Nike Family Mall?','لماذا نايك فاميلي مول؟'],
 w1T:['جۆری باش','Quality you can trust','جودة موثوقة'],w1D:['جل و پێڵاوی بە کوالیتی','Well-made clothes and shoes','ملابس وأحذية متقنة الصنع'],
 w2T:['نرخی گونجاو','Fair prices','أسعار مناسبة'],w2D:['نرخی باش و داشکاندنی بەردەوام','Great prices and regular discounts','أسعار رائعة وخصومات مستمرة'],
@@ -66,7 +66,7 @@ errEmail:['ئەم ئیمەیڵە پێشتر بەکارهاتووە','This email 
 getC:['بچۆ ژوورەوە بۆ کۆپۆنەکەت','Sign in to see your coupon','سجّل الدخول لرؤية قسيمتك'],
 offerD:['بچۆ ژوورەوە و کۆپۆنی تایبەت بە خۆت لە هەژمارەکەتدا دەبینیت. کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Sign in and your personal coupon appears in your account. Show it to our staff when you visit the store.','سجّل الدخول لتظهر قسيمتك الشخصية في حسابك. أظهرها لموظفينا عند زيارة المتجر.'],
 orders:['داواکارییەکان','Orders','الطلبات'],noAccess:['ئەم هەژمارە ئادمین نییە. بە ئیمەیڵی ئادمین بچۆ ژوورەوە.','This account is not the admin. Log in with the admin email.','هذا الحساب ليس مشرفاً. سجّل الدخول ببريد المشرف.'],
-customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن','Discount %','نسبة الخصم %'],noteC:['تێبینی (ئارەزووییە)','Note (optional)','ملاحظة (اختياري)'],create:['دروستکردن','Create','إنشاء']
+customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن','Discount %','نسبة الخصم %'],noteC:['تێبینی (بۆ نموونە: قاوەی خۆڕایی)','Note (e.g. free coffee)','ملاحظة (مثل قهوة مجانية)'],create:['دروستکردن','Create','إنشاء']
 };
 Object.assign(D,D2);
 const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
@@ -81,28 +81,6 @@ const CATS=['men','women','kids','shoes','acc'];
 const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let lang=store.get('nfm_lang','ku');
 const t=k=>T[lang][k]||k;
-/* ---------- time: everything is shown in Iraq time (Asia/Baghdad) ---------- */
-{const N={freshT:['نوێترین بەرهەمەکان','Newest arrivals','وصل حديثاً'],blockedMsg:['ئەم هەژمارە بلۆک کراوە. تکایە پەیوەندیمان پێوە بکە.','This account has been blocked. Please contact us.','تم حظر هذا الحساب. يرجى التواصل معنا.']};
- for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
-{const N={addedAt:['زیادکراوە لە','Added','أضيف في'],updAt:['دوایین دەستکاری','Last edited','آخر تعديل'],agoNow:['ئێستا','Just now','الآن'],agoM:['{n} خولەک لەمەوپێش','{n} min ago','قبل {n} دقيقة'],agoH:['{n} کاتژمێر لەمەوپێش','{n} h ago','قبل {n} ساعة'],agoD:['{n} ڕۆژ لەمەوپێش','{n} days ago','قبل {n} يوم'],tzNote:['کاتی عێراق','Iraq time','توقيت العراق']};
- for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
-const TZ='Asia/Baghdad';
-const _loc=()=>{let w={ku:'ckb',ar:'ar',en:'en-GB'}[lang]||'en-GB';try{if(!Intl.DateTimeFormat.supportedLocalesOf([w]).length)w=lang==='ku'?'ar':'en-GB'}catch(e){w='en-GB'}return w+'-u-nu-latn'};
-const _dt=(ts,o)=>{try{return new Intl.DateTimeFormat(_loc(),Object.assign({timeZone:TZ},o)).format(ts)}catch(e){return new Date(ts).toLocaleString()}};
-/* Kurdish (Sorani) month / day names are built by hand, so they show correctly on every browser */
-const KM=['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەممووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
-const _parts=ts=>{const p={};try{new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(ts).forEach(x=>p[x.type]=x.value)}catch(e){const d=new Date(ts);p.year=d.getFullYear();p.month=d.getMonth()+1;p.day=d.getDate()}return p};
-const fdate=ts=>{if(lang==='ku'){const p=_parts(ts);return p.day+' '+KM[p.month-1]+' '+p.year}return _dt(ts,{day:'numeric',month:'short',year:'numeric'})};
-const fshort=ts=>{if(lang==='ku'){const p=_parts(ts);return p.day+' '+KM[p.month-1]}return _dt(ts,{weekday:'short',day:'numeric',month:'short'})};
-const ftime=ts=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ts)}catch(e){return new Date(ts).toTimeString().slice(0,5)}};
-const fdt=ts=>ts?fdate(ts)+' · '+ftime(ts):'';
-function ago(ts){if(!ts)return'';const s=Math.max(0,(Date.now()-ts)/1000),f=(k,n)=>t(k).replace('{n}',n);return s<60?t('agoNow'):s<3600?f('agoM',Math.floor(s/60)):s<86400?f('agoH',Math.floor(s/3600)):s<2592000?f('agoD',Math.floor(s/86400)):fdate(ts)}
-/* the Nike-style clock in the header (shop + admin) */
-function startClock(){const el=document.getElementById('nclock');if(!el)return;const tt=el.querySelector('.t'),dd=el.querySelector('.d');el.title=t('tzNote');
-  let fm;try{fm=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})}catch(e){fm=null}
-  const tick=()=>{const n=Date.now();let h,m,s;if(fm){const p={};fm.formatToParts(n).forEach(x=>p[x.type]=x.value);h=p.hour;m=p.minute;s=+p.second}else{const d=new Date(n);h=String(d.getHours()).padStart(2,'0');m=String(d.getMinutes()).padStart(2,'0');s=d.getSeconds()}
-    tt.innerHTML=h+'<i>:</i>'+m;el.style.setProperty('--s',(s/60*100).toFixed(1)+'%');dd.textContent=fshort(n);el.title=t('tzNote')};
-  tick();setInterval(tick,1000)}
 /* sport types (sections inside Men / Women / Kids and inside Shoes) + labels */
 {const N={training:['ڕاهێنان','Training','تدريب'],running:['ڕاکردن','Running','جري'],football:['تۆپی پێ','Football','كرة القدم'],basketball:['باسکێتبۆڵ','Basketball','كرة السلة'],tennis:['تێنیس','Tennis','تنس'],sportswear:['جلی وەرزشی','Sportswear','ملابس رياضية'],casual:['ڕۆژانە','Casual','كاجوال'],swimming:['مەلە','Swimming','سباحة'],lifestyle:['لایف ستایل','Lifestyle','لايف ستايل'],alltypes:['هەموو جۆرەکان','All types','كل الأنواع'],typeBy:['بەپێی جۆر','By type','حسب النوع'],genBy:['بۆ کێ؟','For','لمن؟'],uni:['یونیسێکس','Unisex','للجنسين'],other:['جۆرەکانی تر','Other','أخرى']};
  for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
@@ -125,7 +103,7 @@ function fillLogos(){document.querySelectorAll('.lg').forEach(e=>{if(!e.firstChi
 /* ----- data layer: Firebase when configured, otherwise demo mode (localStorage) ----- */
 const CFG=window.FIREBASE_CONFIG||{},LIVE=!!(CFG.apiKey&&window.firebase);
 let fdb=null,fau=null;
-if(LIVE){firebase.initializeApp(CFG);fdb=firebase.firestore();try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}if(firebase.auth)fau=firebase.auth()}
+if(LIVE){firebase.initializeApp(CFG);fdb=firebase.firestore();if(firebase.auth)fau=firebase.auth()}
 const DEF={wa:'9647500000000',addr:'Erbil, Iraq',hours:'10:00 - 22:00',phone:'',ig:'',fb:'',map:'',yt:'',pass:'1234',catImg:{}};
 /* default photos (folder img/). Photos uploaded from the admin page replace these. */
 const DEFIMG={hero:'img/hero.jpg',p1:'img/p1.jpg',p2:'img/p2.jpg',men:'img/men.jpg',women:'img/women.jpg',kids:'img/kids.jpg',shoes:'img/shoes.jpg',acc:'img/acc.jpg'};
@@ -136,50 +114,22 @@ const SEED=[
 const DB={
  live:LIVE,
  /* ---- products + settings (everyone can read, only the admin can write) ---- */
- /* the shop page: shows the saved copy at once, then only the changed products are downloaded */
- watchProducts(cb){const sort=L=>L.sort((x,y)=>(y.ts||0)-(x.ts||0));
-  if(LIVE)return fdb.collection('products').onSnapshot(s=>cb(sort(s.docs.map(d=>({...d.data(),id:d.id})))),e=>{console.error(e);this.products().then(cb).catch(()=>cb([]))});
-  this.products().then(cb);return()=>{}},
  async products(){
   if(LIVE){const s=await fdb.collection('products').get();return s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.ts||0)-(a.ts||0))}
   let p=store.get('nfm2_products',null);if(!p){p=SEED;store.set('nfm2_products',p)}return p},
- async saveProduct(p,keep){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();if(!keep)p.upd=Date.now();
+ async saveProduct(p){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();
   if(LIVE){const d={...p};delete d.id;await fdb.collection('products').doc(p.id).set(d);return}
   const L=await this.products(),i=L.findIndex(x=>x.id===p.id);i<0?L.unshift(p):L[i]=p;store.set('nfm2_products',L)},
- /* big photos are stored apart from the product: shared photos + one list per color variant */
- async photos(id){if(LIVE){const s=await fdb.collection('products').doc(id).collection('photos').get(),o={};s.docs.forEach(d=>o[d.id]=(d.data().imgs||[]));return o}return store.get('nfm2_ph_'+id,{})},
- async savePhotos(id,map){if(LIVE){const col=fdb.collection('products').doc(id).collection('photos'),old=await col.get(),jobs=[];
-   old.docs.forEach(d=>{if(!(map[d.id]&&map[d.id].length))jobs.push(col.doc(d.id).delete())});Object.keys(map).forEach(k=>{if(map[k]&&map[k].length)jobs.push(col.doc(k).set({imgs:map[k]}))});await Promise.all(jobs);return}
-  store.set('nfm2_ph_'+id,map)},
- async delProduct(id){if(LIVE){try{const s=await fdb.collection('products').doc(id).collection('photos').get();await Promise.all(s.docs.map(d=>d.ref.delete()))}catch(e){}await fdb.collection('products').doc(id).delete();return}try{localStorage.removeItem('nfm2_ph_'+id)}catch(e){}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
+ async delProduct(id){if(LIVE){await fdb.collection('products').doc(id).delete();return}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
  async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
  async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
  /* ---- customer accounts (Google / Facebook / Apple) ---- */
- onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(async u=>{if(u&&!u.isAnonymous){let ok=true;try{ok=await this.touchUser(u)}catch(e){}if(ok===false){cb(null);return}}cb(u)})},
- /* every sign-in: remember the last login time + count, and sign out blocked accounts */
- async touchUser(u){const ref=fdb.collection('users').doc(u.uid),prov=((u.providerData||[])[0]||{}).providerId||'password';let d;
-  try{d=await ref.get()}catch(e){return true}
-  if(!d.exists){if(prov==='google.com')await ref.set({uid:u.uid,email:u.email||'',name:u.displayName||'',phone:'',address:'',photo:u.photoURL||'',role:'customer',ts:Date.now(),lastLogin:Date.now(),loginCount:1,provider:prov}).catch(()=>{});return true}
-  if(d.data().status==='blocked'){try{await fau.signOut()}catch(e){}alert(t('blockedMsg'));return false}
-  const k='nfm_seen_'+u.uid;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');await ref.update({lastLogin:Date.now(),loginCount:firebase.firestore.FieldValue.increment(1),provider:prov}).catch(()=>{})}
-  return true},
- /* roles: owner (set in the Firestore rules by e-mail) > admin > staff > customer. Blocked accounts have status 'blocked' */
- role:'none',
- async myRole(){if(!LIVE)return'owner';const u=fau.currentUser;if(!u){this.role='none';return'none'}
-  try{await fdb.collection('owner').doc('me').get();this.role='owner';await this.syncOwner(u);return'owner'}catch(e){}
-  try{const d=await fdb.collection('users').doc(u.uid).get(),x=d.exists?d.data():{};this.role=x.status==='blocked'?'blocked':(['admin','staff'].includes(x.role)?x.role:'customer')}catch(e){this.role='customer'}
-  return this.role},
- async syncOwner(u){try{const ref=fdb.collection('users').doc(u.uid),d=await ref.get(),x=d.exists?d.data():null,b={uid:u.uid,email:u.email||'',name:(x&&x.name)||u.displayName||'',photo:(x&&x.photo)||u.photoURL||'',role:'owner',lastLogin:Date.now(),provider:((u.providerData||[])[0]||{}).providerId||'password'};
-  if(!x)b.ts=Date.now();const k='nfm_own_'+u.uid;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');b.loginCount=firebase.firestore.FieldValue.increment(1)}
-  await ref.set(b,{merge:true})}catch(e){}},
- async setUser(uid,patch){await fdb.collection('users').doc(uid).update(patch)},
- async delUser(uid){await fdb.collection('users').doc(uid).delete()},
+ onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(u=>{if(u&&u.providerData&&u.providerData.some(x=>x.providerId==='google.com'))this.ensureUser(u).catch(()=>{});cb(u)})},
  async signUp(email,pass,x){
   const u=(await fau.createUserWithEmailAndPassword(email,pass)).user;
   if(x.name)await u.updateProfile({displayName:x.name});
   try{await u.sendEmailVerification()}catch(e){}
-  sessionStorage.setItem('nfm_seen_'+u.uid,'1');
-  await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now(),lastLogin:Date.now(),loginCount:1,provider:'password'});
+  await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now()});
   return u},
  async ensureUser(u){const ref=fdb.collection('users').doc(u.uid),d=await ref.get();if(!d.exists)await ref.set({uid:u.uid,email:u.email||'',name:u.displayName||'',phone:'',address:'',photo:u.photoURL||'',role:'customer',ts:Date.now()})},
  async signIn(n,ensure){const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});let r;
@@ -195,7 +145,7 @@ const DB={
  async myCoupons(uid){const s=await fdb.collection('coupons').where('uid','==',uid).get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
  /* ---- admin only ---- */
  async login(e,p){if(LIVE){try{await fau.signInWithEmailAndPassword(e,p);return true}catch(x){return false}}if(p===(await this.settings()).pass){sessionStorage.setItem('nfm_ok','1');return true}return false},
- async isAdmin(){const r=await this.myRole();return['owner','admin','staff'].includes(r)},
+ async isAdmin(){try{await fdb.collection('users').limit(1).get();return true}catch(e){return false}},
  onAdmin(cb){if(!LIVE){cb(sessionStorage.getItem('nfm_ok')==='1',null);return}fau.onAuthStateChanged(async u=>cb(u?await this.isAdmin():false,u))},
  logout(){if(LIVE)return fau.signOut();sessionStorage.removeItem('nfm_ok')},
  watchOrders(cb){return fdb.collection('orders').orderBy('ts','desc').onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error(e))},
@@ -218,3 +168,15 @@ function applyLang(){
 }
 function setLang(l){lang=l;store.set('nfm_lang',l);applyLang();if(window.render)render();}
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
+
+/* ---- variants: each color has its own photos + stock per size. cv = {colorKey:{st:{size:qty},im:[photos]}}  (key '_' = no color / no size)
+   empty qty = not tracked (available), 0 = out of stock (crossed out for the customer) ---- */
+const ck=c=>c||'_',sk=z=>z||'_';
+const cols=p=>p.colors&&p.colors.length?p.colors:[''];
+const szs=p=>p.sizes&&p.sizes.length?p.sizes:[''];
+const cvOf=(p,c)=>(p.cv&&p.cv[ck(c)])||{};
+const sq=(p,c,z)=>{const q=(cvOf(p,c).st||{})[sk(z)];return q==null||q===''?Infinity:Math.max(0,+q||0)};
+const colorOut=(p,c)=>szs(p).every(z=>sq(p,c,z)<=0);
+Object.assign(T.ku,{back2:'گەڕانەوە',bf:'بلاک فرایدەی',ny:'سەری ساڵ',saleGen:'داشکاندنی تایبەت'});
+Object.assign(T.en,{back2:'Back',bf:'Black Friday',ny:'New Year Sale',saleGen:'Special sale'});
+Object.assign(T.ar,{back2:'رجوع',bf:'الجمعة السوداء',ny:'تخفيضات رأس السنة',saleGen:'تخفيضات خاصة'});
