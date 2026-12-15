@@ -10,38 +10,33 @@ Object.assign(T.ar,{waCat:'الفئة',waPrice:'السعر',qualT:'الجودة 
 Object.assign(T.ku,{soldOut:'نەماوە',soldMsg:'ئەم بەرهەمە لە ئێستادا نەماوە',maxQ:'زۆرترین بڕی بەردەستت هەڵبژاردووە'});
 Object.assign(T.en,{soldOut:'Out of stock',soldMsg:'This product is currently out of stock',maxQ:'You have chosen the maximum available amount'});
 Object.assign(T.ar,{soldOut:'نفذت الكمية',soldMsg:'هذا المنتج غير متوفر حالياً',maxQ:'لقد اخترت أقصى كمية متاحة'});
-Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)',or:'یان',askPrice:'نرخ بپرسە',askPriceMsg:'بۆ زانینی نرخ، پەیوەندیمان پێوە بکە لە واتساپ',disc:'بریکاری باوەڕپێکراوی Nike لە کوردستان — کۆمپانیای Iraq Sports and Fashion'});
-Object.assign(T.en,{google:'Continue with Google (Gmail)',or:'or',askPrice:'Ask for price',askPriceMsg:'Contact us on WhatsApp to know the price',disc:'Trusted Nike agent in Kurdistan — Iraq Sports and Fashion Company'});
-Object.assign(T.ar,{google:'المتابعة عبر Google (Gmail)',or:'أو',askPrice:'اسأل عن السعر',askPriceMsg:'تواصل معنا عبر واتساب لمعرفة السعر',disc:'الوكيل الموثوق لشركة Nike في كوردستان — شركة Iraq Sports and Fashion'});
+Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)',or:'یان',askPrice:'نرخ بپرسە',askPriceMsg:'بۆ زانینی نرخ، پەیوەندیمان پێوە بکە لە واتساپ',disc:'ئەمە وێبسایتی فەرمی نییە و لقێکە لە لقەکانی Iraq Fashion and Sport.'});
+Object.assign(T.en,{google:'Continue with Google (Gmail)',or:'or',askPrice:'Ask for price',askPriceMsg:'Contact us on WhatsApp to know the price',disc:'This is not an official website. It is one of the branches of Iraq Fashion and Sport.'});
+Object.assign(T.ar,{google:'المتابعة عبر Google (Gmail)',or:'أو',askPrice:'اسأل عن السعر',askPriceMsg:'تواصل معنا عبر واتساب لمعرفة السعر',disc:'هذا ليس الموقع الرسمي، بل هو أحد فروع Iraq Fashion and Sport.'});
 const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 /* store.js - the customer page */
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
 let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
-const pct=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0;
+/* sitewide sale (admin > Sale): S.sale = {on,pct,k,until}. eff(p) = price the customer pays */
+const salePct=()=>{const x=S.sale;return x&&x.on&&(!x.until||Date.now()<new Date(x.until+'T23:59:59').getTime())?Math.min(90,+x.pct||0):0};
+const pct=p=>(+p.price>0&&salePct())?salePct():(p.old>p.price?Math.round((1-p.price/p.old)*100):0);
+const eff=p=>salePct()&&+p.price>0?+(p.price*(1-salePct()/100)).toFixed(2):+p.price;
+const was=p=>salePct()&&+p.price>0?p.price:(p.old>p.price?p.old:0);
+const priceH=p=>+p.price>0?`<span class="price">${fmt(eff(p))}</span>${was(p)?`<span class="old">${fmt(was(p))}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`;
 const isNew=p=>(p.ts||0)>1e12&&Date.now()-p.ts<14*864e5; // products added in the last 14 days
-const dots=(p)=>(p.colors||[]).map(c=>`<span class="dot" style="background:${cbg(c)}" title="${esc(cname(c))}"></span>`).join('');
+const dots=(p)=>(p.colors||[]).map(c=>`<span class="dot ${colorOut(p,c)?'out':''}" style="background:${cbg(c)}" title="${esc(cname(c))}"></span>`).join('');
 const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}">${p.img?'':'<span class="lg"></span>'}${pct(p)?`<em class="badge">-${pct(p)}%</em>`:''}${isNew(p)?`<em class="badge new">${t('new')}</em>`:''}${soldOut(p)?`<em class="soldtag">${t('soldOut')}</em>`:''}</div>`;
 
 /* stock: the number is typed in the admin page. Empty = not tracked (always available), 0 = out of stock. The customer only ever sees "out of stock". */
-const stockOf=p=>(p.qty===undefined||p.qty===null||p.qty==='')?Infinity:Math.max(0,+p.qty||0);
-const soldOut=p=>stockOf(p)<=0;
-const hasPrice=p=>+p.price>0;
-/* color variants: each color of a product has its own photos, code and (hidden) stock. Photos are loaded when the product is opened. */
-const PH={};
-async function loadPh(p){if(PH[p.id])return PH[p.id];let m={};try{m=await DB.photos(p.id)}catch(e){}PH[p.id]=m;return m}
-const vOf=(p,c)=>c?(p.variants||[]).find(v=>v.color===c):null;
-const vqty=(p,c)=>{const v=vOf(p,c);return v&&v.qty!=null&&v.qty!==''?Math.max(0,+v.qty):Infinity};
-const gimgs=(p,color)=>{const ph=PH[p.id]||{},vs=p.variants||[],v=vOf(p,color);
-  if(v&&ph[v.vid]&&ph[v.vid].length)return ph[v.vid];
-  if(ph.shared&&ph.shared.length)return ph.shared;
-  if(!color){const f=vs.find(x=>ph[x.vid]&&ph[x.vid].length);if(f)return ph[f.vid]}
-  if(p.imgs&&p.imgs.length)return p.imgs;
-  return p.img?[p.img]:[]};   // price is optional in the admin; no price = "ask for price"
+const lgq=p=>(p.qty==null||p.qty==='')?Infinity:Math.max(0,+p.qty||0);
+const maxFor=(p,c,z)=>Math.min(50,lgq(p),sq(p,c,z));
+const soldOut=p=>lgq(p)<=0||cols(p).every(c=>colorOut(p,c));
+const itemOut=(p,i)=>soldOut(p)||sq(p,i.color,i.size)<=0;
+const hasPrice=p=>+p.price>0;   // price is optional in the admin; no price = "ask for price"
 /* sections: sport types inside Men/Women/Kids and inside Shoes; gender helpers */
 const TYPES_G=['training','running','football','basketball','tennis','sportswear','casual','swimming'],TYPES_S=['running','training','casual','lifestyle','basketball','tennis','football'],GENS=['men','women','kids'];
-let sub='all',gen='all',loaded=false;
-const skel=n=>Array.from({length:n},()=>'<div class="card sk"><div class="ph"></div><div class="info"><i></i><i></i></div></div>').join('');
+let sub='all',gen='all';
 const ptypes=p=>p.types||[];
 const pgens=p=>GENS.filter(g=>pcats(p).includes(g));
 const gk=p=>{const g=pgens(p);return g.length===1?g[0]:(g.length>1?'uni':'')};
@@ -49,10 +44,11 @@ const pcats=p=>(p.cats&&p.cats.length?p.cats:[p.cat]).filter(Boolean);
 const prodLink=p=>location.href.split('#')[0].split('?')[0]+'?p='+encodeURIComponent(p.id);
 /* the WhatsApp message about one product: name, category, price, chosen size/color and a link that opens that exact product */
 function askMsg(p,x){const L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',hasPrice(p)?'💲 '+t('waPrice')+': '+fmt(p.price):''];
-  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color){L.push('🎨 '+t('color')+': '+cname(x.color));const vv=vOf(p,x.color);if(vv&&vv.code)L.push('🏷 '+vv.code)}L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
+  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color));L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
 
 function render(){
   $('fAddr').textContent=S.addr;$('fAddr2').textContent=S.addr+(S.phone?' · '+S.phone:'');$('fHours').textContent=S.hours;
+  const an=document.querySelector('.announce');if(an)an.textContent=salePct()?`🔥 ${t(S.sale.k||'saleGen')} -${salePct()}%`:t('ann');
   const wa='https://wa.me/'+S.wa;
   $('mapL').href=S.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.addr);
   $('callL').href=S.phone?'tel:'+S.phone:wa;
@@ -67,20 +63,17 @@ function render(){
   const q=$('q').value.trim().toLowerCase(),isG=GENS.includes(cat),gsel=isG?'all':gen;
   const base=P.filter(p=>(cat==='all'||pcats(p).includes(cat)||(cat==='sale'&&pct(p))||(cat==='new'&&isNew(p)))&&(!q||Object.values(p.n).join(' ').toLowerCase().includes(q)));
   const byGen=base.filter(p=>gsel==='all'||pgens(p).includes(gsel)),list=byGen.filter(p=>sub==='all'||ptypes(p).includes(sub));
-  if(cat==='all')list.sort((x,y)=>(y.ts||0)-(x.ts||0));   // "All": the newest product first, men / women mixed
   /* sub bar: who is it for (men / women / kids) + sport type */
   const tl=isG?TYPES_G:(cat==='shoes'?TYPES_S:null);let sb='';
   if(!isG)sb+=`<div class="subrow"><b>${t('genBy')}</b><div class="seg">${['all',...GENS].map(g=>`<button type="button" class="g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}<i>${g==='all'?base.length:base.filter(p=>pgens(p).includes(g)).length}</i></button>`).join('')}</div></div>`;
   if(tl)sb+=`<div class="subrow types"><b>${t('typeBy')}</b>${['all',...tl].map(k=>{const n=k==='all'?byGen.length:byGen.filter(p=>ptypes(p).includes(k)).length;return`<button type="button" class="chip ${k===sub?'on':''} ${n?'':'zero'}" data-sub="${k}">${t(k==='all'?'alltypes':k)}<i>${n}</i></button>`}).join('')}</div>`;
   $('subbar').innerHTML=sb;
-  const card=(p,tag=!isG)=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
-    <div class="info">${tag&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${hasPrice(p)?`<span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
-    <div class="dots">${dots(p)}</div>${p.ts?`<small class="ago">🕒 ${ago(p.ts)}</small>`:''}</div></button>`;
+  const card=p=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
+    <div class="info">${!isG&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${priceH(p)}
+    <div class="dots">${dots(p)}</div></div></button>`;
   /* men and women products are shown in separate, clearly labelled groups */
-  const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&cat!=='all'&&gsel==='all'&&groups.length>=2;
-  /* newest products right under the first screen */
-  const fresh=[...P].sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,10);$('strip').innerHTML=loaded?fresh.map(p=>card(p,true)).join(''):skel(5);$('fresh').hidden=loaded&&!fresh.length;
-  $('grid').innerHTML=!loaded?skel(8):list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(p=>card(p)).join('')).join(''):list.map(p=>card(p)).join('')):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
+  const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&gsel==='all'&&groups.length>=2;
+  $('grid').innerHTML=list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(card).join('')).join(''):list.map(card).join('')):`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`;
   $('openAcct').hidden=!DB.live;$('openAcct').textContent=U?((U.displayName||U.email||'').split(' ')[0]||'👤'):t('signIn');
   $('couponBox').innerHTML=U?(myC.filter(c=>!c.used).map(c=>`<b>${esc(c.id)}</b><small>-${c.percent}% ${esc(c.note||'')}</small>`).join('')||`<small>${t('noCoupons')}</small>`):'';
   $('getC').hidden=!DB.live||!!U;
@@ -94,34 +87,33 @@ function render(){
 }
 function openP(id,keep){
   cur=P.find(p=>p.id===id);if(!cur)return;
-  if(!keep)sel={size:'',color:'',qty:1,i:0};
-  const firstLoad=!PH[cur.id],im=gimgs(cur,sel.color);if(sel.i>=im.length)sel.i=0;
-  $('box').innerHTML=`<div class="gal">${ph({...cur,img:im[sel.i]||''})}${im.length>1?`<div class="ths">${im.map((s,n)=>`<button class="th ${n===sel.i?'on':''}" data-gi="${n}" style="background-image:url(${s})" aria-label="photo ${n+1}"></button>`).join('')}</div>`:''}</div><div class="body">
-   <button class="x" data-close="1" aria-label="close">×</button>
+  if(!keep){const f=cols(cur).find(c=>!colorOut(cur,c));sel={size:'',color:f==null?'':f,qty:1,i:0};history.pushState({pv:1},'')}
+  const gen=cur.imgs&&cur.imgs.length?cur.imgs:(cur.img?[cur.img]:[]),ci=cvOf(cur,sel.color).im||[],im=ci.length?ci:gen;
+  if(sel.i>=im.length)sel.i=0;
+  const sOut=z=>sq(cur,sel.color,z)<=0,so=soldOut(cur)||colorOut(cur,sel.color);
+  $('box').innerHTML=`<button class="backb" data-close="1">${lang==='en'?'←':'→'} ${t('back2')}</button><div class="gal">${ph({...cur,img:im[sel.i]||''})}${im.length>1?`<div class="ths">${im.map((s,n)=>`<button class="th ${n===sel.i?'on':''}" data-gi="${n}" style="background-image:url(${s})" aria-label="photo ${n+1}"></button>`).join('')}</div>`:''}</div><div class="body">
    <h2>${esc(pname(cur))}</h2>
-    <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
-    ${cur.ts?`<p class="added">🕒 ${t('addedAt')}: <b>${fdt(cur.ts)}</b> · ${ago(cur.ts)}</p>`:''}
-   <p>${hasPrice(cur)?`<span class="price">${fmt(cur.price)}</span>${cur.old>cur.price?`<span class="old">${fmt(cur.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</p>
+   <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
+   <p>${priceH(cur)}</p>
    ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<p class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</p>`:''}
-    ${cur.sizes&&cur.sizes.length?`<p style="margin-top:12px"><b>${t('size')}</b></p>
-   <div>${cur.sizes.map(s=>`<button class="pill ${s===sel.size?'on':''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
-    ${cur.colors&&cur.colors.length?`<p style="margin-top:12px"><b>${t('color')}</b></p>
-   <div class="sw" style="gap:10px">${cur.colors.map(c=>`<button class="dot ${c===sel.color?'on':''} ${vqty(cur,c)<=0?'so':''}" data-color="${esc(c)}" ${vqty(cur,c)<=0?'disabled':''} style="background:${cbg(c)};width:30px;height:30px;padding:0" title="${esc(cname(c))}${vqty(cur,c)<=0?' - '+t('soldOut'):''}" aria-label="${esc(cname(c))}"></button>`).join('')}</div>${sel.color?`<small class="cname">${esc(cname(sel.color))}</small>`:''}`:''}
-   ${soldOut(cur)||!hasPrice(cur)?`<p class="${soldOut(cur)?'soldmsg':'askmsg'}">${soldOut(cur)?t('soldMsg'):t('askPriceMsg')}</p>`:`<p style="margin-top:12px"><b>${t('qty')}</b></p>
+   ${cur.colors&&cur.colors.length?`<p style="margin-top:12px"><b>${t('color')}</b>${sel.color?` · <small class="cname">${esc(cname(sel.color))}</small>`:''}</p>
+   <div class="sw" style="gap:10px">${cur.colors.map(c=>`<button class="dot ${c===sel.color?'on':''} ${colorOut(cur,c)?'out':''}" data-color="${esc(c)}" style="background:${cbg(c)};width:34px;height:34px;padding:0" title="${esc(cname(c))}" aria-label="${esc(cname(c))}"></button>`).join('')}</div>`:''}
+   ${cur.sizes&&cur.sizes.length?`<p style="margin-top:12px"><b>${t('size')}</b></p>
+   <div>${cur.sizes.map(z=>`<button class="pill ${z===sel.size?'on':''} ${sOut(z)?'out':''}" data-size="${esc(z)}" ${sOut(z)?'disabled':''}>${esc(z)}</button>`).join('')}</div>`:''}
+   ${so||!hasPrice(cur)?`<p class="${so?'soldmsg':'askmsg'}">${so?t('soldMsg'):t('askPriceMsg')}</p>`:`<p style="margin-top:12px"><b>${t('qty')}</b></p>
    <div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div>
    <p id="warn" style="color:#d62828;min-height:1.5em;margin-top:8px"></p>
-   <button class="btn" id="addBtn">${t('add')} · ${fmt(cur.price*sel.qty)}</button>`}
+   <button class="btn" id="addBtn">${t('add')} · ${fmt(eff(cur)*sel.qty)}</button>`}
    <a class="btn alt" style="text-align:center;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(askMsg(cur,sel))}">💬 ${t('waAskBtn')}</a>
-    <div class="qual"><b>${t('qualT')}</b><ul><li>${t('q1')}</li><li>${t('q2')}</li><li>${t('q3')}</li><li>${t('q4')}</li></ul></div></div>`;
-  fillLogos();$('modal').classList.add('open');
-  if(firstLoad)loadPh(cur).then(()=>{if(cur&&cur.id===id&&$('modal').classList.contains('open'))openP(id,true)});
+   <div class="qual"><b>${t('qualT')}</b><ul><li>${t('q1')}</li><li>${t('q2')}</li><li>${t('q3')}</li><li>${t('q4')}</li></ul></div></div>`;
+  fillLogos();$('modal').classList.add('open');document.body.style.overflow='hidden';if(!keep)$('modal').scrollTop=0;
 }
 function drawCart(){
   let sum=0;
-  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=soldOut(p);if(!so)sum+=p.price*i.qty;
+  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=itemOut(p,i);if(!so)sum+=eff(p)*i.qty;
     return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc([i.size,i.color?cname(i.color):''].filter(Boolean).join(' · '))}</small>
     ${so?`<div class="soldtxt">${t('soldOut')}</div>`:`<div class="qty sm"><button data-cq="${n}:-1">−</button><span>${i.qty}</span><button data-cq="${n}:1">+</button></div>`}</div>
-    <div>${so?'':fmt(p.price*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
+    <div>${so?'':fmt(eff(p)*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
   const cs=myC.filter(c=>!c.used),pc=(cs.find(c=>c.id===selC)||{}).percent||0,disc=sum*pc/100;if(!pc)selC='';
   $('drawer').innerHTML=`<div class="row"><b>${t('cart')}</b><button class="x" data-close="1">×</button></div>
    ${rows||`<p class="msg">${t('empty')}</p>`}
@@ -140,7 +132,7 @@ async function place(){
   if(!U.emailVerified){w.innerHTML=`${t('verifyNeed')} <button class="pill" id="resendV">${t('resend')}</button>`;return}
   if(!phone){w.textContent=t('needPhone');return}
   let sum=0;
-  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return null;sum+=p.price*i.qty;return{id:p.id,n:p.n,size:i.size,color:i.color,code:i.code||'',qty:i.qty,price:p.price}}).filter(Boolean);
+  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||itemOut(p,i))return null;sum+=eff(p)*i.qty;return{id:p.id,n:p.n,size:i.size,color:i.color,qty:i.qty,price:eff(p)}}).filter(Boolean);
   if(!items.length){w.textContent=t('soldOut');return}
   const c=myC.find(x=>x.id===selC&&!x.used),pc=c?c.percent:0;
   const o={userId:U.uid,name:U.displayName||'',email:U.email||'',phone,note:oNote,items,total:+(sum*(1-pc/100)).toFixed(2),coupon:c?c.id:'',percent:pc,status:'pending',ts:Date.now()};
@@ -173,12 +165,13 @@ async function authGo(){
   catch(x){err.textContent=({'auth/email-already-in-use':t('errEmail'),'auth/weak-password':t('errWeak'),'auth/invalid-credential':t('errCred'),'auth/wrong-password':t('errCred'),'auth/user-not-found':t('errCred'),'auth/invalid-email':t('errCred')})[x.code]||x.message}
 }
 async function oauth(n){try{await DB.signIn(n);$('acctM').classList.remove('open')}catch(e){const a=$('aerr');if(a)a.textContent=e.code==='auth/popup-closed-by-user'?'':e.message}}
-const closeAll=()=>document.querySelectorAll('.modal,.drawer').forEach(x=>x.classList.remove('open'));
+const closeAll=()=>{document.querySelectorAll('.modal,.drawer').forEach(x=>x.classList.remove('open'));if($('splash').classList.contains('out'))document.body.style.overflow=''};
+window.addEventListener('popstate',closeAll);
 const saveCart=()=>{store.set('nfm2_cart',cart);render()};
 function send(){
   let sum=0;
-  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return'';sum+=p.price*i.qty;
-    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}${i.code?'| '+i.code+' ':''}| ×${i.qty} | ${fmt(p.price*i.qty)}\n  ${prodLink(p)}`});
+  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||itemOut(p,i))return'';sum+=eff(p)*i.qty;
+    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}| ×${i.qty} | ${fmt(eff(p)*i.qty)}\n  ${prodLink(p)}`});
   const cp=selC;
   const msg=`${t('store')}\n${lines.filter(Boolean).join('\n')}\n${t('total')}: ${fmt(sum)}${cp?'\n'+t('yourC')+': '+cp:''}`;
   window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg),'_blank');
@@ -186,22 +179,22 @@ function send(){
 
 /* ----- splash ----- */
 function hideSplash(){$('splash').classList.add('out');document.body.style.overflow='';}
-document.body.style.overflow='hidden';setTimeout(hideSplash,3500);
+document.body.style.overflow='hidden';setTimeout(hideSplash,7000);
 
 /* ----- music: YouTube link comes from the admin ----- */
 let yp=null,want=false;
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
-let ytLoading=false;
-function ensureYT(){const id=ytId(S.yt);if(!id||yp||ytLoading)return;ytLoading=true;
+function initMusic(){
+  const id=ytId(S.yt);$('music').hidden=!id;$('mOpen').hidden=true;if(!id)return;
   const mk=()=>{yp=new YT.Player('ytbox',{width:220,height:124,videoId:id,playerVars:{playsinline:1,controls:0,rel:0,loop:1,playlist:id},
     events:{onReady:()=>{if(want)yp.playVideo()},onStateChange:e=>{$('mPlay').textContent=e.data===1?'⏸':'▶'}}})};
-  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
-function initMusic(){const id=ytId(S.yt);$('music').hidden=!id;$('mOpen').hidden=true;if(!id)return;if(want)ensureYT()}
+  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+}
 
 document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s);
-  if(g('#enter')){want=true;ensureYT();if(yp&&yp.playVideo)yp.playVideo();hideSplash()}
-  else if(g('#mPlay')){if(yp&&yp.getPlayerState)yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo();else{want=true;ensureYT()}}
+  if(g('#enter')){want=true;if(yp&&yp.playVideo)yp.playVideo();hideSplash()}
+  else if(g('#mPlay')){if(yp&&yp.getPlayerState)yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo();else want=true}
   else if(g('#mClose')){if(yp&&yp.pauseVideo)yp.pauseVideo();want=false;$('music').hidden=true;$('mOpen').hidden=false}
   else if(g('#mOpen')){$('music').hidden=false;$('mOpen').hidden=true}
   else if(g('[data-sub]')){sub=g('[data-sub]').dataset.sub;render()}
@@ -218,21 +211,21 @@ document.addEventListener('click',e=>{
   else if(g('.card')){openP(g('.card').dataset.id)}
   else if(g('[data-gi]')){sel.i=+g('[data-gi]').dataset.gi;openP(cur.id,true)}
   else if(g('[data-size]')){sel.size=g('[data-size]').dataset.size;openP(cur.id,true)}
-  else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;sel.i=0;sel.qty=Math.min(sel.qty,Math.min(50,stockOf(cur),vqty(cur,sel.color)));openP(cur.id,true)}
-  else if(g('[data-q]')){const mx=Math.min(50,stockOf(cur),vqty(cur,sel.color)),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
+  else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;sel.i=0;if(sq(cur,sel.color,sel.size)<=0)sel.size='';openP(cur.id,true)}
+  else if(g('[data-q]')){const mx=maxFor(cur,sel.color,sel.size),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
   else if(g('#addBtn')){
     if((cur.sizes&&cur.sizes.length&&!sel.size)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
-    if(soldOut(cur)||!hasPrice(cur))return;
+    if(soldOut(cur)||sq(cur,sel.color,sel.size)<=0||!hasPrice(cur))return;
     const f=cart.find(i=>i.id===cur.id&&i.size===sel.size&&i.color===sel.color);
-    f?f.qty=Math.min(stockOf(cur),vqty(cur,sel.color),f.qty+sel.qty):cart.push({id:cur.id,size:sel.size,color:sel.color,code:(vOf(cur,sel.color)||{}).code||'',qty:sel.qty});
+    f?f.qty=Math.min(maxFor(cur,sel.color,sel.size),f.qty+sel.qty):cart.push({id:cur.id,size:sel.size,color:sel.color,qty:sel.qty});
     $('modal').classList.remove('open');saveCart();$('drawer').classList.add('open');drawCart();
   }
-  else if(g('[data-cq]')){const[n,d]=g('[data-cq]').dataset.cq.split(':');const pp=P.find(x=>x.id===cart[n].id);cart[n].qty=Math.max(1,Math.min(pp?Math.min(50,stockOf(pp),vqty(pp,cart[n].color)):50,cart[n].qty+ +d));saveCart()}
+  else if(g('[data-cq]')){const[n,d]=g('[data-cq]').dataset.cq.split(':');const pp=P.find(x=>x.id===cart[n].id);cart[n].qty=Math.max(1,Math.min(pp?maxFor(pp,cart[n].color,cart[n].size):50,cart[n].qty+ +d));saveCart()}
   else if(g('[data-rm]')){cart.splice(+g('[data-rm]').dataset.rm,1);saveCart()}
   else if(g('#openCart')){$('drawer').classList.add('open');drawCart()}
   else if(g('#send')){send()}
   else if(g('#top2')){window.scrollTo({top:0,behavior:'smooth'})}
-  else if(g('[data-close]')||e.target.classList.contains('modal')){closeAll()}
+  else if(g('[data-close]')||e.target.classList.contains('modal')){history.state&&history.state.pv?history.back():closeAll()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Enter'&&e.target.id==='aPass')authGo()});
 document.addEventListener('input',e=>{if(e.target.id==='oPhone')store.set('nfm_phone',e.target.value);if(e.target.id==='oNote')oNote=e.target.value});
@@ -243,11 +236,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 
 applyLang();render();
-const t0=Date.now();let firstData=true;
-DB.watchProducts(L=>{P=L;loaded=true;render();
-  if(firstData){firstData=false;const m=location.search.match(/[?&]p=([^&]+)/);
-    if(m&&P.find(x=>x.id===decodeURIComponent(m[1]))){hideSplash();openP(decodeURIComponent(m[1]))}else setTimeout(hideSplash,Math.max(250,1400-(Date.now()-t0)))}});
-DB.settings().then(x=>{S=x;render();initMusic()}).catch(e=>{console.error(e);initMusic()});
+(async()=>{try{[P,S]=await Promise.all([DB.products(),DB.settings()])}catch(e){console.error(e)}render();initMusic();
+  const m=location.search.match(/[?&]p=([^&]+)/);if(m){const id=decodeURIComponent(m[1]);if(P.find(x=>x.id===id)){hideSplash();openP(id)}}})();
 DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
   if(u){const pr=await DB.profile(u.uid).catch(()=>({}));if(pr.phone&&!store.get('nfm_phone',''))store.set('nfm_phone',pr.phone);if(pr.address&&!oNote)oNote=pr.address}
   render()});
@@ -255,4 +245,3 @@ DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
 /* hidden way to the admin page: tap the logo in the footer 5 times (works on phones). If you rename admin.html, change it here too. */
 let tapN=0,tapT;
 document.addEventListener('click',e=>{if(e.target.closest('footer .logo')){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>tapN=0,1500);if(tapN>=5)location.href='admin.html'}});
-startClock();
