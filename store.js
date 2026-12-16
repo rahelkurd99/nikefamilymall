@@ -1,268 +1,217 @@
-/* WhatsApp auto messages (per language) */
-Object.assign(T.ku,{waHi:'سڵاو، دەمەوێت ئۆردەر بکەم یان زانیاری زیاترم دەوێت.',waAsk:'سڵاو، زانیاری زیاترم دەربارەی ئەم بەرهەمە دەوێت:',waAskBtn:'پرسیار دەربارەی ئەم بەرهەمە'});
-Object.assign(T.en,{waHi:'Hello, I would like to place an order or get more information.',waAsk:'Hello, I would like more information about this product:',waAskBtn:'Ask about this product'});
-Object.assign(T.ar,{waHi:'مرحبا، أريد تقديم طلب أو الحصول على مزيد من المعلومات.',waAsk:'مرحبا، أريد معلومات أكثر عن هذا المنتج:',waAskBtn:'اسأل عن هذا المنتج'});
+/* app.js - shared by store + admin: texts (3 languages), data layer (Firebase or demo), helpers */
+const D={ // key:[Kurdish, English, Arabic]
+store:['نایک فامیلی مۆڵ','Nike Family Mall','نايك فاميلي مول'],
+all:['هەموو','All','الكل'],men:['پیاوان','Men','رجال'],women:['ژنان','Women','نساء'],kids:['منداڵان','Kids','أطفال'],shoes:['پێڵاو','Shoes','أحذية'],acc:['ئەکسسوار','Accessories','إكسسوارات'],sale:['داشکاندن','Sale','تخفيضات'],
+search:['گەڕان بۆ بەرهەم...','Search products...','ابحث عن منتج...'],
+heroT:['جلوبەرگی نوێ، هەموو خێزانەکەت','New styles for the whole family','أحدث الأزياء لكل العائلة'],
+heroS:['باشترین جۆر و نرخ بۆ پیاو، ژن و منداڵ','Quality clothing and shoes for men, women and kids','ملابس وأحذية عالية الجودة للرجال والنساء والأطفال'],
+shop:['بڕۆ بۆ بەرهەمەکان','Shop now','تسوق الآن'],
+nHome:['سەرەتا','Home','الرئيسية'],nShop:['بەرهەمەکان','Shop','المنتجات'],nOffer:['ئۆفەر','Offer','العرض'],nWhy:['بۆچی ئێمە','Why us','لماذا نحن'],nLoc:['ناونیشان','Location','الموقع'],
+add:['زیادکردن بۆ سەبەتە','Add to cart','أضف إلى السلة'],cart:['سەبەتە','Cart','السلة'],empty:['سەبەتەکەت بەتاڵە','Your cart is empty','سلتك فارغة'],total:['کۆی گشتی','Total','المجموع'],
+order:['داواکردن بە واتساپ','Order on WhatsApp','اطلب عبر واتساب'],qty:['ژمارە','Quantity','الكمية'],size:['قیاس','Size','المقاس'],color:['ڕەنگ','Color','اللون'],
+pick:['تکایە قیاس و ڕەنگ هەڵبژێرە','Please choose a size and a color','يرجى اختيار المقاس واللون'],none:['هیچ بەرهەمێک نەدۆزرایەوە','No products found','لا توجد منتجات'],
+contact:['پەیوەندی','Contact','تواصل معنا'],addr:['ناونیشان','Address','العنوان'],hours:['کاتی کارکردن','Opening hours','ساعات العمل'],
+floor:['فامیلی مۆڵ، نهۆمی دووەم','Family Mall, 2nd Floor','فاميلي مول، الطابق الثاني'],
+black:['ڕەش','Black','أسود'],white:['سپی','White','أبيض'],red:['سوور','Red','أحمر'],blue:['شین','Blue','أزرق'],green:['سەوز','Green','أخضر'],grey:['خۆڵەمێشی','Grey','رمادي'],beige:['کرێمی','Beige','بيج'],navy:['شینی تۆخ','Navy','كحلي'],
+ann:['🎁 یەکەم سەردان: ٪١٠ داشکاندن + قاوەیەکی خۆڕایی!','🎁 First visit: 10% off + a free coffee!','🎁 أول زيارة: خصم ١٠٪ + قهوة مجانية!'],
+offerT:['یەکەم جارتە سەردانمان دەکەیت؟','Visiting us for the first time?','أول مرة تزورنا؟'],
+offerS:['٪١٠ داشکاندن + قاوەیەکی خۆڕایی','10% off + a free coffee','خصم ١٠٪ + قهوة مجانية'],
+offerD:['کۆپۆنەکەت لێرە وەربگرە و کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Get your coupon here and show it to our staff when you visit the store.','احصل على قسيمتك هنا وأظهرها لموظفينا عند زيارة المتجر.'],
+getC:['کۆپۆنەکەم وەربگرە','Get my coupon','احصل على قسيمتي'],yourC:['کۆپۆنی تۆ','Your coupon','قسيمتك'],coffee:['قاوەیەک لەسەر ئێمە ☕','A coffee on us ☕','قهوة على حسابنا ☕'],
+catsT:['بەپێی جۆر بگەڕێ','Browse by category','تصفح حسب الفئة'],shopT:['بەرهەمەکانمان','Our products','منتجاتنا'],whyT:['بۆچی نایک فامیلی مۆڵ؟','Why Nike Family Mall?','لماذا نايك فاميلي مول؟'],
+w1T:['جۆری باش','Quality you can trust','جودة موثوقة'],w1D:['جل و پێڵاوی بە کوالیتی','Well-made clothes and shoes','ملابس وأحذية متقنة الصنع'],
+w2T:['نرخی گونجاو','Fair prices','أسعار مناسبة'],w2D:['نرخی باش و داشکاندنی بەردەوام','Great prices and regular discounts','أسعار رائعة وخصومات مستمرة'],
+w3T:['بۆ هەموو خێزان','For the whole family','لكل العائلة'],w3D:['پیاو، ژن و منداڵ لە یەک شوێن','Men, women and kids in one place','رجال ونساء وأطفال في مكان واحد'],
+w4T:['داواکردنی ئاسان','Easy ordering','طلب سهل'],w4D:['لە ڕێگەی واتساپەوە داوا بکە','Order through WhatsApp','اطلب عبر واتساب'],
+locT:['سەردانمان بکە','Visit us','زرنا'],dirs:['ڕێنمایی بۆ دووکان','Get directions','احصل على الاتجاهات'],call:['پەیوەندی','Call us','اتصل بنا'],follow:['شوێنمان بکەوە','Follow us','تابعنا'],
+welcome:['بەخێربێیت بۆ نایک فامیلی مۆڵ','Welcome to Nike Family Mall','أهلاً بك في نايك فاميلي مول'],enter:['بچۆ ژوورەوە','Enter','ادخل'],song:['گۆرانی ئەمڕۆ','Song of the day','أغنية اليوم'],
+/* admin */
+admin:['بەڕێوەبردن','Admin','لوحة الإدارة'],login:['چوونەژوورەوە','Log in','تسجيل الدخول'],email:['ئیمەیڵ','Email','البريد الإلكتروني'],pass:['وشەی نهێنی','Password','كلمة المرور'],
+wrong:['زانیارییەکان هەڵەن','Wrong login details','بيانات الدخول خاطئة'],logout:['چوونەدەرەوە','Log out','تسجيل الخروج'],
+addP:['زیادکردنی بەرهەم','Add product','إضافة منتج'],editP:['دەستکاریکردنی بەرهەم','Edit product','تعديل المنتج'],
+nKu:['ناو بە کوردی','Name in Kurdish','الاسم بالكردية'],nEn:['ناو بە ئینگلیزی','Name in English','الاسم بالإنجليزية'],nAr:['ناو بە عەرەبی','Name in Arabic','الاسم بالعربية'],cat:['جۆر','Category','الفئة'],
+price:['نرخ ($)','Price ($)','السعر ($)'],old:['نرخی پێشوو ($) - ئارەزووییە','Old price ($) - optional','السعر السابق ($) - اختياري'],
+sizes:['قیاسەکان (بە کۆما جیا بکەرەوە)','Sizes (separate with commas)','المقاسات (افصل بينها بفواصل)'],colors:['ڕەنگەکان','Colors','الألوان'],img:['وێنە','Photo','الصورة'],
+save:['پاشەکەوتکردن','Save','حفظ'],cancel:['هەڵوەشاندنەوە','Cancel','إلغاء'],del:['سڕینەوە','Delete','حذف'],edit:['دەستکاری','Edit','تعديل'],sure:['دڵنیای لە سڕینەوە؟','Delete this product?','هل تريد حذف هذا المنتج؟'],
+list:['بەرهەمەکان','Products','المنتجات'],set:['ڕێکخستنەکان','Settings','الإعدادات'],wa:['ژمارەی واتساپ (بە کۆدی وڵات، بێ +)','WhatsApp number (with country code, no +)','رقم واتساب (مع رمز الدولة بدون +)'],
+ig:['لینکی ئینستاگرام','Instagram link','رابط إنستغرام'],fb:['لینکی فەیسبووک','Facebook link','رابط فيسبوك'],phone:['ژمارەی تەلەفۆن','Phone number','رقم الهاتف'],map:['لینکی گووگڵ ماپ (ئارەزووییە)','Google Maps link (optional)','رابط خرائط جوجل (اختياري)'],
+yt:['لینکی یوتووب بۆ گۆرانی ئەمڕۆ','YouTube link for today\'s song','رابط يوتيوب لأغنية اليوم'],saved:['پاشەکەوت کرا','Saved','تم الحفظ'],
+exp:['هەڵگرتنی پشتگیری','Download backup','تنزيل نسخة احتياطية'],imp:['هێنانەوەی پشتگیری','Restore backup','استعادة نسخة احتياطية'],newPass:['وشەی نهێنی نوێ (دۆخی تاقیکردنەوە)','New password (demo mode)','كلمة مرور جديدة (وضع تجريبي)'],
+back:['گەڕانەوە بۆ دووکان','Back to store','العودة إلى المتجر'],coupons:['کۆپۆنەکان','Coupons','القسائم'],used:['بەکارهات','Used','تم الاستخدام'],
+demo:['دۆخی تاقیکردنەوە: داتا تەنها لە ناو ئەم وێبگەڕەدایە. Firebase ڕێکبخە.','Demo mode: data stays in this browser only. Set up Firebase.','وضع تجريبي: البيانات تبقى في هذا المتصفح فقط. قم بإعداد Firebase.'],
+fill:['تکایە هەموو خانەکان پڕ بکەرەوە','Please fill in all fields','يرجى ملء جميع الحقول']
+};
+const D2={
+new:['نوێ','New','جديد'],signIn:['چوونەژوورەوە','Sign in','تسجيل الدخول'],
+signInTitle:['بچۆ ژوورەوە بۆ ئەوەی داواکاری بکەیت','Sign in to place orders','سجّل الدخول لإتمام الطلبات'],
+loginHint:['بە Google، Facebook یان Apple بچۆ ژوورەوە.','Sign in with Google, Facebook or Apple.','سجّل الدخول عبر Google أو Facebook أو Apple.'],
+myOrders:['داواکارییەکانم','My orders','طلباتي'],myCoupons:['کۆپۆنەکانم','My coupons','قسائمي'],
+noOrders:['هێشتا داواکاریت نییە','No orders yet','لا توجد طلبات بعد'],
+noCoupons:['هێشتا کۆپۆنت نییە. دووکان بۆت دروست دەکات.','No coupon yet. The store will add one for you.','لا توجد قسيمة بعد. سيضيفها المتجر لك.'],
+place:['ناردنی داواکاری','Place order','إرسال الطلب'],phoneL:['ژمارەی مۆبایل','Mobile number','رقم الهاتف المحمول'],noteL:['ناونیشان / تێبینی','Address / note','العنوان / ملاحظة'],
+noneOpt:['بێ کۆپۆن','No coupon','بدون قسيمة'],needPhone:['ژمارەی مۆبایل بنووسە','Enter your mobile number','أدخل رقم هاتفك'],
+orderOk:['داواکارییەکەت نێردرا ✓ زوو پەیوەندیت پێوە دەکەین.','Your order was sent ✓ We will contact you soon.','تم إرسال طلبك ✓ سنتواصل معك قريباً.'],
+discount:['داشکاندن','Discount','الخصم'],
+s_pending:['چاوەڕوانە','Pending','قيد الانتظار'],s_approved:['پەسەندکرا','Approved','تمت الموافقة'],s_completed:['تەواوبوو','Completed','مكتمل'],s_cancelled:['هەڵوەشێنرایەوە','Cancelled','ملغى'],
+verifyNeed:['تکایە ئیمەیڵەکەت پشتڕاست بکەرەوە (لینکێکمان بۆ ناردووی). دواتر دووبارە داواکاری بنێرە.','Please verify your email (we sent you a link), then place your order again.','يرجى تأكيد بريدك الإلكتروني (أرسلنا لك رابطاً) ثم أعد إرسال الطلب.'],
+verifySent:['لینکی پشتڕاستکردنەوە نێردرا. سەیری ئیمەیڵەکەت بکە (Spam یش).','Verification link sent. Check your email (and spam).','تم إرسال رابط التأكيد. تحقق من بريدك (والرسائل غير المرغوبة).'],
+resend:['دووبارە ناردنی لینک','Resend link','إعادة إرسال الرابط'],forgot:['وشەی نهێنیم لەبیرچووە','Forgot password?','نسيت كلمة المرور؟'],
+resetSent:['لینکی گۆڕینی وشەی نهێنی نێردرا بۆ ئیمەیڵەکەت.','A password reset link was sent to your email.','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.'],enterEmail:['سەرەتا ئیمەیڵەکەت بنووسە','Enter your email first','أدخل بريدك الإلكتروني أولاً'],
+catPhotos:['وێنەکانی ماڵپەڕ (سەرەتا، ئۆفەر، جۆرەکان)','Site photos (hero, offers, categories)','صور الموقع (الواجهة، العروض، الفئات)'],
+hero:['وێنەی سەرەتا','Hero photo','صورة الواجهة'],p1:['وێنەی بانەری ئۆفەر','Offer banner','صورة بنر العرض'],p2:['وێنەی بانەری نوێ','New arrivals banner','صورة بنر الجديد'],
+items:['بەرهەم','items','منتج'],viewAll:['هەمووی ببینە','View all','عرض الكل'],
+upTo:['تا {n}٪ داشکاندن','Up to {n}% off','خصم يصل إلى {n}٪'],promoSale:['ئۆفەری تایبەت','Special offer','عرض خاص'],newArr:['تازە گەیشتووە','New arrivals','وصل حديثاً'],discover:['نوێترین بەرهەمەکان ببینە','Discover the latest','اكتشف الجديد'],
+signUp:['خۆتۆمارکردن','Sign up','إنشاء حساب'],nameL:['ناو','Name','الاسم'],
+errEmail:['ئەم ئیمەیڵە پێشتر بەکارهاتووە','This email is already used','هذا البريد مستخدم بالفعل'],errWeak:['وشەی نهێنی دەبێت ٦ پیت یان زیاتر بێت','Password must be at least 6 characters','يجب أن تكون كلمة المرور 6 أحرف على الأقل'],errCred:['ئیمەیڵ یان وشەی نهێنی هەڵەیە','Wrong email or password','البريد أو كلمة المرور غير صحيحة'],
+getC:['بچۆ ژوورەوە بۆ کۆپۆنەکەت','Sign in to see your coupon','سجّل الدخول لرؤية قسيمتك'],
+offerD:['بچۆ ژوورەوە و کۆپۆنی تایبەت بە خۆت لە هەژمارەکەتدا دەبینیت. کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Sign in and your personal coupon appears in your account. Show it to our staff when you visit the store.','سجّل الدخول لتظهر قسيمتك الشخصية في حسابك. أظهرها لموظفينا عند زيارة المتجر.'],
+orders:['داواکارییەکان','Orders','الطلبات'],noAccess:['ئەم هەژمارە ئادمین نییە. بە ئیمەیڵی ئادمین بچۆ ژوورەوە.','This account is not the admin. Log in with the admin email.','هذا الحساب ليس مشرفاً. سجّل الدخول ببريد المشرف.'],
+customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن','Discount %','نسبة الخصم %'],noteC:['تێبینی (بۆ نموونە: قاوەی خۆڕایی)','Note (e.g. free coffee)','ملاحظة (مثل قهوة مجانية)'],create:['دروستکردن','Create','إنشاء']
+};
+Object.assign(D,D2);
+const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
+const COLORS={black:'#111',white:'#fff',red:'#d62828',blue:'#1d6fe0',green:'#2a9d4b',grey:'#8d8d8d',beige:'#d8c3a5',navy:'#14213d'};
+/* more colors (name in 3 languages + color). A product color is a key: a ready-made name ('black'), a custom color ('#aabbcc') or a mix of 2-3 parts joined with + ('black+white' = half black, half white) */
+Object.assign(COLORS,{lightgrey:'#d4d4d4',charcoal:'#36454f',brown:'#7b4a2d',tan:'#c19a6b',cream:'#f5efe0',khaki:'#a89f6b',olive:'#6b7a2d',darkgreen:'#0f5132',lime:'#9be22b',mint:'#98e0c0',teal:'#0e8c8c',turquoise:'#2ec4c4',sky:'#7cc4f5',royal:'#2447c9',purple:'#7b3fa0',lavender:'#b9a2e0',pink:'#f48fb1',hotpink:'#e91e8c',lightpink:'#f9d0dc',coral:'#ff7f6b',peach:'#ffcba4',orange:'#f77f00',yellow:'#f6d000',gold:'#d4af37',silver:'#c0c0c0',maroon:'#800020',darkred:'#8b1a1a',multi:'conic-gradient(#e63946,#f6d000,#2a9d4b,#1d6fe0,#9b5de5,#e63946)'});
+{const N={lightgrey:['خۆڵەمێشی کاڵ','Light Grey','رمادي فاتح'],charcoal:['خۆڵەمێشی تۆخ','Charcoal','فحمي'],brown:['قاوەیی','Brown','بني'],tan:['قاوەیی کاڵ','Tan','رملي'],cream:['کرێم','Cream','كريمي'],khaki:['خاکی','Khaki','كاكي'],olive:['زەیتوونی','Olive','زيتي'],darkgreen:['سەوزی تۆخ','Dark Green','أخضر غامق'],lime:['سەوزی کاڵ','Lime','ليموني'],mint:['نەعنایی','Mint','نعناعي'],teal:['شینی دەریایی','Teal','تيل'],turquoise:['فیرۆزەیی','Turquoise','فيروزي'],sky:['شینی ئاسمانی','Sky Blue','سماوي'],royal:['شینی ڕۆیاڵ','Royal Blue','أزرق ملكي'],purple:['مۆر','Purple','بنفسجي'],lavender:['لاڤەندەر','Lavender','لافندر'],pink:['پەمەیی','Pink','وردي'],hotpink:['پەمەیی تۆخ','Hot Pink','فوشي'],lightpink:['پەمەیی کاڵ','Light Pink','وردي فاتح'],coral:['مەرجانی','Coral','مرجاني'],peach:['شەفتالووی','Peach','خوخي'],orange:['پرتەقاڵی','Orange','برتقالي'],yellow:['زەرد','Yellow','أصفر'],gold:['زێڕی','Gold','ذهبي'],silver:['زیوی','Silver','فضي'],maroon:['عەنابی','Maroon','عنابي'],darkred:['سووری تۆخ','Dark Red','أحمر غامق'],multi:['ڕەنگاوڕەنگ','Multicolor','متعدد الألوان']};
+ for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
 
-/* product texts: category / price labels for the WhatsApp message + the quality block (edit the sentences freely) */
-Object.assign(T.ku,{waCat:'جۆر',waPrice:'نرخ',qualT:'جۆرێتی و ئاسوودەیی',q1:'قوماشێکی نەرم و ئاسوودە بۆ بەکارهێنانی ڕۆژانە و وەرزش',q2:'دروومانێکی قایم و بەهێز بۆ بەکارهێنانی درێژخایەن',q3:'دیزاینێکی مۆدێرن و وەرزشی کە لەگەڵ هەموو جلێک دەگونجێت',q4:'لە قیاس و ڕەنگی جیاواز بۆ هەموو خێزانەکە'});
-Object.assign(T.en,{waCat:'Category',waPrice:'Price',qualT:'Quality & comfort',q1:'Soft, comfortable fabric for everyday wear and sport',q2:'Strong stitching built for long-lasting use',q3:'Modern sporty design that goes with everything',q4:'Different sizes and colors for the whole family'});
-Object.assign(T.ar,{waCat:'الفئة',waPrice:'السعر',qualT:'الجودة والراحة',q1:'قماش ناعم ومريح للاستخدام اليومي والرياضة',q2:'خياطة قوية تدوم طويلاً',q3:'تصميم رياضي عصري يناسب كل الإطلالات',q4:'مقاسات وألوان متنوعة لكل العائلة'});
-Object.assign(T.ku,{soldOut:'نەماوە',soldMsg:'ئەم بەرهەمە لە ئێستادا نەماوە',maxQ:'زۆرترین بڕی بەردەستت هەڵبژاردووە'});
-Object.assign(T.en,{soldOut:'Out of stock',soldMsg:'This product is currently out of stock',maxQ:'You have chosen the maximum available amount'});
-Object.assign(T.ar,{soldOut:'نفذت الكمية',soldMsg:'هذا المنتج غير متوفر حالياً',maxQ:'لقد اخترت أقصى كمية متاحة'});
-Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)',or:'یان',askPrice:'نرخ بپرسە',askPriceMsg:'بۆ زانینی نرخ، پەیوەندیمان پێوە بکە لە واتساپ',disc:'ئەمە وێبسایتی فەرمی نییە و لقێکە لە لقەکانی Iraq Fashion and Sport.'});
-Object.assign(T.en,{google:'Continue with Google (Gmail)',or:'or',askPrice:'Ask for price',askPriceMsg:'Contact us on WhatsApp to know the price',disc:'This is not an official website. It is one of the branches of Iraq Fashion and Sport.'});
-Object.assign(T.ar,{google:'المتابعة عبر Google (Gmail)',or:'أو',askPrice:'اسأل عن السعر',askPriceMsg:'تواصل معنا عبر واتساب لمعرفة السعر',disc:'هذا ليس الموقع الرسمي، بل هو أحد فروع Iraq Fashion and Sport.'});
-const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
-/* store.js - the customer page */
-document.documentElement.classList.add('js');
-const $=id=>document.getElementById(id);
-let P=[],PH={},loaded=false,S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
-/* sitewide sale (admin > Sale): S.sale = {on,pct,k,until}. eff(p) = price the customer pays */
-const salePct=()=>{const x=S.sale;return x&&x.on&&(!x.until||Date.now()<new Date(x.until+'T23:59:59').getTime())?Math.min(90,+x.pct||0):0};
-const pct=p=>(+p.price>0&&salePct())?salePct():(p.old>p.price?Math.round((1-p.price/p.old)*100):0);
-const eff=p=>salePct()&&+p.price>0?+(p.price*(1-salePct()/100)).toFixed(2):+p.price;
-const was=p=>salePct()&&+p.price>0?p.price:(p.old>p.price?p.old:0);
-const priceH=p=>+p.price>0?`<span class="price">${fmt(eff(p))}</span>${was(p)?`<span class="old">${fmt(was(p))}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`;
-const isNew=p=>(p.ts||0)>1e12&&Date.now()-p.ts<14*864e5; // products added in the last 14 days
-const dots=(p)=>(p.colors||[]).map(c=>`<span class="dot ${colorOut(p,c)?'out':''}" style="background:${cbg(c)}" title="${esc(cname(c))}"></span>`).join('');
-const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}">${p.img?'':'<span class="lg"></span>'}${pct(p)?`<em class="badge">-${pct(p)}%</em>`:''}${isNew(p)?`<em class="badge new">${t('new')}</em>`:''}${soldOut(p)?`<em class="soldtag">${t('soldOut')}</em>`:''}</div>`;
+const CATS=['men','women','kids','shoes','acc'];
 
-/* stock: the number is typed in the admin page. Empty = not tracked (always available), 0 = out of stock. The customer only ever sees "out of stock". */
-const lgq=p=>(p.qty==null||p.qty==='')?Infinity:Math.max(0,+p.qty||0);
-const maxFor=(p,c,z)=>Math.min(50,lgq(p),sq(p,c,z));
-const soldOut=p=>lgq(p)<=0||cols(p).every(c=>colorOut(p,c));
-const itemOut=(p,i)=>soldOut(p)||sq(p,i.color,i.size)<=0;
-const hasPrice=p=>+p.price>0;   // price is optional in the admin; no price = "ask for price"
-/* sections: sport types inside Men/Women/Kids and inside Shoes; gender helpers */
-const TYPES_G=['training','running','football','basketball','tennis','sportswear','casual','swimming'],TYPES_S=['running','training','casual','lifestyle','basketball','tennis','football'],GENS=['men','women','kids'];
-let sub='all',gen='all';
-const ptypes=p=>p.types||[];
-const pgens=p=>GENS.filter(g=>pcats(p).includes(g));
-const gk=p=>{const g=pgens(p);return g.length===1?g[0]:(g.length>1?'uni':'')};
-const pcats=p=>(p.cats&&p.cats.length?p.cats:[p.cat]).filter(Boolean);
-const prodLink=p=>location.href.split('#')[0].split('?')[0]+'?p='+encodeURIComponent(p.id);
-/* the WhatsApp message about one product: name, category, price, chosen size/color and a link that opens that exact product */
-function askMsg(p,x){const L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',hasPrice(p)?'💲 '+t('waPrice')+': '+fmt(p.price):''];
-  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color));L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
+const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let lang=store.get('nfm_lang','ku');
+const t=k=>T[lang][k]||k;
+/* sport types (sections inside Men / Women / Kids and inside Shoes) + labels */
+{const N={training:['ڕاهێنان','Training','تدريب'],running:['ڕاکردن','Running','جري'],football:['تۆپی پێ','Football','كرة القدم'],basketball:['باسکێتبۆڵ','Basketball','كرة السلة'],tennis:['تێنیس','Tennis','تنس'],sportswear:['جلی وەرزشی','Sportswear','ملابس رياضية'],casual:['ڕۆژانە','Casual','كاجوال'],swimming:['مەلە','Swimming','سباحة'],lifestyle:['لایف ستایل','Lifestyle','لايف ستايل'],alltypes:['هەموو جۆرەکان','All types','كل الأنواع'],typeBy:['بەپێی جۆر','By type','حسب النوع'],genBy:['بۆ کێ؟','For','لمن؟'],uni:['یونیسێکس','Unisex','للجنسين'],other:['جۆرەکانی تر','Other','أخرى']};
+ for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
+/* color helpers: cbg(key) = CSS background (solid or half/half mix), cname(key) = name in the current language */
+const csolid=k=>k[0]==='#'?k:(COLORS[k]||'#ccc');
+function cbg(c){const p=String(c||'').split('+').filter(Boolean);if(!p.length)return'#ccc';if(p.length===1)return csolid(p[0]);const n=p.length;return'linear-gradient(90deg,'+p.map((k,i)=>csolid(k)+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')'}
+function nearestColor(h){const rgb=x=>{x=x.replace('#','');if(x.length===3)x=x.split('').map(c=>c+c).join('');const n=parseInt(x,16);return[n>>16&255,n>>8&255,n&255]};if(!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(h))return'';const a=rgb(h);let best='',bd=1e9;for(const k in COLORS){const v=COLORS[k];if(v[0]!=='#')continue;const b=rgb(v),d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(d<bd){bd=d;best=k}}return best}
+const cname1=k=>k[0]==='#'?t(nearestColor(k)):t(k);
+const cname=c=>c?String(c).split('+').filter(Boolean).map(cname1).join(lang==='en'?' & ':' و '):'';
 
-function render(){
-  $('fAddr').textContent=S.addr;$('fAddr2').textContent=S.addr+(S.phone?' · '+S.phone:'');$('fHours').textContent=S.hours;
-  applyTheme();const an=document.querySelector('.announce');if(an)an.textContent=salePct()?`${{xmas:'🎄',bf:'🖤',ny:'🎆'}[S.sale.theme]||'🔥'} ${t(S.sale.k||'saleGen')} -${salePct()}%`:t('ann');
-  const wa='https://wa.me/'+S.wa;
-  $('mapL').href=S.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.addr);
-  $('callL').href=S.phone?'tel:'+S.phone:wa;
-  [['igL',S.ig],['fbL',S.fb]].forEach(([i,u])=>{$(i).href=u||'#';$(i).style.display=u?'':'none'});
-  document.querySelectorAll('.waL').forEach(a=>a.href=wa+'?text='+encodeURIComponent(t('waHi')));
-  const CI={...DEFIMG};Object.entries(S.catImg||{}).forEach(([k,v])=>{if(v)CI[k]=v});
-  $('tiles').innerHTML=CATS.map(c=>{const im=CI[c],n=P.filter(p=>pcats(p).includes(c)).length;return`<button class="cat" data-c="${c}" data-go="1"><span class="circ" ${im?`style="background-image:url(${im})"`:''}>${im?'':'<span class="lg"></span>'}</span><b>${t(c)}</b><small>${n} ${t('items')}</small></button>`}).join('');
-  const hi=$('heroImg');if(hi){hi.style.backgroundImage=CI.hero?`url(${CI.hero})`:'';hi.classList.toggle('has',!!CI.hero)}
-  const mp=Math.max(0,...P.map(pct)),pp=$('promoPct');if(pp)pp.textContent=mp?t('upTo').replace('{n}',mp):t('sale');
-  [['promo1',CI.p1],['promo2',CI.p2]].forEach(([id,im])=>{const e=$(id);if(e)e.style.backgroundImage=im?`linear-gradient(#0007,#0007),url(${im})`:''});
-  $('chips').innerHTML=['all',...CATS,'sale','new'].map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${t(c)}</button>`).join('');
-  const q=$('q').value.trim().toLowerCase(),isG=GENS.includes(cat),gsel=isG?'all':gen;
-  const base=P.filter(p=>(cat==='all'||pcats(p).includes(cat)||(cat==='sale'&&pct(p))||(cat==='new'&&isNew(p)))&&(!q||Object.values(p.n).join(' ').toLowerCase().includes(q)));
-  const byGen=base.filter(p=>gsel==='all'||pgens(p).includes(gsel)),list=byGen.filter(p=>sub==='all'||ptypes(p).includes(sub));
-  /* sub bar: who is it for (men / women / kids) + sport type */
-  const tl=isG?TYPES_G:(cat==='shoes'?TYPES_S:null);let sb='';
-  if(!isG)sb+=`<div class="subrow"><b>${t('genBy')}</b><div class="seg">${['all',...GENS].map(g=>`<button type="button" class="g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}<i>${g==='all'?base.length:base.filter(p=>pgens(p).includes(g)).length}</i></button>`).join('')}</div></div>`;
-  if(tl)sb+=`<div class="subrow types"><b>${t('typeBy')}</b>${['all',...tl].map(k=>{const n=k==='all'?byGen.length:byGen.filter(p=>ptypes(p).includes(k)).length;return`<button type="button" class="chip ${k===sub?'on':''} ${n?'':'zero'}" data-sub="${k}">${t(k==='all'?'alltypes':k)}<i>${n}</i></button>`}).join('')}</div>`;
-  $('subbar').innerHTML=sb;
-  const card=p=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
-    <div class="info">${!isG&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${priceH(p)}
-    <div class="dots">${dots(p)}</div></div></button>`;
-  /* men and women products are shown in separate, clearly labelled groups */
-  const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&gsel==='all'&&groups.length>=2;
-  $('grid').innerHTML=list.length?(grouped?groups.map(([k,arr])=>`<h3 class="grphead g-${k||'x'}"><span class="gdot"></span>${cat==='shoes'&&k?t('shoes')+' · ':''}${k?t(k):t('other')}<small>${arr.length}</small></h3>`+arr.map(card).join('')).join(''):list.map(card).join('')):(loaded?`<p class="msg" style="grid-column:1/-1">${t('none')}</p>`:'<div class="card skel"></div>'.repeat(8));
-  const fr=P.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,12);$('fresh').hidden=!fr.length;$('strip').innerHTML=fr.map(card).join('');if(pio)document.querySelectorAll('.card[data-id]').forEach(c=>pio.observe(c));
-  $('openAcct').hidden=!DB.live;$('openAcct').textContent=U?((U.displayName||U.email||'').split(' ')[0]||'👤'):t('signIn');
-  $('couponBox').innerHTML=U?(myC.filter(c=>!c.used).map(c=>`<b>${esc(c.id)}</b><small>-${c.percent}% ${esc(c.note||'')}</small>`).join('')||`<small>${t('noCoupons')}</small>`):'';
-  $('getC').hidden=!DB.live||!!U;
-  const bit=`<span class="lg"></span><b>NIKE FAMILY MALL</b><span class="lg"></span><b>${t('floor')}</b><span class="lg"></span><b>${t('ann')}</b>`;
-  document.querySelectorAll('.track').forEach(e=>{const h=bit.repeat(3);e.innerHTML=h+h});
-  $('logoRow').innerHTML='<span class="lg"></span>'.repeat(12);
-  $('cnt').textContent=cart.reduce((a,i)=>a+i.qty,0);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
+const pname=p=>p.n[lang]||p.n.en||p.n.ku;
+
+/* ----- our own emblem. Put your official logo file next to index.html as logo.png and it is used automatically ----- */
+let LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 41L32 14l18 27" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 48h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+function fillLogos(){document.querySelectorAll('.lg').forEach(e=>{if(!e.firstChild)e.innerHTML=LOGO})}
+{const im=new Image();im.onload=()=>{LOGO='<img src="logo.png" alt="">';document.querySelectorAll('.lg').forEach(e=>e.innerHTML=LOGO)};im.src='logo.png'}
+
+/* ----- data layer: Firebase when configured, otherwise demo mode (localStorage) ----- */
+const CFG=window.FIREBASE_CONFIG||{},LIVE=!!(CFG.apiKey&&window.firebase);
+let fdb=null,fau=null;
+if(LIVE){firebase.initializeApp(CFG);fdb=firebase.firestore();if(firebase.auth)fau=firebase.auth()}
+const DEF={wa:'9647500000000',addr:'Erbil, Iraq',hours:'10:00 - 22:00',phone:'',ig:'',fb:'',map:'',yt:'',pass:'1234',catImg:{}};
+/* default photos (folder img/). Photos uploaded from the admin page replace these. */
+const DEFIMG={hero:'img/hero.jpg',p1:'img/p1.jpg',p2:'img/p2.jpg',men:'img/men.jpg',women:'img/women.jpg',kids:'img/kids.jpg',shoes:'img/shoes.jpg',acc:'img/acc.jpg'};
+const SEED=[
+ {id:'1',ts:3,cat:'men',n:{ku:'تیشێرتی وەرزشی',en:'Sport T-shirt',ar:'تيشيرت رياضي'},price:18,old:25,sizes:['S','M','L','XL'],colors:['black','white'],img:''},
+ {id:'2',ts:2,cat:'shoes',n:{ku:'پێڵاوی ڕاکردن',en:'Running shoes',ar:'حذاء جري'},price:65,old:0,sizes:['40','41','42','43','44'],colors:['white','red'],img:''},
+ {id:'3',ts:1,cat:'kids',n:{ku:'کراسی منداڵان',en:'Kids hoodie',ar:'هودي أطفال'},price:22,old:0,sizes:['4','6','8','10'],colors:['blue','grey'],img:''}];
+const DB={
+ live:LIVE,
+ /* ---- products + settings (everyone can read, only the admin can write) ---- */
+ async products(){
+  if(LIVE){const s=await fdb.collection('products').get();return s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.ts||0)-(a.ts||0))}
+  let p=store.get('nfm2_products',null);if(!p){p=SEED;store.set('nfm2_products',p)}return p},
+ async saveProduct(p,ph){p.id=p.id||String(Date.now());p.ts=p.ts||Date.now();const m={...p};
+  /* ph = {imgs:[...],cvim:{color:[...]}} the full photos. Live: they go in products/{id}/photos so the product itself stays tiny and the store loads fast */
+  if(ph){const th=async a=>a&&a[0]?await shrink(a[0],360,.7):'';m.cv={};
+   for(const k in(p.cv||{})){const o={...p.cv[k]};delete o.im;o.th=await th((ph.cvim||{})[k]);m.cv[k]=o}
+   m.img=await th(ph.imgs&&ph.imgs.length?ph.imgs:Object.values(ph.cvim||{}).find(a=>a&&a.length));delete m.imgs;
+   if(!LIVE){m.imgs=ph.imgs||[];for(const k in m.cv)m.cv[k].im=(ph.cvim||{})[k]||[]}}
+  if(LIVE){delete m.id;const ref=fdb.collection('products').doc(p.id);
+   if(ph){const col=ref.collection('photos'),old=await col.get(),keep=new Set(),b=fdb.batch();
+    if(ph.imgs&&ph.imgs.length){b.set(col.doc('main'),{imgs:ph.imgs});keep.add('main')}
+    for(const k in(ph.cvim||{}))if(ph.cvim[k]&&ph.cvim[k].length){b.set(col.doc('c_'+k),{im:ph.cvim[k]});keep.add('c_'+k)}
+    old.docs.forEach(d=>{if(!keep.has(d.id))b.delete(d.ref)});await b.commit()}
+   await ref.set(m);return}
+  const L=await this.products(),i=L.findIndex(x=>x.id===p.id);i<0?L.unshift(m):L[i]=m;store.set('nfm2_products',L)},
+ async photos(id){
+  if(LIVE){const s=await fdb.collection('products').doc(id).collection('photos').get(),r={imgs:[],cvim:{}};s.docs.forEach(d=>{const x=d.data();if(d.id==='main')r.imgs=x.imgs||[];else r.cvim[d.id.slice(2)]=x.im||[]});return r}
+  const p=(await this.products()).find(x=>x.id===id)||{},r={imgs:p.imgs||(p.img?[p.img]:[]),cvim:{}};for(const k in(p.cv||{}))r.cvim[k]=p.cv[k].im||[];return r},
+ async photoDoc(id,key){if(!LIVE)return null;const d=await fdb.collection('products').doc(id).collection('photos').doc(key).get();return d.exists?d.data():null},
+ async setThumbs(id,img,cv){if(LIVE)await fdb.collection('products').doc(id).update({img,cv})},
+ async delProduct(id){if(LIVE){const ref=fdb.collection('products').doc(id),o=await ref.collection('photos').get(),b=fdb.batch();o.docs.forEach(d=>b.delete(d.ref));b.delete(ref);await b.commit();return}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
+ async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
+ async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
+ /* ---- customer accounts (Google / Facebook / Apple) ---- */
+ onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(u=>{if(u&&u.providerData&&u.providerData.some(x=>x.providerId==='google.com'))this.ensureUser(u).catch(()=>{});cb(u)})},
+ async signUp(email,pass,x){
+  const u=(await fau.createUserWithEmailAndPassword(email,pass)).user;
+  if(x.name)await u.updateProfile({displayName:x.name});
+  try{await u.sendEmailVerification()}catch(e){}
+  await fdb.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,name:x.name||'',phone:x.phone||'',address:x.address||'',role:'customer',ts:Date.now()});
+  return u},
+ async ensureUser(u){const ref=fdb.collection('users').doc(u.uid),d=await ref.get();if(!d.exists)await ref.set({uid:u.uid,email:u.email||'',name:u.displayName||'',phone:'',address:'',photo:u.photoURL||'',role:'customer',ts:Date.now()})},
+ async signIn(n,ensure){const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});let r;
+  try{r=await fau.signInWithPopup(prov)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){await fau.signInWithRedirect(prov);return null}throw e}
+  if(ensure!==false)await this.ensureUser(r.user);return r.user},
+ async resendVerify(){await fau.currentUser.sendEmailVerification()},
+ async reset(email){await fau.sendPasswordResetEmail(email)},
+ async signInEmail(email,pass){return (await fau.signInWithEmailAndPassword(email,pass)).user},
+ async profile(uid){const d=await fdb.collection('users').doc(uid).get();return d.exists?d.data():{}},
+ signOut(){return fau.signOut()},
+ async placeOrder(o){return (await fdb.collection('orders').add(o)).id},
+ async myOrders(uid){const s=await fdb.collection('orders').where('userId','==',uid).get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
+ async myCoupons(uid){const s=await fdb.collection('coupons').where('uid','==',uid).get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
+ /* ---- admin only ---- */
+ async login(e,p){if(LIVE){try{await fau.signInWithEmailAndPassword(e,p);return true}catch(x){return false}}if(p===(await this.settings()).pass){sessionStorage.setItem('nfm_ok','1');return true}return false},
+ async role(){if(!LIVE)return'owner';
+  try{await fdb.collection('owner').doc('x').get();return'owner'}catch(e){}
+  try{await fdb.collection('users').limit(1).get();return'admin'}catch(e){}
+  try{const d=await fdb.collection('users').doc(fau.currentUser.uid).get(),x=d.exists?d.data():{};return x.role==='staff'&&x.status!=='blocked'?'staff':''}catch(e){return''}},
+ async isAdmin(){return !!(window.ROLE=await this.role())},
+ onAdmin(cb){if(!LIVE){window.ROLE=sessionStorage.getItem('nfm_ok')==='1'?'owner':'';cb(!!window.ROLE,null);return}fau.onAuthStateChanged(async u=>{window.ROLE=u?await this.role():'';cb(!!window.ROLE,u)})},
+ logout(){if(LIVE)return fau.signOut();sessionStorage.removeItem('nfm_ok')},
+ watchOrders(cb){return fdb.collection('orders').orderBy('ts','desc').onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error(e))},
+ async setStatus(o,st){await fdb.collection('orders').doc(o.id).update({status:st});if(o.coupon)await fdb.collection('coupons').doc(o.coupon).update({used:st==='approved'||st==='completed'}).catch(()=>{})},
+ async users(){const s=await fdb.collection('users').get();return s.docs.map(d=>({id:d.id,...d.data()}))},
+ async coupons(){const s=await fdb.collection('coupons').get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
+ async createCoupon(c){const code='NFM-'+Math.random().toString(36).slice(2,7).toUpperCase();await fdb.collection('coupons').doc(code).set({...c,used:false,ts:Date.now()})},
+ async setCoupon(id,d){await fdb.collection('coupons').doc(id).update(d)},
+ async delCoupon(id){await fdb.collection('coupons').doc(id).delete()},
+ async delOrder(id){await fdb.collection('orders').doc(id).delete()},
+ async clearOrders(ids){for(let i=0;i<ids.length;i+=400){const b=fdb.batch();ids.slice(i,i+400).forEach(x=>b.delete(fdb.collection('orders').doc(x)));await b.commit()}},
+ async setRole(uid,role){await fdb.collection('users').doc(uid).update({role})},
+ async setBlock(uid,on){await fdb.collection('users').doc(uid).update({status:on?'blocked':'active',statusBy:fau.currentUser.uid,statusAt:Date.now()})}
+};
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  document.title=t('store');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   fillLogos();
-  if(cur&&$('modal').classList.contains('open'))openP(cur.id,true);
-  if($('drawer').classList.contains('open'))drawCart();
 }
-/* photos: the card only has a small thumbnail; the full photos are loaded when the product is opened (or when the mouse/finger is over the card) */
-const cimgs=(p,c)=>{const f=PH[p.id],k=ck(c);if(f&&f.cvim[k]&&f.cvim[k].length)return f.cvim[k];const o=cvOf(p,c);return o.im&&o.im.length?o.im:(o.th?[o.th]:[])};
-const gimgs=p=>{const f=PH[p.id];return f&&f.imgs.length?f.imgs:(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]))};
-/* load only the photo docs that are needed now: the general photos + the selected color (not every color) */
-function need(id,c){if(!DB.live)return;const F=PH[id]||(PH[id]={imgs:[],cvim:{},got:{},ok:{}});
- ['main',...(c?['c_'+c]:[])].forEach(key=>{if(F.got[key])return;F.got[key]=1;
-  DB.photoDoc(id,key).then(d=>{if(d){if(key==='main')F.imgs=d.imgs||[];else F.cvim[key.slice(2)]=d.im||[]}F.ok[key]=1;if(cur&&cur.id===id&&$('modal').classList.contains('open'))openP(id,true)}).catch(()=>{delete F.got[key]})})}
-const defCol=p=>{const f=cols(p).find(c=>!colorOut(p,c));return f==null?'':f};
-let pfc=0;const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pio.unobserve(e.target);if(pfc++<30){const p=P.find(x=>x.id===e.target.dataset.id);if(p)need(p.id,defCol(p))}}}),{rootMargin:'150px'}):null;
-document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card[data-id]');if(c){const p=P.find(x=>x.id===c.dataset.id);if(p)need(p.id,defCol(p))}});
-function openP(id,keep){
-  cur=P.find(p=>p.id===id);if(!cur)return;
-  if(!keep){const f=cols(cur).find(c=>!colorOut(cur,c));sel={size:'',color:f==null?'':f,qty:1,i:0};history.pushState({pv:1},'')}
-  need(id,sel.color);const F=PH[id]||{ok:{}},ld=DB.live&&!(F.ok.main&&(!sel.color||F.ok['c_'+sel.color]));
-  const ci=cimgs(cur,sel.color),im=ci.length?ci:gimgs(cur);
-  if(sel.i>=im.length)sel.i=0;
-  const SL=szs(cur,sel.color).filter(Boolean),CL=(cur.colors||[]).filter(Boolean);
-  const sOut=z=>sq(cur,sel.color,z)<=0,so=soldOut(cur)||colorOut(cur,sel.color);
-  const spec=[[t('cat'),pcats(cur).map(c=>t(c)).join(lang==='en'?', ':'، ')],[t('color'),sel.color?cname(sel.color):'']].filter(r=>r[1]);
-  $('box').innerHTML=`<button class="backb" data-close="1">${lang==='en'?'←':'→'} ${t('back2')}</button><div class="gal ${ld?'ld':''}">${ph({...cur,img:im[sel.i]||''})}${im.length>1?`<div class="ths">${im.map((s,n)=>`<button class="th ${n===sel.i?'on':''}" data-gi="${n}" style="background-image:url(${s})" aria-label="photo ${n+1}"></button>`).join('')}</div>`:''}</div><div class="body">
-   <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
-   <h2>${esc(pname(cur))}</h2>
-   <p class="pricerow">${priceH(cur)}${pct(cur)?`<em class="badge">-${pct(cur)}%</em>`:''}</p>
-   ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<p class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</p>`:''}
-   ${CL.length?`<p class="sh"><b>${t('color')}</b>${sel.color?`<small>${esc(cname(sel.color))}</small>`:''}</p>
-   <div class="ctiles">${CL.map(c=>{const th=cvOf(cur,c).th;return`<button class="ctile ${c===sel.color?'on':''} ${colorOut(cur,c)?'out':''}" data-color="${esc(c)}" title="${esc(cname(c))}" aria-label="${esc(cname(c))}"><span style="${th?`background-image:url(${th})`:`background:${cbg(c)}`}"></span></button>`}).join('')}</div>`:''}
-   ${SL.length?`<p class="sh"><b>${t('selSize')}</b></p>
-   <div class="sgrid">${SL.map(z=>`<button class="stile ${z===sel.size?'on':''} ${sOut(z)?'out':''}" data-size="${esc(z)}" ${sOut(z)?'disabled':''}>${esc(z)}</button>`).join('')}</div>`:''}
-   ${so||!hasPrice(cur)?`<p class="${so?'soldmsg':'askmsg'}">${so?t('soldMsg'):t('askPriceMsg')}</p>`:`<div class="buyrow"><div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div></div>
-   <p id="warn" style="color:#d62828;min-height:1.5em;margin-top:6px"></p>
-   <button class="btn" id="addBtn">${t('add')} · ${fmt(eff(cur)*sel.qty)}</button>`}
-   <a class="btn alt" style="text-align:center;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(askMsg(cur,sel))}">💬 ${t('waAskBtn')}</a>
-   ${spec.length?`<div class="spec"><b>${t('det')}</b>${spec.map(r=>`<div><span>${esc(r[0])}</span><span dir="auto">${esc(r[1])}</span></div>`).join('')}</div>`:''}
-   <div class="qual"><b>${t('qualT')}</b><ul><li>${t('q1')}</li><li>${t('q2')}</li><li>${t('q3')}</li><li>${t('q4')}</li></ul></div></div>`;
-  fillLogos();$('modal').classList.add('open');document.body.style.overflow='hidden';if(!keep)$('modal').scrollTop=0;
-}
-/* seasonal theme (Christmas / Black Friday / New Year) chosen in admin > Sale: colors, decorations and falling snow */
-function applyTheme(){const th=salePct()&&S.sale.theme||'';if(document.body.dataset.theme===th&&(th===''||$('fx')))return;document.body.dataset.theme=th;let f=$('fx');if(f)f.remove();if(!th)return;
-  const sym={xmas:['❄','❅','❆','❄'],bf:['%','✦','🏷️','%'],ny:['🎉','✨','🎊','⭐']}[th]||[];f=document.createElement('div');f.id='fx';f.setAttribute('aria-hidden','true');
-  for(let i=0;i<34;i++){const e=document.createElement('span');e.textContent=sym[i%sym.length];e.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*18}px;animation-duration:${6+Math.random()*9}s;animation-delay:${-Math.random()*12}s;opacity:${.55+Math.random()*.45}`;f.appendChild(e)}
-  document.body.appendChild(f)}
-function cacheSave(){try{store.set('nfm_pc',P.map(p=>{const q={...p};delete q.imgs;if(q.cv){q.cv=JSON.parse(JSON.stringify(q.cv));for(const k in q.cv)delete q.cv[k].im}return q}))}catch(e){try{localStorage.removeItem('nfm_pc')}catch(x){}}try{const{pass,...c}=S;store.set('nfm_sc',c)}catch(e){}}
-function drawCart(){
-  let sum=0;
-  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=itemOut(p,i);if(!so)sum+=eff(p)*i.qty;
-    return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc([i.size,i.color?cname(i.color):''].filter(Boolean).join(' · '))}</small>
-    ${so?`<div class="soldtxt">${t('soldOut')}</div>`:`<div class="qty sm"><button data-cq="${n}:-1">−</button><span>${i.qty}</span><button data-cq="${n}:1">+</button></div>`}</div>
-    <div>${so?'':fmt(eff(p)*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
-  const cs=myC.filter(c=>!c.used),pc=(cs.find(c=>c.id===selC)||{}).percent||0,disc=sum*pc/100;if(!pc)selC='';
-  $('drawer').innerHTML=`<div class="row"><b>${t('cart')}</b><button class="x" data-close="1">×</button></div>
-   ${rows||`<p class="msg">${t('empty')}</p>`}
-   ${rows?`<div class="row"><b>${t('total')}</b><b>${fmt(sum)}</b></div>
-   ${DB.live?`<input id="oPhone" type="tel" dir="ltr" placeholder="${t('phoneL')}" value="${esc(store.get('nfm_phone',''))}">
-   <input id="oNote" placeholder="${t('noteL')}" value="${esc(oNote)}">
-   ${cs.length?`<select id="oCoupon"><option value="">${t('noneOpt')}</option>${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===selC?'selected':''}>${esc(c.id)} · -${c.percent}%</option>`).join('')}</select>`:''}
-   ${pc?`<div class="row"><span>${t('discount')} ${pc}%</span><b>-${fmt(disc)}</b></div><div class="row"><b>${t('total')}</b><b>${fmt(sum-disc)}</b></div>`:''}
-   <p id="oWarn" style="color:#d62828"></p><button class="btn" id="place">${t('place')}</button>`:''}
-   <button class="btn alt" id="send">${t('order')}</button>`:''}`;
-}
-async function place(){
-  if(!U){$('drawer').classList.remove('open');openAcct();return}
-  const w=$('oWarn'),phone=($('oPhone').value||'').trim();
-  if(!U.emailVerified){try{await U.reload();await U.getIdToken(true)}catch(e){}}
-  if(!U.emailVerified){w.innerHTML=`${t('verifyNeed')} <button class="pill" id="resendV">${t('resend')}</button>`;return}
-  if(!phone){w.textContent=t('needPhone');return}
-  let sum=0;
-  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||itemOut(p,i))return null;sum+=eff(p)*i.qty;return{id:p.id,n:p.n,size:i.size,color:i.color,qty:i.qty,price:eff(p)}}).filter(Boolean);
-  if(!items.length){w.textContent=t('soldOut');return}
-  const c=myC.find(x=>x.id===selC&&!x.used),pc=c?c.percent:0;
-  const o={userId:U.uid,name:U.displayName||'',email:U.email||'',phone,note:oNote,items,total:+(sum*(1-pc/100)).toFixed(2),coupon:c?c.id:'',percent:pc,status:'pending',ts:Date.now()};
-  try{await DB.placeOrder(o);cart=[];selC='';oNote='';store.set('nfm2_cart',cart);render();
-    $('drawer').innerHTML=`<div class="row"><b>${t('cart')}</b><button class="x" data-close="1">×</button></div><p class="msg">${t('orderOk')}</p>`}
-  catch(e){w.textContent=e.message}
-}
-async function openAcct(){
-  $('acctM').classList.add('open');const b=$('acctBox');
-  if(U)await U.reload().catch(()=>{});
-  if(!U){const up=acctMode==='up';
-    b.innerHTML=`<div class="body"><button class="x" data-close="1" aria-label="close">×</button>
-   <button class="btn gbtn" id="googleGo">${GSVG} ${t('google')}</button><div class="or"><span>${t('or')}</span></div>
-   <div class="tabs"><button class="chip ${up?'':'on'}" data-amode="in">${t('login')}</button><button class="chip ${up?'on':''}" data-amode="up">${t('signUp')}</button></div>
-   ${up?`<input id="aName" placeholder="${t('nameL')}" autocomplete="name"><input id="aPhone" type="tel" dir="ltr" placeholder="${t('phoneL')}" autocomplete="tel"><input id="aAddr" placeholder="${t('addr')}">`:''}
-   <input id="aEmail" type="email" dir="ltr" placeholder="${t('email')}" autocomplete="email"><input id="aPass" type="password" dir="ltr" placeholder="${t('pass')}" autocomplete="${up?'new-password':'current-password'}">
-   <p id="aerr" style="color:#d62828;min-height:1.4em"></p><button class="btn" id="authGo">${up?t('signUp'):t('login')}</button>${up?'':`<button class="linkb" id="forgot">${t('forgot')}</button>`}</div>`;return}
-  b.innerHTML=`<div class="body"><button class="x" data-close="1" aria-label="close">×</button><h2>${esc(U.displayName||U.email)}</h2><small>${esc(U.email||'')}</small>
-   ${U.emailVerified?'':`<p class="warnbox">${t('verifyNeed')}<br><button class="pill" id="resendV">${t('resend')}</button></p>`}
-   <h3>${t('myCoupons')}</h3><div id="aC">…</div><h3>${t('myOrders')}</h3><div id="aO">…</div>
-   <button class="btn danger" id="signOut" style="margin-top:14px">${t('logout')}</button></div>`;
-  myC=await DB.myCoupons(U.uid).catch(()=>myC);
-  $('aC').innerHTML=myC.length?myC.map(c=>`<div class="row"><b dir="ltr">${esc(c.id)}</b><small>-${c.percent}% ${esc(c.note||'')}</small><small>${c.used?t('used'):'✓'}</small></div>`).join(''):`<small>${t('noCoupons')}</small>`;
-  myO=await DB.myOrders(U.uid).catch(()=>[]);
-  $('aO').innerHTML=myO.length?myO.map(o=>`<div class="row"><small>${new Date(o.ts).toLocaleDateString()}</small><b>${fmt(o.total)}</b><small>${t('s_'+o.status)}</small></div>`).join(''):`<small>${t('noOrders')}</small>`;
-}
-async function authGo(){
-  const g=id=>($(id)||{value:''}).value.trim(),err=$('aerr');
-  try{if(acctMode==='up'){U=await DB.signUp(g('aEmail'),$('aPass').value,{name:g('aName'),phone:g('aPhone'),address:g('aAddr')});openAcct()}else{await DB.signInEmail(g('aEmail'),$('aPass').value);$('acctM').classList.remove('open')}}
-  catch(x){err.textContent=({'auth/email-already-in-use':t('errEmail'),'auth/weak-password':t('errWeak'),'auth/invalid-credential':t('errCred'),'auth/wrong-password':t('errCred'),'auth/user-not-found':t('errCred'),'auth/invalid-email':t('errCred')})[x.code]||x.message}
-}
-async function oauth(n){try{await DB.signIn(n);$('acctM').classList.remove('open')}catch(e){const a=$('aerr');if(a)a.textContent=e.code==='auth/popup-closed-by-user'?'':e.message}}
-const closeAll=()=>{document.querySelectorAll('.modal,.drawer').forEach(x=>x.classList.remove('open'));if($('splash').classList.contains('out'))document.body.style.overflow=''};
-window.addEventListener('popstate',closeAll);
-const saveCart=()=>{store.set('nfm2_cart',cart);render()};
-function send(){
-  let sum=0;
-  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||itemOut(p,i))return'';sum+=eff(p)*i.qty;
-    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}| ×${i.qty} | ${fmt(eff(p)*i.qty)}\n  ${prodLink(p)}`});
-  const cp=selC;
-  const msg=`${t('store')}\n${lines.filter(Boolean).join('\n')}\n${t('total')}: ${fmt(sum)}${cp?'\n'+t('yourC')+': '+cp:''}`;
-  window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg),'_blank');
-}
+function setLang(l){lang=l;store.set('nfm_lang',l);applyLang();if(window.render)render();}
+document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
 
-/* ----- splash ----- */
-function hideSplash(){$('splash').classList.add('out');document.body.style.overflow='';}
-document.body.style.overflow='hidden';setTimeout(hideSplash,3200);
+/* ---- variants: each color has its own photos + stock per size. cv = {colorKey:{st:{size:qty},im:[photos]}}  (key '_' = no color / no size)
+   empty qty = not tracked (available), 0 = out of stock (crossed out for the customer) ---- */
+const ck=c=>c||'_',sk=z=>z||'_';
+const cols=p=>p.colors&&p.colors.length?p.colors:[''];
+const szs=(p,c)=>{const o=cvOf(p,c),L=o.sz||p.sizes||[];return L.length?L:['']};
+const cvOf=(p,c)=>(p.cv&&p.cv[ck(c)])||{};
+const sq=(p,c,z)=>{const q=(cvOf(p,c).st||{})[sk(z)];return q==null||q===''?Infinity:Math.max(0,+q||0)};
+const colorOut=(p,c)=>szs(p,c).every(z=>sq(p,c,z)<=0);
+Object.assign(T.ku,{back2:'گەڕانەوە',bf:'بلاک فرایدەی',ny:'سەری ساڵ',saleGen:'داشکاندنی تایبەت'});
+Object.assign(T.en,{back2:'Back',bf:'Black Friday',ny:'New Year Sale',saleGen:'Special sale'});
+Object.assign(T.ar,{back2:'رجوع',bf:'الجمعة السوداء',ny:'تخفيضات رأس السنة',saleGen:'تخفيضات خاصة'});
 
-/* ----- music: YouTube link comes from the admin ----- */
-let yp=null,want=false;
-const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
-function initMusic(){
-  const id=ytId(S.yt);$('music').hidden=!id;$('mOpen').hidden=true;if(!id)return;
-  const mk=()=>{yp=new YT.Player('ytbox',{width:220,height:124,videoId:id,playerVars:{playsinline:1,controls:0,rel:0,loop:1,playlist:id},
-    events:{onReady:()=>{if(want)yp.playVideo()},onStateChange:e=>{$('mPlay').textContent=e.data===1?'⏸':'▶'}}})};
-  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
-}
-
-document.addEventListener('click',e=>{
-  const g=s=>e.target.closest(s);
-  if(g('#enter')){want=true;if(yp&&yp.playVideo)yp.playVideo();hideSplash()}
-  else if(g('#mPlay')){if(yp&&yp.getPlayerState)yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo();else want=true}
-  else if(g('#mClose')){if(yp&&yp.pauseVideo)yp.pauseVideo();want=false;$('music').hidden=true;$('mOpen').hidden=false}
-  else if(g('#mOpen')){$('music').hidden=false;$('mOpen').hidden=true}
-  else if(g('[data-sub]')){sub=g('[data-sub]').dataset.sub;render()}
-  else if(g('[data-gen]')){gen=g('[data-gen]').dataset.gen;sub='all';render()}
-  else if(g('[data-c]')){const nc=g('[data-c]').dataset.c;if(nc!==cat){sub='all';gen='all'}cat=nc;render();if(g('[data-go]'))$('shop').scrollIntoView({behavior:'smooth'})}
-  else if(g('#getC')||g('#openAcct')){openAcct()}
-  else if(g('#googleGo')){oauth('google')}
-  else if(g('[data-amode]')){acctMode=g('[data-amode]').dataset.amode;openAcct()}
-  else if(g('#authGo')){authGo()}
-  else if(g('#resendV')){const b=g('#resendV');DB.resendVerify().then(()=>{b.parentElement.textContent=t('verifySent')}).catch(x=>{b.parentElement.textContent=x.message})}
-  else if(g('#forgot')){const em=($('aEmail').value||'').trim(),er=$('aerr');if(!em){er.style.color='#d62828';er.textContent=t('enterEmail');return}DB.reset(em).then(()=>{er.style.color='#2a9d4b';er.textContent=t('resetSent')}).catch(x=>{er.style.color='#d62828';er.textContent=x.message})}
-  else if(g('#signOut')){DB.signOut().then(closeAll)}
-  else if(g('#place')){place()}
-  else if(g('.card')){openP(g('.card').dataset.id)}
-  else if(g('[data-gi]')){sel.i=+g('[data-gi]').dataset.gi;openP(cur.id,true)}
-  else if(g('[data-size]')){sel.size=g('[data-size]').dataset.size;openP(cur.id,true)}
-  else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;sel.i=0;need(cur.id,sel.color);if(!szs(cur,sel.color).includes(sel.size)||sq(cur,sel.color,sel.size)<=0)sel.size='';openP(cur.id,true)}
-  else if(g('[data-q]')){const mx=maxFor(cur,sel.color,sel.size),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
-  else if(g('#addBtn')){
-    if((szs(cur,sel.color).filter(Boolean).length&&!sel.size)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
-    if(soldOut(cur)||sq(cur,sel.color,sel.size)<=0||!hasPrice(cur))return;
-    const f=cart.find(i=>i.id===cur.id&&i.size===sel.size&&i.color===sel.color);
-    f?f.qty=Math.min(maxFor(cur,sel.color,sel.size),f.qty+sel.qty):cart.push({id:cur.id,size:sel.size,color:sel.color,qty:sel.qty});
-    $('modal').classList.remove('open');saveCart();$('drawer').classList.add('open');drawCart();
-  }
-  else if(g('[data-cq]')){const[n,d]=g('[data-cq]').dataset.cq.split(':');const pp=P.find(x=>x.id===cart[n].id);cart[n].qty=Math.max(1,Math.min(pp?maxFor(pp,cart[n].color,cart[n].size):50,cart[n].qty+ +d));saveCart()}
-  else if(g('[data-rm]')){cart.splice(+g('[data-rm]').dataset.rm,1);saveCart()}
-  else if(g('#openCart')){$('drawer').classList.add('open');drawCart()}
-  else if(g('#send')){send()}
-  else if(g('#top2')){window.scrollTo({top:0,behavior:'smooth'})}
-  else if(g('[data-close]')||e.target.classList.contains('modal')){history.state&&history.state.pv?history.back():closeAll()}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Enter'&&e.target.id==='aPass')authGo()});
-document.addEventListener('input',e=>{if(e.target.id==='oPhone')store.set('nfm_phone',e.target.value);if(e.target.id==='oNote')oNote=e.target.value});
-document.addEventListener('change',e=>{if(e.target.id==='oCoupon'){selC=e.target.value;drawCart()}});
-$('q').addEventListener('input',render);
-window.addEventListener('scroll',()=>$('top2').classList.toggle('show',scrollY>600),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
-document.querySelectorAll('.rv').forEach(x=>io.observe(x));
-
-{const cp=store.get('nfm_pc',null),cs=store.get('nfm_sc',null);if(DB.live&&cp&&cp.length){P=cp;loaded=true}if(DB.live&&cs)S={...DEF,...cs}}
-applyLang();render();
-(async()=>{try{[P,S]=await Promise.all([DB.products(),DB.settings()]);if(DB.live)cacheSave()}catch(e){console.error(e)}loaded=true;render();initMusic();
-  const m=location.search.match(/[?&]p=([^&]+)/);if(m){const id=decodeURIComponent(m[1]);if(P.find(x=>x.id===id)){hideSplash();openP(id)}}})();
-DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
-  if(u){const pr=await DB.profile(u.uid).catch(()=>({}));if(pr.phone&&!store.get('nfm_phone',''))store.set('nfm_phone',pr.phone);if(pr.address&&!oNote)oNote=pr.address}
-  render()});
-
-/* hidden way to the admin page: tap the logo in the footer 5 times (works on phones). If you rename admin.html, change it here too. */
-let tapN=0,tapT;
-document.addEventListener('click',e=>{if(e.target.closest('footer .logo')){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>tapN=0,1500);if(tapN>=5)location.href='admin.html'}});
+/* shrink a photo (data URL) so it is small: used for thumbnails */
+function shrink(src,max,q){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};im.onerror=()=>r(src);im.src=src})}
+/* the clock in the header (Erbil time) */
+function tick(){const el=document.getElementById('nclock');if(!el)return;const n=new Date(),z={timeZone:'Asia/Baghdad'};
+ const tm=new Intl.DateTimeFormat('en-GB',{...z,hour:'2-digit',minute:'2-digit',hour12:false}).format(n).split(':');
+ let d='';try{d=new Intl.DateTimeFormat({ku:'ckb-IQ',en:'en-GB',ar:'ar-IQ'}[lang],{...z,weekday:'short',day:'numeric',month:'short'}).format(n)}catch(e){d=n.toDateString().slice(0,10)}
+ const k=tm.join(':')+d,tt=el.querySelector('.t');if(el.dataset.k===k)return;el.dataset.k=k;tt.innerHTML=tm[0]+'<i>:</i>'+tm[1];el.querySelector('.d').textContent=d}
+setInterval(tick,1000);tick();
+Object.assign(T.ku,{xm:'کریسمس',codeL:'کۆد',det:'وردەکاری',selSize:'قیاس هەڵبژێرە'});
+Object.assign(T.en,{xm:'Christmas Sale',codeL:'Style code',det:'Details',selSize:'Select size'});
+Object.assign(T.ar,{xm:'تخفيضات الكريسماس',codeL:'رمز المنتج',det:'التفاصيل',selSize:'اختر المقاس'});
