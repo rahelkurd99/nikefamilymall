@@ -10,6 +10,7 @@ Object.assign(T.ar,{waCat:'الفئة',waPrice:'السعر',qualT:'الجودة 
 Object.assign(T.ku,{soldOut:'نەماوە',soldMsg:'ئەم بەرهەمە لە ئێستادا نەماوە',maxQ:'زۆرترین بڕی بەردەستت هەڵبژاردووە'});
 Object.assign(T.en,{soldOut:'Out of stock',soldMsg:'This product is currently out of stock',maxQ:'You have chosen the maximum available amount'});
 Object.assign(T.ar,{soldOut:'نفذت الكمية',soldMsg:'هذا المنتج غير متوفر حالياً',maxQ:'لقد اخترت أقصى كمية متاحة'});
+Object.assign(T.ku,{annXmas:'🎄 کریسمس و سەری ساڵتان پیرۆز بێت!',annBf:'🖤 BLACK FRIDAY'});Object.assign(T.en,{annXmas:'🎄 Merry Christmas & Happy New Year!',annBf:'🖤 BLACK FRIDAY'});Object.assign(T.ar,{annXmas:'🎄 عيد ميلاد مجيد وكل عام وأنتم بخير!',annBf:'🖤 BLACK FRIDAY'});
 Object.assign(T.ku,{back:'گەڕانەوە'});Object.assign(T.en,{back:'Back'});Object.assign(T.ar,{back:'رجوع'});
 Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)',or:'یان',askPrice:'نرخ بپرسە',askPriceMsg:'بۆ زانینی نرخ، پەیوەندیمان پێوە بکە لە واتساپ',disc:'بریکاری باوەڕپێکراوی Nike لە کوردستان — کۆمپانیای Iraq Sports and Fashion'});
 Object.assign(T.en,{google:'Continue with Google (Gmail)',or:'or',askPrice:'Ask for price',askPriceMsg:'Contact us on WhatsApp to know the price',disc:'Trusted Nike agent in Kurdistan — Iraq Sports and Fashion Company'});
@@ -45,7 +46,26 @@ const gimgs=(p,color)=>{const ph=PH[p.id]||{},vs=p.variants||[],v=vOf(p,color);
   return p.img?[p.img]:[]};   // price is optional in the admin; no price = "ask for price"
 /* sections: sport types inside Men/Women/Kids and inside Shoes; gender helpers */
 const TYPES_G=['training','running','football','basketball','tennis','sportswear','casual','swimming'],TYPES_S=['running','training','casual','lifestyle','basketball','tennis','football'],GENS=['men','women','kids'];
-let sub='all',gen='all',loaded=false;
+let sub='all',gen='all',loaded=false,RAW=[];
+/* ---- discount for every product at once (set in the admin: Offers & themes) ---- */
+const discOn=()=>{const d=S&&S.disc;if(!d||!d.on||!(+d.pct>0))return null;const n=Date.now();if(d.from&&n<d.from)return null;if(d.to&&n>d.to)return null;return d};
+function withDisc(p){const d=discOn();if(!d||!(+p.price>0))return p;const sc=d.scope&&d.scope.length?d.scope:['all'];if(!sc.includes('all')&&!sc.some(c=>pcats(p).includes(c)))return p;
+  const base=+p.price;return{...p,price:Math.round(base*(100-d.pct))/100,old:Math.max(+p.old||0,base)}}
+const applyP=()=>{P=RAW.map(withDisc)};
+/* ---- themes: Christmas & New Year (snow) / Black Friday ---- */
+const themeNow=()=>{const th=(S&&S.theme)||'none';return S&&S.themeTo&&Date.now()>S.themeTo?'none':th};
+let snowOn=false,snowRaf=0;
+function snow(on){const cv=$('snow');if(!cv)return;if(!on){snowOn=false;cancelAnimationFrame(snowRaf);cv.hidden=true;return}if(snowOn)return;snowOn=true;cv.hidden=false;
+  const x=cv.getContext('2d'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,F=[];
+  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.round(Math.min(90,W/16));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.1,d:Math.random()*6.28}))};size();addEventListener('resize',size);
+  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,160,220,.6)';x.shadowBlur=4;for(const f of F){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.6;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
+  const loop=()=>{if(!snowOn)return;if(!document.hidden)draw();snowRaf=requestAnimationFrame(loop)};if(still){draw()}else loop()}
+function setBanner(){const a=document.querySelector('.announce');if(!a)return;const d=discOn(),th=themeNow();let txt='';
+  if(th==='xmas')txt=t('annXmas');else if(th==='bf')txt=t('annBf');
+  if(d)txt=(txt?txt+' · ':'')+'🏷 -'+d.pct+'%'+(d.label?' '+d.label:'');
+  if(S&&S.banner&&S.banner[lang])txt=S.banner[lang];
+  if(txt){a.removeAttribute('data-i');a.textContent=txt}else{a.dataset.i='ann';a.textContent=t('ann')}}
+function applyTheme(){const th=themeNow();if(document.documentElement.dataset.theme!==th)document.documentElement.dataset.theme=th;snow(th==='xmas');setBanner()}
 const skel=n=>Array.from({length:n},()=>'<div class="card sk"><div class="ph"></div><div class="info"><i></i><i></i></div></div>').join('');
 const ptypes=p=>p.types||[];
 const pgens=p=>GENS.filter(g=>pcats(p).includes(g));
@@ -57,6 +77,7 @@ function askMsg(p,x){const L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 
   if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color){L.push('🎨 '+t('color')+': '+cname(x.color));const vv=vOf(p,x.color);if(vv&&vv.code)L.push('🏷 '+vv.code)}L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
 
 function render(){
+  applyTheme();
   $('fAddr').textContent=S.addr;$('fAddr2').textContent=S.addr+(S.phone?' · '+S.phone:'');$('fHours').textContent=S.hours;
   const wa='https://wa.me/'+S.wa;
   $('mapL').href=S.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.addr);
@@ -134,6 +155,8 @@ function lbShow(){const im=cur?gimgs(cur,sel.color):[];if(!im.length)return;lbI=
 let tch=null;
 document.addEventListener('touchstart',e=>{const z=e.target.closest&&e.target.closest('.gmain,#lb');tch=z?{x:e.touches[0].clientX,lb:!!e.target.closest('#lb')}:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!tch||!cur)return;const dx=e.changedTouches[0].clientX-tch.x;if(Math.abs(dx)>50){const im=gimgs(cur,sel.color);if(im.length>1){const d=dx<0?1:-1;if(tch.lb){lbI+=d;lbShow()}else{sel.i=(sel.i+d+im.length)%im.length;openP(cur.id,true)}}}tch=null},{passive:true});
+const syncScroll=()=>document.documentElement.classList.toggle('noscroll',!!document.querySelector('.modal.open,.drawer.open'));
+new MutationObserver(syncScroll).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 window.addEventListener('popstate',()=>{if($('lb')&&!$('lb').hidden){$('lb').hidden=true;return}document.querySelectorAll('.modal,.drawer').forEach(x=>x.classList.remove('open'))});
 function drawCart(){
   let sum=0;
@@ -262,15 +285,18 @@ document.addEventListener('input',e=>{if(e.target.id==='oPhone')store.set('nfm_p
 document.addEventListener('change',e=>{if(e.target.id==='oCoupon'){selC=e.target.value;drawCart()}});
 $('q').addEventListener('input',render);
 window.addEventListener('scroll',()=>$('top2').classList.toggle('show',scrollY>600),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+/* the product sections never wait for the scroll animation (a tall list could stay invisible) */
+document.querySelectorAll('#shop,#fresh').forEach(x=>x.classList.add('in'));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(x=>x.classList.add('in')),2500);
 
 applyLang();render();
 const t0=Date.now();let firstData=true;
-DB.watchProducts(L=>{P=L;loaded=true;render();
+DB.watchProducts(L=>{RAW=L;applyP();loaded=true;render();
   if(firstData){firstData=false;const m=location.search.match(/[?&]p=([^&]+)/);
     if(m&&P.find(x=>x.id===decodeURIComponent(m[1]))){hideSplash();openP(decodeURIComponent(m[1]))}else setTimeout(hideSplash,Math.max(250,1400-(Date.now()-t0)))}});
-DB.settings().then(x=>{S=x;render();initMusic()}).catch(e=>{console.error(e);initMusic()});
+DB.settings().then(x=>{S=x;applyP();render();initMusic()}).catch(e=>{console.error(e);initMusic()});
 DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
   if(u){const pr=await DB.profile(u.uid).catch(()=>({}));if(pr.phone&&!store.get('nfm_phone',''))store.set('nfm_phone',pr.phone);if(pr.address&&!oNote)oNote=pr.address}
   render()});
