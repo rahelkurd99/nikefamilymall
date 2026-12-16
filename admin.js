@@ -37,6 +37,9 @@ Object.assign(T.ar,{rulesNeed:'قواعد Firebase لم تُحدَّث بعد. �
 Object.assign(T.ku,{navOrders:'داواکارییەکان',navAdd:'زیادکردنی بەرهەم',navProducts:'بەرهەمەکانم',navPhotos:'وێنە بە کۆمەڵ',navCoupons:'کۆپۆن',navUsers:'بەکارهێنەران',navSettings:'ڕێکخستنەکان',navShop:'بینینی وێبسایت',vSizes:'قیاسەکانی ئەم ڕەنگە',szAllOk:'هەموو ماوە',szAllOut:'هەموو نەماوە',szCopy:'وەک ڕەنگی پێشوو',szLegend:'بەتاڵ = ماوە ✓ · ٠ = نەماوە (خەتی پێدا دێت) · ژمارە = چەند دانە ماوە',pasteBtn:'📋 پەیستی وێنە',pasteTip:'Ctrl+V: وێنەکە دەچێتە ئەو ڕەنگەی کلیکت لێ کردووە',pasteNone:'هیچ وێنەیەک لە کلیپبۆرد نییە',pasteFail:'ناتوانرێت لە کلیپبۆرد بخوێنرێتەوە. Ctrl+V بەکاربهێنە.',szFirst:'سەرەتا لە سەرەوە قیاسەکان هەڵبژێرە، دواتر لێرە بۆ هەر ڕەنگێک دیاریان بکە.'});
 Object.assign(T.en,{navOrders:'Orders',navAdd:'Add product',navProducts:'My products',navPhotos:'Bulk photos',navCoupons:'Coupons',navUsers:'Users',navSettings:'Settings',navShop:'View website',vSizes:'Sizes of this color',szAllOk:'All available',szAllOut:'All sold out',szCopy:'Same as previous color',szLegend:'Empty = available ✓ · 0 = sold out (crossed) · number = how many left',pasteBtn:'📋 Paste photo',pasteTip:'Ctrl+V: the photo goes to the color you clicked',pasteNone:'No photo in the clipboard',pasteFail:'Cannot read the clipboard. Use Ctrl+V.',szFirst:'First choose the sizes above, then set them here for each color.'});
 Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navProducts:'منتجاتي',navPhotos:'صور بالجملة',navCoupons:'القسائم',navUsers:'المستخدمون',navSettings:'الإعدادات',navShop:'عرض الموقع',vSizes:'مقاسات هذا اللون',szAllOk:'الكل متوفر',szAllOut:'الكل نفذ',szCopy:'مثل اللون السابق',szLegend:'فارغ = متوفر ✓ · 0 = نفذ (مشطوب) · رقم = الكمية المتبقية',pasteBtn:'📋 لصق صورة',pasteTip:'Ctrl+V: تذهب الصورة إلى اللون الذي نقرت عليه',pasteNone:'لا توجد صورة في الحافظة',pasteFail:'تعذّرت قراءة الحافظة. استخدم Ctrl+V.',szFirst:'اختر المقاسات أعلاه أولاً ثم حدّدها هنا لكل لون.'});
+Object.assign(T.ku,{navPromo:'داشکاندن و تێم',szAddPh:'قیاسی نوێ، وەک 46',szAddB:'+ قیاس',pmT:'داشکاندن بۆ هەموو بەرهەمەکان',pmOn:'چالاک',pmPct:'ڕێژەی داشکاندن (٪)',pmScope:'لەسەر کام بەرهەمەکان؟',pmAll:'هەموو بەرهەمەکان',pmOnly:'تەنها ئەمانە:',pmFrom:'دەستپێکردن (ئارەزووییە)',pmTo:'کۆتایی (ئارەزووییە، دواتر خۆی ناچالاک دەبێت)',pmLabel:'ناوی ئۆفەر (ئارەزووییە، وەک Winter Sale)',pmPrev:'پێشبینین',pmSave:'پاشەکەوتکردن و چالاککردن',pmOff:'داشکاندن ناچالاک بکە',pmStatusOn:'✓ ئێستا چالاکە',pmStatusOff:'ناچالاکە',pmHint:'نرخی بەرهەمەکان خۆیان ناگۆڕدرێن؛ داشکاندنەکە لەسەر وێبسایت دادەنرێت و بە یەک کلیک لادەبرێت. نرخی کۆن لەگەڵ خەتێک دەردەکەوێت.',thT:'تێمی وێبسایت',thNone:'بێ تێم',thXmas:'کریسمس و سەری ساڵ (بەفر ❄)',thBf:'بلاک فرایدەی',thTo:'کۆتایی تێم (ئارەزووییە، خۆکارانە دەوەستێت)',bnT:'نووسینی بانەری سەرەوە (ئارەزووییە)',pmSaved:'✓ پاشەکەوت کرا'});
+Object.assign(T.en,{navPromo:'Offers & themes',szAddPh:'new size, e.g. 46',szAddB:'+ size',pmT:'Discount on all products',pmOn:'Active',pmPct:'Discount (%)',pmScope:'Which products?',pmAll:'All products',pmOnly:'Only these:',pmFrom:'Start (optional)',pmTo:'End (optional, switches off by itself)',pmLabel:'Offer name (optional, e.g. Winter Sale)',pmPrev:'Preview',pmSave:'Save & activate',pmOff:'Turn the discount off',pmStatusOn:'✓ Active now',pmStatusOff:'Off',pmHint:'Product prices are not changed; the discount is applied on the website and removed with one click. The old price is shown crossed out.',thT:'Website theme',thNone:'No theme',thXmas:'Christmas & New Year (snow ❄)',thBf:'Black Friday',thTo:'Theme end (optional, stops by itself)',bnT:'Top banner text (optional)',pmSaved:'✓ Saved'});
+Object.assign(T.ar,{navPromo:'العروض والثيمات',szAddPh:'مقاس جديد مثل 46',szAddB:'+ مقاس',pmT:'خصم على كل المنتجات',pmOn:'مفعّل',pmPct:'نسبة الخصم (٪)',pmScope:'أي المنتجات؟',pmAll:'كل المنتجات',pmOnly:'هذه فقط:',pmFrom:'البداية (اختياري)',pmTo:'النهاية (اختياري، يتوقف تلقائياً)',pmLabel:'اسم العرض (اختياري مثل Winter Sale)',pmPrev:'معاينة',pmSave:'حفظ وتفعيل',pmOff:'إيقاف الخصم',pmStatusOn:'✓ مفعّل الآن',pmStatusOff:'متوقف',pmHint:'لا تتغير أسعار المنتجات؛ يُطبَّق الخصم على الموقع ويُزال بنقرة واحدة. يظهر السعر القديم مشطوباً.',thT:'ثيم الموقع',thNone:'بدون ثيم',thXmas:'الكريسماس ورأس السنة (ثلج ❄)',thBf:'بلاك فرايدي',thTo:'نهاية الثيم (اختياري، يتوقف تلقائياً)',bnT:'نص الشريط العلوي (اختياري)',pmSaved:'✓ تم الحفظ'});
 let page='products',szList=[],pasteVi=-1,role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
 let vars=[],vAct=null;
 const readSizes=()=>[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat((($('sizes')||{}).value||'').split(',').map(x=>x.trim()).filter(Boolean)))];
@@ -75,9 +78,10 @@ const tmHtml=p=>`🕒 ${t('addedAt')}: ${p.ts?fdt(p.ts):'—'}${p.upd&&Math.abs(
 const agk=p=>{const g=['men','women','kids'].filter(x=>catsOf(p).includes(x));return g.length===1?g[0]:(g.length>1?'uni':'')};
 const MIXES=['black+white','white+black','black+red','black+orange','black+grey','black+yellow','black+pink','black+blue','black+green','white+red','white+blue','white+navy','white+grey','white+green','white+pink','navy+red','navy+orange','grey+white'];
 /* color board: pick ready-made colors, any custom color, or mixes (half/half) */
-const szGrid=(v,i)=>{if(!szList.length)return`<small class="szfirst">${t('szFirst')}</small>`;
+const szAdd=`<div class="szadd"><input data-szadd="1" dir="ltr" placeholder="${t('szAddPh')}"><button type="button" class="pill" data-szaddb="1">${t('szAddB')}</button></div>`;
+const szGrid=(v,i)=>{if(!szList.length)return`<small class="szfirst">${t('szFirst')}</small>${szAdd}`;
   return`<div class="szgrid"><b class="cb-h">${t('vSizes')}</b><div class="szcells">${szList.map(s=>{const q=v.szq&&v.szq[s],st=(q===undefined||q===null||q==='')?'ok':(+q===0?'out':'cnt');return`<label class="szcell ${st}"><span>${esc(s)}</span><input type="number" min="0" step="1" data-vsz="${i}:${esc(s)}" value="${q===undefined||q===null?'':q}" placeholder="✓"></label>`}).join('')}</div>
-  <div class="szbtns"><button type="button" class="pill" data-szfill="${i}:ok">${t('szAllOk')}</button><button type="button" class="pill" data-szfill="${i}:out">${t('szAllOut')}</button>${i?`<button type="button" class="pill" data-szfill="${i}:copy">${t('szCopy')}</button>`:''}</div><small>${t('szLegend')}</small></div>`};
+  <div class="szbtns"><button type="button" class="pill" data-szfill="${i}:ok">${t('szAllOk')}</button><button type="button" class="pill" data-szfill="${i}:out">${t('szAllOut')}</button>${i?`<button type="button" class="pill" data-szfill="${i}:copy">${t('szCopy')}</button>`:''}</div><small>${t('szLegend')}</small>${szAdd}</div>`};
 const varsUI=()=>`<div class="vars"><small>${t('vIntro')}</small>${vars.map((v,i)=>`<div class="vcard ${vAct===i?'act':''} ${v.color?'':'nocol'} ${pasteVi===i?'pt':''}" data-vi="${i}">
   <div class="vhead"><button type="button" class="vdot" data-vact="${i}" title="${t('vPick')}"><span class="dot" style="background:${v.color?cbg(v.color):'repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)'}"></span></button><b>${v.color?esc(cname(v.color)):t('vNoColor')}</b><button type="button" class="pill" data-vdel="${i}">${t('del')}</button></div>
   <div class="vgrid"><label>${t('code')}<input data-vcode="${i}" dir="ltr" value="${esc(v.code||'')}" placeholder="NKDH3158-101"></label><label>${t('stock')}<input type="number" min="0" step="1" data-vqty="${i}" value="${v.qty===''||v.qty==null?'':v.qty}" placeholder="—"></label></div>
@@ -261,7 +265,7 @@ const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
   <div><button class="pill" data-cused="${esc(c.id)}">${c.used?'↩':t('used')}</button><button class="pill" data-cdel="${esc(c.id)}">${t('del')}</button></div></div>`).join('')}</div>`;
 const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#2a9d4b"></p></div>`;
 /* ---------- the admin is split into pages: orders / add product / my products / bulk photos / coupons / users / settings ---------- */
-const NAV=[['orders','🧾','navOrders','orders',1],['add','➕','navAdd','products'],['products','📦','navProducts','products'],['photos','📸','navPhotos','products'],['coupons','🎟','navCoupons','coupons',1],['users','👥','navUsers','users',1],['settings','⚙️','navSettings','settings']];
+const NAV=[['orders','🧾','navOrders','orders',1],['add','➕','navAdd','products'],['products','📦','navProducts','products'],['photos','📸','navPhotos','products'],['coupons','🎟','navCoupons','coupons',1],['users','👥','navUsers','users',1],['promo','🏷','navPromo','settings'],['settings','⚙️','navSettings','settings']];
 const navOK=n=>(!n[4]||DB.live)&&can(n[3]);
 function routeNow(){const h=(location.hash||'').slice(1);if(NAV.some(n=>n[0]===h&&navOK(n)))page=h;else if(!NAV.some(n=>n[0]===page&&navOK(n))){const f=NAV.find(navOK);page=f?f[0]:'products'}}
 function go(p){page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}}
@@ -287,6 +291,26 @@ const setPanel=()=>{const L=DB.live;return `<div class="panel"><h2>${t('set')}</
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exp">${t('exp')}</button>
    <label class="btn alt">${t('imp')}<input type="file" id="imp" accept=".json" hidden></label>
    <button class="btn danger" id="out">${t('logout')}</button></div></div>`};
+const tsToLocal=ts=>{if(!ts)return'';const x=new Date(ts-new Date(ts).getTimezoneOffset()*60000);return x.toISOString().slice(0,16)};
+const discPreview=()=>{const pct=Math.max(0,Math.min(90,+(($('dPct')||{}).value||0))),all=!$('dAll')||$('dAll').checked,sc=[...document.querySelectorAll('.dsc:checked')].map(x=>x.value);
+  const hit=list.filter(p=>+p.price>0&&(all||sc.some(c=>catsOf(p).includes(c))));
+  return`<b>${hit.length}</b> / ${list.length} · `+hit.slice(0,3).map(p=>`${esc(pname(p))}: <s>${fmt(p.price)}</s> → <b>${fmt(Math.round(p.price*(100-pct))/100)}</b>`).join(' · ')};
+const promoPanel=()=>{const D=S.disc||{},sc=D.scope&&D.scope.length?D.scope:['all'],all=sc.includes('all'),th=S.theme||'none',on=D.on&&(!D.to||D.to>Date.now());
+  return`<div class="panel"><h2>🏷 ${t('pmT')} <span class="rb ${on?'r-staff':''}">${on?t('pmStatusOn')+' -'+D.pct+'%':t('pmStatusOff')}</span></h2><small>${t('pmHint')}</small>
+   <label class="chk"><input type="checkbox" id="dOn" ${D.on?'checked':''}> ${t('pmOn')}</label>
+   <label>${t('pmPct')}</label><div class="row2"><input id="dPct" type="number" min="1" max="90" value="${D.pct||20}" style="max-width:120px">${[10,20,30,50].map(n=>`<button type="button" class="pill" data-dq="${n}">${n}%</button>`).join('')}</div>
+   <label>${t('pmScope')}</label><label class="chk"><input type="radio" name="dsc" id="dAll" value="all" ${all?'checked':''}> ${t('pmAll')}</label>
+   <label class="chk"><input type="radio" name="dsc" value="only" ${all?'':'checked'}> ${t('pmOnly')}</label>
+   <div class="sw ccs">${CATS.map(c=>`<label class="szc"><input type="checkbox" class="dsc" value="${c}" ${!all&&sc.includes(c)?'checked':''}><span>${t(c)}</span></label>`).join('')}</div>
+   <div class="vgrid"><label>${t('pmFrom')}<input type="datetime-local" id="dFrom" value="${tsToLocal(D.from)}"></label><label>${t('pmTo')}<input type="datetime-local" id="dTo" value="${tsToLocal(D.to)}"></label></div>
+   <label>${t('pmLabel')}</label><input id="dLabel" value="${esc(D.label)}">
+   <div class="pmprev"><small>${t('pmPrev')}</small><div id="dPrev">${discPreview()}</div></div></div>
+  <div class="panel"><h2>🎨 ${t('thT')}</h2>
+   <div class="themecards">${[['none','🚫','thNone'],['xmas','🎄','thXmas'],['bf','🖤','thBf']].map(([k,e,l])=>`<label class="tcard th-${k} ${th===k?'on':''}"><input type="radio" name="theme" value="${k}" ${th===k?'checked':''}><span class="te">${e}</span><b>${t(l)}</b></label>`).join('')}</div>
+   <label>${t('thTo')}</label><input type="datetime-local" id="tTo" value="${tsToLocal(S.themeTo)}">
+   <label>${t('bnT')}</label>
+   <input id="bKu" dir="rtl" placeholder="کوردی" value="${esc((S.banner||{}).ku)}"><input id="bEn" dir="ltr" placeholder="English" value="${esc((S.banner||{}).en)}"><input id="bAr" dir="rtl" placeholder="العربية" value="${esc((S.banner||{}).ar)}">
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pmSave">${t('pmSave')}</button><button class="btn alt" id="pmOff">${t('pmOff')}</button></div><p id="pmMsg" style="color:#2a9d4b"></p></div>`};
 const pageHtml=()=>{switch(page){
   case'orders':return ordersPanel();
   case'add':return form(editing);
@@ -294,6 +318,7 @@ const pageHtml=()=>{switch(page){
   case'photos':return bulkPanel();
   case'coupons':return couponsPanel();
   case'users':return usersPanel();
+  case'promo':return promoPanel();
   case'settings':return setPanel()+songPanel()+catPanel()+(DB.live?optPanel():'');
   default:return''}};
 function panel(){
@@ -341,6 +366,13 @@ document.addEventListener('click',async e=>{
   else if(g('[data-pbtn]')){const vi=+g('[data-pbtn]').dataset.pbtn;try{const its=await navigator.clipboard.read(),fs=[];for(const it of its)for(const ty of it.types)if(ty.startsWith('image/')){const bl=await it.getType(ty);fs.push(new File([bl],'paste.'+ty.split('/')[1],{type:ty}))}
     if(fs.length)await addFiles(fs,vi);else alert(t('pasteNone'))}catch(err){alert(t('pasteFail'))}}
   else if(g('[data-nav=add]')){if(editing){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[]}if(page==='add'){e.preventDefault();panel()}}
+  else if(g('[data-dq]')){$('dPct').value=g('[data-dq]').dataset.dq;$('dPrev').innerHTML=discPreview()}
+  else if(g('#pmSave')||g('#pmOff')){const off=!!g('#pmOff'),ms=id=>$(id).value?new Date($(id).value).getTime():0,all=$('dAll').checked,sc=all?['all']:[...document.querySelectorAll('.dsc:checked')].map(x=>x.value);
+    const disc={on:off?false:$('dOn').checked||!!g('#pmSave'),pct:Math.max(1,Math.min(90,Math.round(+$('dPct').value||0))),scope:sc.length?sc:['all'],from:ms('dFrom'),to:ms('dTo'),label:$('dLabel').value.trim()};
+    const theme=(document.querySelector('[name=theme]:checked')||{}).value||'none',banner={ku:$('bKu').value.trim(),en:$('bEn').value.trim(),ar:$('bAr').value.trim()};
+    if(off){disc.on=false}
+    await DB.saveSettings({disc,theme:off?(S.theme||'none'):theme,themeTo:ms('tTo'),banner});S.disc=disc;if(!off){S.theme=theme}S.themeTo=ms('tTo');S.banner=banner;panel();const m=$('pmMsg');if(m)m.textContent=t('pmSaved')}
+  else if(g('[data-szaddb]')){const inp=g('[data-szaddb]').parentElement.querySelector('[data-szadd]'),v=(inp.value||'').trim();if(v&&$('sizes')){const cur=$('sizes').value.split(',').map(x=>x.trim()).filter(Boolean);if(!cur.includes(v)&&!document.querySelector('.sz[value="'+v+'"]'))cur.push(v);$('sizes').value=cur.join(', ');const pre=document.querySelector('.sz[value="'+v+'"]');if(pre)pre.checked=true;szSync()}}
   else if(g('#bulkSave')){await bulkSave()}
   else if(g('#optGo')){await optimizeAll()}
   else if(g('[data-uf]')){ufilter=g('[data-uf]').dataset.uf;usersRefresh()}
@@ -372,7 +404,8 @@ document.addEventListener('click',async e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s,ph})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click();alert(t('bkDone'))}
   }catch(err){alert(err.message)}
 });
-document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
+document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(e.target.classList.contains('dsc')){const r=document.querySelector('[name=dsc][value=only]');if(r)r.checked=true}
+  if(e.target.id==='dPct'||e.target.classList.contains('dsc')||e.target.name==='dsc'){const p=$('dPrev');if(p)p.innerHTML=discPreview()}if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
 /* drag a photo to a new place (inside the same list) */
 let dragPi=null,dragPv=null;
@@ -389,6 +422,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw')
 document.addEventListener('change',async e=>{
   try{
   if(e.target.classList&&e.target.classList.contains('sz'))szSync();
+  if(e.target.name==='theme')document.querySelectorAll('.tcard').forEach(c=>c.classList.toggle('on',c.querySelector('input').checked));
   if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
   if(e.target.dataset&&e.target.dataset.urole){const u=users.find(x=>x.id===e.target.dataset.urole),nr=e.target.value;
     if(!u)return;if(!confirm(t('cRole')+' «'+t('r_'+nr)+'»\n\n'+(u.name||'')+' '+(u.email||''))){e.target.value=u.role||'customer';return}
