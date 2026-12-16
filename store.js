@@ -19,7 +19,7 @@ const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
 let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
-const pct=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0;
+const pct=p=>{const eff=effectivePrice(p,S),cmp=comparePrice(p,S);return cmp>eff&&eff>0?Math.round((1-eff/cmp)*100):0};
 const isNew=p=>(p.ts||0)>1e12&&Date.now()-p.ts<14*864e5; // products added in the last 14 days
 const dots=(p)=>(p.colors||[]).map(c=>`<span class="dot" style="background:${cbg(c)}" title="${esc(cname(c))}"></span>`).join('');
 const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}">${p.img?'':'<span class="lg"></span>'}${pct(p)?`<em class="badge">-${pct(p)}%</em>`:''}${isNew(p)?`<em class="badge new">${t('new')}</em>`:''}${soldOut(p)?`<em class="soldtag">${t('soldOut')}</em>`:''}</div>`;
@@ -27,7 +27,7 @@ const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}
 /* stock: the number is typed in the admin page. Empty = not tracked (always available), 0 = out of stock. The customer only ever sees "out of stock". */
 const stockOf=p=>(p.qty===undefined||p.qty===null||p.qty==='')?Infinity:Math.max(0,+p.qty||0);
 const soldOut=p=>stockOf(p)<=0;
-const hasPrice=p=>+p.price>0;
+const hasPrice=p=>effectivePrice(p,S)>0;
 /* color variants: each color of a product has its own photos, code and (hidden) stock. Photos are loaded when the product is opened. */
 const PH={};
 async function loadPh(p){if(PH[p.id])return PH[p.id];let m={};try{m=await DB.photos(p.id)}catch(e){}PH[p.id]=m;return m}
@@ -53,10 +53,11 @@ const gk=p=>{const g=pgens(p);return g.length===1?g[0]:(g.length>1?'uni':'')};
 const pcats=p=>(p.cats&&p.cats.length?p.cats:[p.cat]).filter(Boolean);
 const prodLink=p=>location.href.split('#')[0].split('?')[0]+'?p='+encodeURIComponent(p.id);
 /* the WhatsApp message about one product: name, category, price, chosen size/color and a link that opens that exact product */
-function askMsg(p,x){const L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',hasPrice(p)?'💲 '+t('waPrice')+': '+fmt(p.price):''];
+function askMsg(p,x){const eff=effectivePrice(p,S),L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',eff>0?'💲 '+t('waPrice')+': '+fmt(eff):''];
   if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color){L.push('🎨 '+t('color')+': '+cname(x.color));const vv=vOf(p,x.color);if(vv&&vv.code)L.push('🏷 '+vv.code)}L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
 
 function render(){
+  applySaleTheme(S);
   $('fAddr').textContent=S.addr;$('fAddr2').textContent=S.addr+(S.phone?' · '+S.phone:'');$('fHours').textContent=S.hours;
   const wa='https://wa.me/'+S.wa;
   $('mapL').href=S.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.addr);
@@ -78,9 +79,9 @@ function render(){
   if(!isG)sb+=`<div class="subrow"><b>${t('genBy')}</b><div class="seg">${['all',...GENS].map(g=>`<button type="button" class="g-${g} ${g===gen?'on':''}" data-gen="${g}">${t(g)}<i>${g==='all'?base.length:base.filter(p=>pgens(p).includes(g)).length}</i></button>`).join('')}</div></div>`;
   if(tl)sb+=`<div class="subrow types"><b>${t('typeBy')}</b>${['all',...tl].map(k=>{const n=k==='all'?byGen.length:byGen.filter(p=>ptypes(p).includes(k)).length;return`<button type="button" class="chip ${k===sub?'on':''} ${n?'':'zero'}" data-sub="${k}">${t(k==='all'?'alltypes':k)}<i>${n}</i></button>`}).join('')}</div>`;
   $('subbar').innerHTML=sb;
-  const card=(p,tag=!isG)=>`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
-    <div class="info">${tag&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${hasPrice(p)?`<span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
-    <div class="dots">${dots(p)}</div>${p.ts?`<small class="ago">🕒 ${ago(p.ts)}</small>`:''}</div></button>`;
+  const card=(p,tag=!isG)=>{const eff=effectivePrice(p,S),cmp=comparePrice(p,S);return`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
+    <div class="info">${tag&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div>${esc(pname(p))}</div>${eff>0?`<span class="price">${fmt(eff)}</span>${cmp>eff?`<span class="old">${fmt(cmp)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}
+    <div class="dots">${dots(p)}</div>${p.ts?`<small class="ago">🕒 ${ago(p.ts)}</small>`:''}</div></button>`};
   /* men and women products are shown in separate, clearly labelled groups */
   const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&cat!=='all'&&gsel==='all'&&groups.length>=2;
   /* newest products right under the first screen */
@@ -103,6 +104,7 @@ function openP(id,keep){
   if(!keep)sel={size:'',color:'',qty:1,i:0};
   const firstLoad=!PH[cur.id],im=gimgs(cur,sel.color);if(sel.i>=im.length)sel.i=0;
   const ph0=PH[cur.id]||{},hasC=cur.colors&&cur.colors.length,hasS=cur.sizes&&cur.sizes.length;
+  const eff=effectivePrice(cur,S),cmp=comparePrice(cur,S);
   const colorBtn=c=>{const v=vOf(cur,c),th=v&&ph0[v.vid]&&ph0[v.vid][0],so=vqty(cur,c)<=0||(sel.size&&sqtyOf(cur,c,sel.size)<=0);
     return`<button class="cbtn ${c===sel.color?'on':''} ${so?'so':''}" data-color="${esc(c)}" ${so?'disabled':''} title="${esc(cname(c))}${so?' - '+t('soldOut'):''}" aria-label="${esc(cname(c))}">${th?`<span class="cimg" style="background-image:url(${th})"></span>`:`<span class="cdot" style="background:${cbg(c)}"></span>`}</button>`};
   const sizeBtn=z=>{const so=sizeSold(cur,sel.color,z);return`<button class="sbtn ${z===sel.size?'on':''} ${so?'so':''}" data-size="${esc(z)}" ${so?'disabled':''}>${esc(z)}</button>`};
@@ -115,10 +117,10 @@ function openP(id,keep){
    <div class="body">
     <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
     <h1 class="pname">${esc(pname(cur))}</h1>
-    <div class="pprice">${hasPrice(cur)?`<span class="price">${fmt(cur.price)}</span>${cur.old>cur.price?`<span class="old">${fmt(cur.old)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</div>
+    <div class="pprice">${eff>0?`<span class="price">${fmt(eff)}</span>${cmp>eff?`<span class="old">${fmt(cmp)}</span>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</div>
     ${hasC?`<div class="blk"><div class="bl"><b>${t('color')}</b><span>${sel.color?esc(cname(sel.color)):''}</span></div><div class="cbtns">${cur.colors.map(colorBtn).join('')}</div></div>`:''}
     ${hasS?`<div class="blk"><div class="bl"><b>${t('size')}</b></div><div class="sgrid">${cur.sizes.map(sizeBtn).join('')}</div></div>`:''}
-    <div class="buy">${soldOut(cur)||!hasPrice(cur)?`<p class="${soldOut(cur)?'soldmsg':'askmsg'}">${soldOut(cur)?t('soldMsg'):t('askPriceMsg')}</p>`:`<p id="warn" class="warn"></p><div class="buyrow"><div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div><button class="btn big" id="addBtn">${t('add')} · ${fmt(cur.price*sel.qty)}</button></div>`}
+    <div class="buy">${soldOut(cur)||!(eff>0)?`<p class="${soldOut(cur)?'soldmsg':'askmsg'}">${soldOut(cur)?t('soldMsg'):t('askPriceMsg')}</p>`:`<p id="warn" class="warn"></p><div class="buyrow"><div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div><button class="btn big" id="addBtn">${t('add')} · ${fmt(eff*sel.qty)}</button></div>`}
      <a class="btn alt wab" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(askMsg(cur,sel))}">💬 ${t('waAskBtn')}</a></div>
     ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<div class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</div>`:''}
     ${cur.ts?`<p class="added">🕒 ${t('addedAt')}: <b>${fdt(cur.ts)}</b> · ${ago(cur.ts)}</p>`:''}
@@ -137,10 +139,10 @@ document.addEventListener('touchend',e=>{if(!tch||!cur)return;const dx=e.changed
 window.addEventListener('popstate',()=>{if($('lb')&&!$('lb').hidden){$('lb').hidden=true;return}document.querySelectorAll('.modal,.drawer').forEach(x=>x.classList.remove('open'))});
 function drawCart(){
   let sum=0;
-  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=soldOut(p);if(!so)sum+=p.price*i.qty;
+  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=soldOut(p),pr=effectivePrice(p,S);if(!so)sum+=pr*i.qty;
     return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc([i.size,i.color?cname(i.color):''].filter(Boolean).join(' · '))}</small>
     ${so?`<div class="soldtxt">${t('soldOut')}</div>`:`<div class="qty sm"><button data-cq="${n}:-1">−</button><span>${i.qty}</span><button data-cq="${n}:1">+</button></div>`}</div>
-    <div>${so?'':fmt(p.price*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
+    <div>${so?'':fmt(pr*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
   const cs=myC.filter(c=>!c.used),pc=(cs.find(c=>c.id===selC)||{}).percent||0,disc=sum*pc/100;if(!pc)selC='';
   $('drawer').innerHTML=`<div class="row"><b>${t('cart')}</b><button class="x" data-close="1">×</button></div>
    ${rows||`<p class="msg">${t('empty')}</p>`}
@@ -159,7 +161,7 @@ async function place(){
   if(!U.emailVerified){w.innerHTML=`${t('verifyNeed')} <button class="pill" id="resendV">${t('resend')}</button>`;return}
   if(!phone){w.textContent=t('needPhone');return}
   let sum=0;
-  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return null;sum+=p.price*i.qty;return{id:p.id,n:p.n,size:i.size,color:i.color,code:i.code||'',qty:i.qty,price:p.price}}).filter(Boolean);
+  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return null;const pr=effectivePrice(p,S);sum+=pr*i.qty;return{id:p.id,n:p.n,size:i.size,color:i.color,code:i.code||'',qty:i.qty,price:pr}}).filter(Boolean);
   if(!items.length){w.textContent=t('soldOut');return}
   const c=myC.find(x=>x.id===selC&&!x.used),pc=c?c.percent:0;
   const o={userId:U.uid,name:U.displayName||'',email:U.email||'',phone,note:oNote,items,total:+(sum*(1-pc/100)).toFixed(2),coupon:c?c.id:'',percent:pc,status:'pending',ts:Date.now()};
@@ -196,8 +198,8 @@ const closeAll=()=>{if($('lb')&&!$('lb').hidden){$('lb').hidden=true;return}if($
 const saveCart=()=>{store.set('nfm2_cart',cart);render()};
 function send(){
   let sum=0;
-  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return'';sum+=p.price*i.qty;
-    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}${i.code?'| '+i.code+' ':''}| ×${i.qty} | ${fmt(p.price*i.qty)}\n  ${prodLink(p)}`});
+  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return'';const pr=effectivePrice(p,S);sum+=pr*i.qty;
+    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}${i.code?'| '+i.code+' ':''}| ×${i.qty} | ${fmt(pr*i.qty)}\n  ${prodLink(p)}`});
   const cp=selC;
   const msg=`${t('store')}\n${lines.filter(Boolean).join('\n')}\n${t('total')}: ${fmt(sum)}${cp?'\n'+t('yourC')+': '+cp:''}`;
   window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg),'_blank');
@@ -270,7 +272,7 @@ const t0=Date.now();let firstData=true;
 DB.watchProducts(L=>{P=L;loaded=true;render();
   if(firstData){firstData=false;const m=location.search.match(/[?&]p=([^&]+)/);
     if(m&&P.find(x=>x.id===decodeURIComponent(m[1]))){hideSplash();openP(decodeURIComponent(m[1]))}else setTimeout(hideSplash,Math.max(250,1400-(Date.now()-t0)))}});
-DB.settings().then(x=>{S=x;render();initMusic()}).catch(e=>{console.error(e);initMusic()});
+DB.settings().then(x=>{S=x;applySaleTheme(S);render();initMusic()}).catch(e=>{console.error(e);initMusic()});
 DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
   if(u){const pr=await DB.profile(u.uid).catch(()=>({}));if(pr.phone&&!store.get('nfm_phone',''))store.set('nfm_phone',pr.phone);if(pr.address&&!oNote)oNote=pr.address}
   render()});
