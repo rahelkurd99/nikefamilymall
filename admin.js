@@ -203,12 +203,13 @@ async function render(){
     [list,S]=await Promise.all([DB.products(),DB.settings()]);if(S.catDone)catDone=Object.assign({},catDone,S.catDone);
     if(DB.live){users=can('users')?await DB.users():[];coups=can('coupons')?await DB.coupons():[]}
   }catch(e){app.innerHTML='<div class="panel">'+esc(e.message)+'</div>';return}
+  applySaleTheme(S);
   panel();
 }
 function loginView(){
   app.innerHTML=`<div class="panel">${gUser?`<p style="color:#d62828">${t('noAccess')}</p>`:''}
    ${DB.live?`<label>${t('email')}</label><input id="em" type="email" dir="ltr" autocomplete="username">`:`<p>${t('demo')}</p>`}
-   <label>${t('pass')}</label><input type="password" id="pw" autocomplete="current-password"><p id="err" style="color:#d62828"></p>
+   <label>${t('pass')}</label><input id="pw" type="password" autocomplete="current-password"><p id="err" style="color:#d62828"></p>
    <button class="btn" id="go">${t('login')}</button>${DB.live?`<button class="btn alt" id="gAdm" type="button">${t('google')}</button>`:''}${gUser?`<button class="btn alt" id="out">${t('logout')}</button>`:''}</div>`;
 }
 const ordersHtml=()=>orders.length?orders.map(o=>`<div class="ord ${o.status==='pending'?'fresh':''}">
@@ -272,6 +273,21 @@ const listPanel=()=>`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list
    <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut'],['noimg','noImg']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
    <div id="plist">${listRows()}</div></div>`;
+const saleAdminPanel=()=>`<div class="panel ${isSaleActive(S)?'salep on':''}"><h2>🏷 ${t('globalSale')}</h2>
+  <label>${t('salePctL')}</label><input id="salePct" type="number" min="0" max="95" step="1" value="${esc(S.salePct||0)}">
+  <label>${t('saleUntilL')}</label><input id="saleUntil" type="datetime-local" dir="ltr" value="${esc(S.saleUntil||'')}">
+  <label>${t('saleThemeL')}</label>
+  <select id="saleTheme">
+    <option value="" ${!S.saleTheme?'selected':''}>${t('themeNone')}</option>
+    <option value="xmas" ${S.saleTheme==='xmas'?'selected':''}>${t('themeXmas')}</option>
+    <option value="bf" ${S.saleTheme==='bf'?'selected':''}>${t('themeBf')}</option>
+    <option value="ny" ${S.saleTheme==='ny'?'selected':''}>${t('themeNy')}</option>
+  </select>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="saveSaleBtn" type="button">${t('saveSale')}</button>
+    <button class="btn alt" id="clearSaleBtn" type="button">${t('clearSale')}</button>
+  </div>
+  <p id="saleMsg" style="color:#2a9d4b"></p></div>`;
 const songPanel=()=>`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
    <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`;
 const setPanel=()=>{const L=DB.live;return `<div class="panel"><h2>${t('set')}</h2>
@@ -294,7 +310,7 @@ const pageHtml=()=>{switch(page){
   case'photos':return bulkPanel();
   case'coupons':return couponsPanel();
   case'users':return usersPanel();
-  case'settings':return setPanel()+songPanel()+catPanel()+(DB.live?optPanel():'');
+  case'settings':return setPanel()+saleAdminPanel()+songPanel()+catPanel()+(DB.live?optPanel():'');
   default:return''}};
 function panel(){
   routeNow();const L=DB.live;
@@ -365,6 +381,10 @@ document.addEventListener('click',async e=>{
   else if(g('[data-cused]')){const c=coups.find(x=>x.id===g('[data-cused]').dataset.cused);await DB.setCoupon(c.id,{used:!c.used});await render()}
   else if(g('[data-cdel]')){if(confirm(t('sure'))){await DB.delCoupon(g('[data-cdel]').dataset.cdel);await render()}}
   else if(g('[data-catrm]')){S.catImg={...(S.catImg||{}),[g('[data-catrm]').dataset.catrm]:''};await DB.saveSettings({catImg:S.catImg});panel()}
+  else if(g('#saveSaleBtn')){const patch={salePct:Math.max(0,Math.min(95,+v('salePct')||0)),saleUntil:($('saleUntil')||{}).value||'',saleTheme:($('saleTheme')||{}).value||''};
+    await DB.saveSettings(patch);Object.assign(S,patch);applySaleTheme(S);$('saleMsg').textContent=t('saved')}
+  else if(g('#clearSaleBtn')){const patch={salePct:0,saleUntil:'',saleTheme:''};
+    await DB.saveSettings(patch);Object.assign(S,patch);applySaleTheme(S);panel()}
   else if(g('#saveSong')){await DB.saveSettings({yt:v('yt')});$('songMsg').textContent=t('saved')}
   else if(g('#saveSet')){const s={wa:v('wa'),phone:v('ph'),ig:v('ig'),fb:v('fb'),map:v('mp'),addr:v('addr'),hours:v('hrs')};
     if(!DB.live&&$('np')&&v('np'))s.pass=v('np');await DB.saveSettings(s);$('setMsg').textContent=t('saved')}
