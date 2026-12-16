@@ -309,3 +309,14 @@ document.addEventListener('change',async e=>{
   if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
   if(e.target.dataset&&e.target.dataset.cat&&e.target.files[0]){S.catImg={...(S.catImg||{}),[e.target.dataset.cat]:await readImg(e.target.files[0],e.target.dataset.cat==='hero'?1000:520)};await DB.saveSettings({catImg:S.catImg});panel();$('catMsg').textContent=t('saved')}
   if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';$('imgInfo').textContent=t('imgWork');for(const f of fs)imgs.push(await readImg(f));await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}
+  if(e.target.id==='imp'&&e.target.files[0]){const d=JSON.parse(await e.target.files[0].text());for(const p of d.p)await DB.saveProduct(p);if(d.s)await DB.saveSettings(d.s);render()}
+  }catch(err){alert(err.message)}
+});
+window.addEventListener('hashchange',()=>{if(ok){panel();window.scrollTo(0,0)}});
+applyLang();
+DB.onAdmin((isAdm,u)=>{
+  ok=isAdm;gUser=u;
+  if(isAdm&&DB.live&&!unsub)unsub=DB.watchOrders(os=>{orders=os;const el=$('orders');if(el)el.innerHTML=ordersHtml();ordersCount()});
+  if(!isAdm&&unsub){unsub();unsub=null;orders=[]}
+  render();
+});
