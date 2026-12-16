@@ -134,6 +134,7 @@ const DB={
   if(LIVE){const s=await fdb.collection('products').doc(id).collection('photos').get(),r={imgs:[],cvim:{}};s.docs.forEach(d=>{const x=d.data();if(d.id==='main')r.imgs=x.imgs||[];else r.cvim[d.id.slice(2)]=x.im||[]});return r}
   const p=(await this.products()).find(x=>x.id===id)||{},r={imgs:p.imgs||(p.img?[p.img]:[]),cvim:{}};for(const k in(p.cv||{}))r.cvim[k]=p.cv[k].im||[];return r},
  async photoDoc(id,key){if(!LIVE)return null;const d=await fdb.collection('products').doc(id).collection('photos').doc(key).get();return d.exists?d.data():null},
+ async setThumbs(id,img,cv){if(LIVE)await fdb.collection('products').doc(id).update({img,cv})},
  async delProduct(id){if(LIVE){const ref=fdb.collection('products').doc(id),o=await ref.collection('photos').get(),b=fdb.batch();o.docs.forEach(d=>b.delete(d.ref));b.delete(ref);await b.commit();return}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
  async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s}},
  async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
