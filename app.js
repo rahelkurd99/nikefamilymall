@@ -126,7 +126,7 @@ function fillLogos(){document.querySelectorAll('.lg').forEach(e=>{if(!e.firstChi
 const CFG=window.FIREBASE_CONFIG||{},LIVE=!!(CFG.apiKey&&window.firebase);
 let fdb=null,fau=null;
 if(LIVE){firebase.initializeApp(CFG);fdb=firebase.firestore();try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}if(firebase.auth)fau=firebase.auth()}
-const DEF={wa:'9647500000000',addr:'Erbil, Iraq',hours:'10:00 - 22:00',phone:'',ig:'',fb:'',map:'',yt:'',pass:'1234',catImg:{}};
+const DEF={wa:'9647500000000',addr:'Erbil, Iraq',hours:'10:00 - 22:00',phone:'',ig:'',fb:'',map:'',yt:'',pass:'1234',catImg:{},salePct:0,saleUntil:'',saleTheme:''};
 /* default photos (folder img/). Photos uploaded from the admin page replace these. */
 const DEFIMG={hero:'img/hero.jpg',p1:'img/p1.jpg',p2:'img/p2.jpg',men:'img/men.jpg',women:'img/women.jpg',kids:'img/kids.jpg',shoes:'img/shoes.jpg',acc:'img/acc.jpg'};
 const SEED=[
@@ -218,3 +218,61 @@ function applyLang(){
 }
 function setLang(l){lang=l;store.set('nfm_lang',l);applyLang();if(window.render)render();}
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
+
+/* ----- global sale & seasonal theme helpers ----- */
+Object.assign(T.ku,{
+  globalSale:'داشکاندنی گشتی',salePctL:'ڕێژەی داشکاندن (%)',saleUntilL:'بەرواری کۆتایی (ئارەزووییە)',
+  saleThemeL:'تێمی وەرزی / بۆنە',themeNone:'بێ تێم (ئاسایی)',themeXmas:'کریسمس',themeBf:'بلاک فرایدەی',themeNy:'سەری ساڵ',
+  saveSale:'پاشەکەوتکردنی داشکاندن و تێم',clearSale:'ڕاگرتنی داشکاندن'
+});
+Object.assign(T.en,{
+  globalSale:'Store-wide sale',salePctL:'Discount (%)',saleUntilL:'End date (optional)',
+  saleThemeL:'Seasonal theme',themeNone:'Default (no theme)',themeXmas:'Christmas',themeBf:'Black Friday',themeNy:'New Year',
+  saveSale:'Save sale & theme',clearSale:'Stop sale'
+});
+Object.assign(T.ar,{
+  globalSale:'تخفيض شامل',salePctL:'نسبة الخصم (%)',saleUntilL:'تاريخ الانتهاء (اختياري)',
+  saleThemeL:'الثيم الموسمي',themeNone:'افتراضي (بدون ثيم)',themeXmas:'الكريسماس',themeBf:'الجمعة السوداء',themeNy:'رأس السنة',
+  saveSale:'حفظ التخفيض والثيم',clearSale:'إيقاف التخفيض'
+});
+
+function isSaleActive(cfg=S){
+  const p=+(cfg&&cfg.salePct)||0;
+  if(p<=0||p>95)return false;
+  if(cfg.saleUntil){
+    const end=new Date(cfg.saleUntil).getTime();
+    if(!Number.isNaN(end)&&Date.now()>end)return false;
+  }
+  return true;
+}
+function effectivePrice(p,cfg=S){
+  const base=+p.price||0;
+  if(!base)return 0;
+  if(isSaleActive(cfg)){
+    const sp=+cfg.salePct||0;
+    const gPrice=+(base*(1-sp/100)).toFixed(2);
+    return (p.old>base&&p.old<gPrice)?p.old:gPrice;
+  }
+  return base;
+}
+function comparePrice(p,cfg=S){
+  const eff=effectivePrice(p,cfg);
+  if(p.old>eff)return +p.old;
+  if(isSaleActive(cfg)&&(+p.price||0)>eff)return +p.price;
+  return 0;
+}
+function applySaleTheme(cfg=S){
+  const th=(cfg&&cfg.saleTheme)||'';
+  if(th)document.body.setAttribute('data-theme',th);
+  else document.body.removeAttribute('data-theme');
+  let fx=document.getElementById('fx');
+  if(!th){if(fx)fx.remove();return}
+  if(!fx){fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx)}
+  const sym=th==='xmas'?'❄':(th==='bf'?'%':'✦');
+  if(!fx.childElementCount){
+    fx.innerHTML=Array.from({length:18},(_,i)=>{
+      const left=((i*5.7)%96)+1,dur=(7+(i%6)*2.2).toFixed(1),dl=(-(i%7)*1.4).toFixed(1),sz=(0.9+(i%4)*0.35).toFixed(2);
+      return`<span style="left:${left}%;animation-duration:${dur}s;animation-delay:${dl}s;font-size:${sz}rem">${sym}</span>`;
+    }).join('');
+  }
+}
