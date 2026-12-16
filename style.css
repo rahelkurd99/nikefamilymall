@@ -683,3 +683,21 @@ html[data-theme=bf] .chip.on{background:#000;color:#ffd60a;border-color:#000}
 .tcard.on{border-color:var(--accent);box-shadow:0 0 0 4px #ff4d0022}
 .tcard.th-xmas{background:linear-gradient(135deg,#fff,#ffeaea 50%,#e6f6ec)}
 .tcard.th-bf{background:linear-gradient(135deg,#fff,#222 160%)}
+
+/* ===== v25: تێمی کریسمس و سەری ساڵ - بەفر، داری کریسمس، بەفر لەسەر هەموو شتێک ===== */
+html[data-theme=xmas]{--bg:#eaf3fd;--tree:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 132'%3E%3Crect x='44' y='112' width='12' height='18' fill='%236b4423'/%3E%3Cpath d='M50 10 28 48h44z' fill='%231b8a4f'/%3E%3Cpath d='M50 30 20 78h60z' fill='%23167a44'/%3E%3Cpath d='M50 56 10 114h80z' fill='%230f6a39'/%3E%3Cpath d='M50 10 39 28l7-3 4 5 5-5 6 3z' fill='%23fff'/%3E%3Cpath d='M50 30 36 52l8-4 6 6 6-6 8 4z' fill='%23fff'/%3E%3Cpath d='M50 56 30 90l10-6 10 8 10-8 10 6z' fill='%23fff'/%3E%3Cpolygon points='50,0 53,7 61,7 55,12 57,19 50,15 43,19 45,12 39,7 47,7' fill='%23ffd60a'/%3E%3Ccircle cx='38' cy='62' r='3.5' fill='%23e63946'/%3E%3Ccircle cx='62' cy='74' r='3.5' fill='%234cc9f0'/%3E%3Ccircle cx='47' cy='44' r='3' fill='%23ffd60a'/%3E%3Ccircle cx='57' cy='94' r='3.5' fill='%23e63946'/%3E%3Ccircle cx='34' cy='100' r='3.5' fill='%23ffd60a'/%3E%3Ccircle cx='68' cy='102' r='3.5' fill='%234cc9f0'/%3E%3C/svg%3E")}
+html[data-theme=xmas] body{background:linear-gradient(180deg,#dcecfb 0,#eef6ff 30%,#fbfdff 100%) fixed}
+/* snow lying on top of every product card */
+html[data-theme=xmas] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:15px;z-index:4;pointer-events:none;filter:drop-shadow(0 1.5px 0 #9cc2ec);background:radial-gradient(circle at 11px 0,#fff 10px,transparent 11px) 0 0/22px 15px repeat-x,radial-gradient(circle at 5px 0,#e9f3ff 6px,transparent 7px) 0 0/22px 10px repeat-x}
+html[data-theme=xmas] .card{position:relative;box-shadow:0 6px 18px #4a7fb533}
+/* hero: two decorated trees */
+html[data-theme=xmas] .hero-card::before,html[data-theme=xmas] .hero-card::after{content:"";position:absolute;bottom:0;width:92px;height:122px;background:var(--tree) no-repeat bottom/contain;pointer-events:none;z-index:3}
+html[data-theme=xmas] .hero-card::before{left:6px}
+html[data-theme=xmas] .hero-card::after{right:6px;transform:scaleX(-1)}
+/* snowy ground with a row of trees above the footer */
+html[data-theme=xmas] footer{position:relative;margin-top:70px;padding-top:44px}
+html[data-theme=xmas] footer::before{content:"";position:absolute;left:0;right:0;top:-22px;height:26px;pointer-events:none;background:radial-gradient(circle at 20px 22px,#fff 20px,transparent 21px) 0 0/40px 26px repeat-x}
+html[data-theme=xmas] footer::after{content:"";position:absolute;left:0;right:0;top:-92px;height:74px;pointer-events:none;background:var(--tree) space no-repeat bottom/auto 74px}
+html[data-theme=xmas] .sec>h2::before,html[data-theme=xmas] .shophead h2::before{content:"🎄 "}
+html[data-theme=xmas] .hero-text h1{text-shadow:0 2px 14px #0008}
+@media(max-width:640px){html[data-theme=xmas] .hero-card::before,html[data-theme=xmas] .hero-card::after{width:62px;height:82px}html[data-theme=xmas] footer::after{height:54px;top:-72px;background-size:auto 54px}}
