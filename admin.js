@@ -1,3 +1,5 @@
+Object.assign(T.ku,{rpGo:'چاککردنی وێنەکان',rpEmpty:'بێ وێنە',rpHint:'هەموو بەرهەمەکان دەپشکنێت و وێنە بچووکی کارتەکان دروست دەکاتەوە.'});Object.assign(T.en,{rpGo:'Repair photos',rpEmpty:'No photos',rpHint:'Checks every product and rebuilds the small card photos.'});Object.assign(T.ar,{rpGo:'إصلاح الصور',rpEmpty:'بدون صور',rpHint:'يفحص كل المنتجات ويعيد إنشاء الصور الصغيرة للبطاقات.'});
+Object.assign(T.ku,{noPhotoWarn:'ئەم بەرهەمە هەموو وێنەکانی دەسڕدرێنەوە! دڵنیایت؟'});Object.assign(T.en,{noPhotoWarn:'All photos of this product will be deleted! Are you sure?'});Object.assign(T.ar,{noPhotoWarn:'ستُحذف جميع صور هذا المنتج! هل أنت متأكد؟'});
 Object.assign(T.ku,{mSingle:'یەک دانە / بێ قیاس',mSingleD:'تەنها ژمارەی ماوە دیاری دەکەیت (بۆ نموونە ١ دانە)',mSizes:'چەند قیاس',mSizesD:'یەک ڕەنگ، چەند قیاس',mColors:'چەند ڕەنگ',mColorsD:'هەر ڕەنگێک وێنە و قیاس و کۆدی خۆی هەیە',stepName:'ناو و جۆر',stepPrice:'نرخ',stepVar:'شێوازی بەرهەمەکە، وێنە، قیاس و کۆد',moreL:'زیاتر (ئارەزووییە)',needColor:'لانی کەم یەک ڕەنگ هەڵبژێرە، یان شێوازی «چەند قیاس / یەک دانە» هەڵبژێرە.',noColorsYet:'سەرەتا ڕەنگێک هەڵبژێرە ↑',pickColors:'هەڵبژاردنی ڕەنگ',rmColor:'سڕینەوەی ئەم ڕەنگە',qtyOne:'ژمارەی ماوە',genPhotos:'وێنەکانی بەرهەم',codeP:'کۆدی بەرهەم'});
 Object.assign(T.en,{mSingle:'Single item / no sizes',mSingleD:'Only set how many are left (e.g. 1 piece)',mSizes:'Several sizes',mSizesD:'One color, several sizes',mColors:'Several colors',mColorsD:'Each color has its own photos, sizes and code',stepName:'Name & category',stepPrice:'Price',stepVar:'Product type, photos, sizes and code',moreL:'More (optional)',needColor:'Pick at least one color, or choose "Several sizes / Single item".',noColorsYet:'Pick a color first ↑',pickColors:'Pick colors',rmColor:'Remove this color',qtyOne:'Quantity left',genPhotos:'Product photos',codeP:'Product code'});
 Object.assign(T.ar,{mSingle:'قطعة واحدة / بدون مقاسات',mSingleD:'حدد فقط الكمية المتبقية (مثلاً 1)',mSizes:'عدة مقاسات',mSizesD:'لون واحد، عدة مقاسات',mColors:'عدة ألوان',mColorsD:'لكل لون صوره ومقاساته ورمزه',stepName:'الاسم والفئة',stepPrice:'السعر',stepVar:'نوع المنتج والصور والمقاسات والرمز',moreL:'المزيد (اختياري)',needColor:'اختر لوناً واحداً على الأقل أو اختر «عدة مقاسات / قطعة واحدة».',noColorsYet:'اختر لوناً أولاً ↑',pickColors:'اختيار الألوان',rmColor:'حذف هذا اللون',qtyOne:'الكمية المتبقية',genPhotos:'صور المنتج',codeP:'رمز المنتج'});
@@ -44,12 +46,13 @@ const szSort=a=>[...new Set(a)].sort((x,y)=>{const i=SZ.clothes.indexOf(x),j=SZ.
 const cardOf=k=>cvs[k]||(cvs[k]={sz:pmode==='single'?[]:defSz.slice(),st:{},im:[],code:qcode&&!Object.values(cvs).some(x=>x.code)?qcode:''});
 const vrow=(k,o)=>(o.sz.length?o.sz:['']).map(z=>{const x=o.st[sk(z)];return`<div class="vs"><span class="${x!==undefined&&x!==''&&x!==null&&+x<=0?'cross':''}">${esc(z||t('stock'))}</span><input type="number" min="0" step="1" placeholder="∞" data-vst="${esc(k)}|${esc(sk(z))}" value="${x!=null?x:''}">${z?`<button type="button" class="x" data-rmsz="${esc(k)}|${esc(z)}" aria-label="remove">×</button>`:''}</div>`}).join('');
 const szSync=k=>{const o=cvs[k],card=document.querySelector('.vcard[data-k="'+k+'"]');if(!card)return;o.sz=szSort(o.sz);card.querySelector('.vrow').innerHTML=vrow(k,o);card.querySelectorAll('.szt').forEach(b=>b.classList.toggle('on',o.sz.includes(b.dataset.tsz.split('|').slice(1).join('|'))))};
-const varUI=()=>{const L=pmode==='colors'?pcols:[''];if(!L.length)return`<p class="msg">${t('noColorsYet')}</p>`;
- return L.map((c,ci)=>{const k=ck(c),o=cardOf(k),ims=o.im||[],sz=pmode!=='single';
+const gp=()=>`<div class="gphotos"><b>${t('genPhotos')}</b><small>${t('imgNote')}</small><input type="file" id="file" accept="image/*" multiple><div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small></div>`;
+const varUI=()=>{const L=pmode==='colors'?pcols:[''],G=pmode==='colors'?gp():'';if(!L.length)return G+`<p class="msg">${t('noColorsYet')}</p>`;
+ return G+L.map((c,ci)=>{const k=ck(c),o=cardOf(k),ims=o.im||[],sz=pmode!=='single';
   return`<div class="vcard" data-k="${esc(k)}"><div class="vh">${c?`<span class="dot" style="background:${cbg(c)};width:26px;height:26px"></span><b>${esc(cname(c))}</b>`:''}
    <label class="vcode"><small>${t(c?'codeC':'codeP')}</small><input dir="ltr" data-ccode="${esc(k)}" placeholder="NKDH3158-101" value="${esc(o.code||'')}"></label>${c?`<button type="button" class="pill dng" data-cdel="${ci}">🗑 ${t('rmColor')}</button>`:''}</div>
   ${c?`<div class="vimgs">${ims.map((s,i)=>`<div class="pv"><div class="thumb big" style="background-image:url(${s})"></div><button type="button" class="x" data-rmcimg="${esc(k)}|${i}" aria-label="remove">×</button></div>`).join('')}<label class="addimg">＋ ${t('img')}<input type="file" accept="image/*" multiple data-cimg="${esc(k)}" hidden></label></div>`
-   :`<div class="gphotos"><b>${t('genPhotos')}</b><small>${t('imgNote')}</small><input type="file" id="file" accept="image/*" multiple><div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small></div>`}
+   :gp()}
   <div class="vst"><b>${sz?t('stockPer'):t('qtyOne')}</b><div class="vrow">${vrow(k,o)}</div></div>
   ${sz?`<details class="szpick"><summary>＋ ${t('addSizes')}</summary>${Object.keys(SZ).map(g=>`<div class="szg"><b>${t('g_'+g)}</b><div>${SZ[g].map(z=>`<button type="button" class="szt ${o.sz.includes(z)?'on':''}" data-tsz="${esc(k)}|${esc(z)}">${z}</button>`).join('')}</div></div>`).join('')}
    <div class="row2"><input dir="ltr" placeholder="One Size, 46, 47" data-csz="${esc(k)}"><button type="button" class="pill" data-addsz="${esc(k)}">${t('addB')}</button></div></details>`:''}
@@ -186,10 +189,19 @@ const rolesRows=()=>{const q=rq.trim().toLowerCase();return users.filter(u=>!q||
   <div><select data-role="${esc(u.id)}">${['customer','staff','admin'].map(r=>`<option value="${r}" ${(u.role||'customer')===r?'selected':''}>${t('role'+r[0].toUpperCase()+r.slice(1))}</option>`).join('')}</select>
   <button class="pill" data-blk="${esc(u.id)}">${u.status==='blocked'?t('unblock'):t('block')}</button></div></div>`).join('')||'<p class="msg">—</p>'};
 const rolesPanel=()=>`<div class="panel"><h2>👥 ${t('rolesT')}</h2><small>${t('roleHint')}</small><input id="rs" type="search" placeholder="${t('searchU')}" value="${esc(rq)}" autocomplete="off"><div id="rlist">${rolesRows()}</div></div>`;
+async function repairAll(){const el=$('rpMsg');let ok=0;const empty=[];
+ const one=async p=>{const ph=await DB.photos(p.id).catch(()=>({imgs:[],cvim:{}})),imgs=ph.imgs.length?ph.imgs:(p.imgs||[]),cvim={...ph.cvim};
+  for(const k in(p.cv||{}))if(!(cvim[k]&&cvim[k].length)&&p.cv[k].im&&p.cv[k].im.length)cvim[k]=p.cv[k].im;
+  const first=imgs[0]||Object.values(cvim).flat()[0];if(!first){empty.push(p.n.ku||p.n.en||p.id);return}
+  const cv={...(p.cv||{})};for(const k in cv)cv[k]={...cv[k],th:cvim[k]&&cvim[k][0]?await shrink(cvim[k][0],400,.75):(cv[k].th||'')};
+  await DB.setThumbs(p.id,await shrink(first,400,.75),cv);ok++};
+ for(let a=0;a<list.length;a+=5){await Promise.all(list.slice(a,a+5).map(p=>one(p).catch(e=>console.error(e))));el.textContent='… '+Math.min(a+5,list.length)+' / '+list.length}
+ el.innerHTML='✓ '+ok+(empty.length?' · ⚠ '+t('rpEmpty')+': '+empty.length+'<br><small>'+empty.slice(0,40).map(esc).join('، ')+'</small>':'');await render()}
 async function optimizeAll(){const el=$('optMsg');let n=0;for(const p of list){const inl=(p.imgs&&p.imgs.length)||Object.values(p.cv||{}).some(x=>x.im&&x.im.length);if(!inl)continue;el.textContent='… '+(++n);const ph={imgs:p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]),cvim:{}};for(const k in(p.cv||{}))ph.cvim[k]=p.cv[k].im||[];await DB.saveProduct({...p},ph)}el.textContent='✓ '+n;await render()}
 const settingsPanel=()=>`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
    <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>
-  ${DB.live&&window.ROLE!=='staff'?`<div class="panel"><h2>⚡ ${t('optT')}</h2><small>${t('optHint')}</small><button class="btn" id="optGo">${t('optGo')}</button><p id="optMsg" style="color:#2a9d4b"></p></div>`:''}
+  ${DB.live&&window.ROLE!=='staff'?`<div class="panel"><h2>⚡ ${t('optT')}</h2><small>${t('optHint')}</small><button class="btn" id="optGo">${t('optGo')}</button><p id="optMsg" style="color:#2a9d4b"></p>
+   <small>${t('rpHint')}</small><button class="btn alt" id="rpGo">🔧 ${t('rpGo')}</button><p id="rpMsg" style="color:#2a9d4b"></p></div>`:''}
   <div class="panel"><h2>${t('set')}</h2>
    <label>${t('wa')}</label><input id="wa" dir="ltr" value="${esc(S.wa)}">
    <label>${t('phone')}</label><input id="ph" dir="ltr" value="${esc(S.phone)}">
@@ -227,8 +239,9 @@ document.addEventListener('click',async e=>{
     if(groups().some(a=>sum(a)>950000)){$('err').textContent=t('imgBig');return}
     const nm=v('nku')||v('nen')||v('nar'),cv={},cvim={};
     for(const c of(colors.length?colors:[''])){const k=ck(c),o=cardOf(k),st={};(o.sz.length?o.sz:['']).forEach(z=>{const x=o.st[sk(z)];if(x!==undefined&&x!==null&&x!==''&&!isNaN(+x))st[sk(z)]=Math.max(0,Math.floor(+x))});cv[k]={sz:o.sz.slice(),st,code:(o.code||'').trim()};cvim[k]=c?(o.im||[]):[]}
+    const np=imgs.length+Object.values(cvim).reduce((n,a)=>n+a.length,0);if(editing&&(editing.img||(editing.imgs||[]).length)&&!np&&!confirm(t('noPhotoWarn')))return;
     const sizes=szSort(Object.values(cv).flatMap(x=>x.sz)),btn=$('save');btn.disabled=true;btn.textContent='…';
-    try{await DB.saveProduct({id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code:'',src:qsrc||(editing&&editing.src)||'',qty:null,mode:pmode,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old:+v('old')||0,sizes,colors,cv},{imgs:pmode==='colors'?[]:imgs,cvim});
+    try{await DB.saveProduct({id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code:'',src:qsrc||(editing&&editing.src)||'',qty:null,mode:pmode,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old:+v('old')||0,sizes,colors,cv},{imgs,cvim});
       if(qsrc&&window.ROLE!=='staff'&&S.catMark&&S.catMark[qsrc]!=null){delete S.catMark[qsrc];await DB.saveSettings({catMark:S.catMark})}}
     catch(err){btn.disabled=false;btn.textContent=t('save');throw err}
     editing=null;imgs=[];pcols=[];cvs={};qsrc='';defSz=[];qcode='';pmode='colors';location.hash='products';await render();window.scrollTo(0,0);
@@ -244,6 +257,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-odel]')){if(confirm(t('sure')))await DB.delOrder(g('[data-odel]').dataset.odel)}
   else if(g('[data-oclr]')){if(confirm(t('ordSure'))){const m=g('[data-oclr]').dataset.oclr;await DB.clearOrders(orders.filter(o=>m==='all'||o.status==='completed'||o.status==='cancelled').map(o=>o.id))}}
   else if(g('[data-blk]')){const u=users.find(x=>x.id===g('[data-blk]').dataset.blk);await DB.setBlock(u.id,u.status!=='blocked');u.status=u.status==='blocked'?'active':'blocked';$('rlist').innerHTML=rolesRows()}
+  else if(g('#rpGo')){g('#rpGo').disabled=true;await repairAll()}
   else if(g('#optGo')){g('#optGo').disabled=true;await optimizeAll()}
   else if(g('#saleToggle')){await saveSale(!(S.sale&&S.sale.on))}
   else if(g('#saleSave')){await saveSale(true)}
@@ -295,14 +309,3 @@ document.addEventListener('change',async e=>{
   if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
   if(e.target.dataset&&e.target.dataset.cat&&e.target.files[0]){S.catImg={...(S.catImg||{}),[e.target.dataset.cat]:await readImg(e.target.files[0],e.target.dataset.cat==='hero'?1000:520)};await DB.saveSettings({catImg:S.catImg});panel();$('catMsg').textContent=t('saved')}
   if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';$('imgInfo').textContent=t('imgWork');for(const f of fs)imgs.push(await readImg(f));await fitImgs();$('prev').innerHTML=prevHtml();imgInfo()}
-  if(e.target.id==='imp'&&e.target.files[0]){const d=JSON.parse(await e.target.files[0].text());for(const p of d.p)await DB.saveProduct(p);if(d.s)await DB.saveSettings(d.s);render()}
-  }catch(err){alert(err.message)}
-});
-window.addEventListener('hashchange',()=>{if(ok){panel();window.scrollTo(0,0)}});
-applyLang();
-DB.onAdmin((isAdm,u)=>{
-  ok=isAdm;gUser=u;
-  if(isAdm&&DB.live&&!unsub)unsub=DB.watchOrders(os=>{orders=os;const el=$('orders');if(el)el.innerHTML=ordersHtml();ordersCount()});
-  if(!isAdm&&unsub){unsub();unsub=null;orders=[]}
-  render();
-});
