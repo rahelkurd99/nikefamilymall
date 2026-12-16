@@ -57,8 +57,8 @@ const themeNow=()=>{const th=(S&&S.theme)||'none';return S&&S.themeTo&&Date.now(
 let snowOn=false,snowRaf=0;
 function snow(on){const cv=$('snow');if(!cv)return;if(!on){snowOn=false;cancelAnimationFrame(snowRaf);cv.hidden=true;return}if(snowOn)return;snowOn=true;cv.hidden=false;
   const x=cv.getContext('2d'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,F=[];
-  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.round(Math.min(90,W/16));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.1,d:Math.random()*6.28}))};size();addEventListener('resize',size);
-  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,160,220,.6)';x.shadowBlur=4;for(const f of F){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.6;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
+  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.round(Math.min(170,W/8));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.4,v:.4+Math.random()*1.3,d:Math.random()*6.28}))};size();addEventListener('resize',size);
+  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,160,220,.6)';x.shadowBlur=4;for(const f of F){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.6;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.r>3.2){x.font=(f.r*5)+'px sans-serif';x.fillText('❄',f.x,f.y)}else{x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}};
   const loop=()=>{if(!snowOn)return;if(!document.hidden)draw();snowRaf=requestAnimationFrame(loop)};if(still){draw()}else loop()}
 function setBanner(){const a=document.querySelector('.announce');if(!a)return;const d=discOn(),th=themeNow();let txt='';
   if(th==='xmas')txt=t('annXmas');else if(th==='bf')txt=t('annBf');
