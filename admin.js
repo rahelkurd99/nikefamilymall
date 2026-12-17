@@ -40,8 +40,20 @@ Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navP
 Object.assign(T.ku,{navPromo:'داشکاندن و تێم',szAddPh:'قیاسی نوێ، وەک 46',szAddB:'+ قیاس',pmT:'داشکاندن بۆ هەموو بەرهەمەکان',pmOn:'چالاک',pmPct:'ڕێژەی داشکاندن (٪)',pmScope:'لەسەر کام بەرهەمەکان؟',pmAll:'هەموو بەرهەمەکان',pmOnly:'تەنها ئەمانە:',pmFrom:'دەستپێکردن (ئارەزووییە)',pmTo:'کۆتایی (ئارەزووییە، دواتر خۆی ناچالاک دەبێت)',pmLabel:'ناوی ئۆفەر (ئارەزووییە، وەک Winter Sale)',pmPrev:'پێشبینین',pmSave:'پاشەکەوتکردن و چالاککردن',pmOff:'داشکاندن ناچالاک بکە',pmStatusOn:'✓ ئێستا چالاکە',pmStatusOff:'ناچالاکە',pmHint:'نرخی بەرهەمەکان خۆیان ناگۆڕدرێن؛ داشکاندنەکە لەسەر وێبسایت دادەنرێت و بە یەک کلیک لادەبرێت. نرخی کۆن لەگەڵ خەتێک دەردەکەوێت.',thT:'تێمی وێبسایت',thNone:'بێ تێم',thXmas:'کریسمس و سەری ساڵ (بەفر ❄)',thBf:'بلاک فرایدەی',thTo:'کۆتایی تێم (ئارەزووییە، خۆکارانە دەوەستێت)',bnT:'نووسینی بانەری سەرەوە (ئارەزووییە)',pmSaved:'✓ پاشەکەوت کرا'});
 Object.assign(T.en,{navPromo:'Offers & themes',szAddPh:'new size, e.g. 46',szAddB:'+ size',pmT:'Discount on all products',pmOn:'Active',pmPct:'Discount (%)',pmScope:'Which products?',pmAll:'All products',pmOnly:'Only these:',pmFrom:'Start (optional)',pmTo:'End (optional, switches off by itself)',pmLabel:'Offer name (optional, e.g. Winter Sale)',pmPrev:'Preview',pmSave:'Save & activate',pmOff:'Turn the discount off',pmStatusOn:'✓ Active now',pmStatusOff:'Off',pmHint:'Product prices are not changed; the discount is applied on the website and removed with one click. The old price is shown crossed out.',thT:'Website theme',thNone:'No theme',thXmas:'Christmas & New Year (snow ❄)',thBf:'Black Friday',thTo:'Theme end (optional, stops by itself)',bnT:'Top banner text (optional)',pmSaved:'✓ Saved'});
 Object.assign(T.ar,{navPromo:'العروض والثيمات',szAddPh:'مقاس جديد مثل 46',szAddB:'+ مقاس',pmT:'خصم على كل المنتجات',pmOn:'مفعّل',pmPct:'نسبة الخصم (٪)',pmScope:'أي المنتجات؟',pmAll:'كل المنتجات',pmOnly:'هذه فقط:',pmFrom:'البداية (اختياري)',pmTo:'النهاية (اختياري، يتوقف تلقائياً)',pmLabel:'اسم العرض (اختياري مثل Winter Sale)',pmPrev:'معاينة',pmSave:'حفظ وتفعيل',pmOff:'إيقاف الخصم',pmStatusOn:'✓ مفعّل الآن',pmStatusOff:'متوقف',pmHint:'لا تتغير أسعار المنتجات؛ يُطبَّق الخصم على الموقع ويُزال بنقرة واحدة. يظهر السعر القديم مشطوباً.',thT:'ثيم الموقع',thNone:'بدون ثيم',thXmas:'الكريسماس ورأس السنة (ثلج ❄)',thBf:'بلاك فرايدي',thTo:'نهاية الثيم (اختياري، يتوقف تلقائياً)',bnT:'نص الشريط العلوي (اختياري)',pmSaved:'✓ تم الحفظ'});
-let page='products',szList=[],pasteVi=-1,role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
+Object.assign(T.ku,{prtT:'کۆمەڵە (set) - بەشەکان',prtHint:'بۆ نموونە فانێلە + پێجامە: هەر بەشێک ناو و نرخی خۆی هەیە و بە جیاش دەفرۆشرێت. نرخی بەرهەمەکە خۆکارانە کۆی نرخی بەشەکانە.',prtAdd:'بەشێکی نوێ',prtTotal:'کۆی نرخ (خۆکار)',prtSizes:'قیاسی ئەم بەشە (بەتاڵ = هەمان قیاسی سەرەوە)'});
+Object.assign(T.en,{prtT:'Set (parts)',prtHint:'E.g. top + pyjama pants: each part has its own name and price and can be sold separately. The product price is automatically the sum of the parts.',prtAdd:'New part',prtTotal:'Total price (automatic)',prtSizes:'Sizes of this part (empty = same as above)'});
+Object.assign(T.ar,{prtT:'طقم (قطع)',prtHint:'مثلاً فانيلة + بنطال بيجامة: لكل قطعة اسمها وسعرها وتُباع منفصلة. سعر المنتج هو مجموع القطع تلقائياً.',prtAdd:'قطعة جديدة',prtTotal:'السعر الإجمالي (تلقائي)',prtSizes:'مقاسات هذه القطعة (فارغ = نفس الأعلى)'});
+let page='products',parts=[],szList=[],pasteVi=-1,role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
 let vars=[],vAct=null;
+const newPid=()=>'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
+const sumParts=()=>{const s=parts.reduce((a,x)=>a+(+x.price||0),0),o=parts.reduce((a,x)=>a+Math.max(+x.old||0,+x.price||0),0);return{s:Math.round(s*100)/100,o:Math.round(o*100)/100}};
+const partsUI=()=>`<div class="parts-ed"><small>${t('prtHint')}</small>${parts.map((x,i)=>`<div class="pcard"><div class="vhead"><b>🧩 ${i+1}</b><button type="button" class="pill" data-pdel="${i}">${t('del')}</button></div>
+  <div class="vgrid3"><input data-pf="${i}:ku" dir="rtl" placeholder="کوردی" value="${esc(x.n.ku)}"><input data-pf="${i}:en" dir="ltr" placeholder="English" value="${esc(x.n.en)}"><input data-pf="${i}:ar" dir="rtl" placeholder="العربية" value="${esc(x.n.ar)}"></div>
+  <div class="vgrid"><label>${t('price')}<input type="number" min="0" step="0.01" data-pf="${i}:price" value="${x.price==null?'':x.price}"></label><label>${t('old')}<input type="number" min="0" step="0.01" data-pf="${i}:old" value="${x.old||''}"></label></div>
+  <div class="vgrid"><label>${t('prtSizes')}<input dir="ltr" data-pf="${i}:sizes" placeholder="S, M, L" value="${esc((x.sizes||[]).join(', '))}"></label><label>${t('stock')}<input type="number" min="0" data-pf="${i}:qty" value="${x.qty==null?'':x.qty}"></label></div></div>`).join('')}
+  <button type="button" class="btn alt" data-padd="1">＋ ${t('prtAdd')}</button>${parts.length?`<div class="settot" id="settot">${t('prtTotal')}: <b>${fmt(sumParts().s)}</b></div>`:''}</div>`;
+function partsSync(){const pr=$('price'),od=$('old');if(!pr)return;pr.readOnly=parts.length>0;od.readOnly=parts.length>0;if(parts.length){pr.value=sumParts().s;od.value=sumParts().o>sumParts().s?sumParts().o:''}const st=$('settot');if(st)st.innerHTML=`${t('prtTotal')}: <b>${fmt(sumParts().s)}</b>`}
+const partsRefresh=()=>{const b=$('partsbox');if(b)b.innerHTML=partsUI();partsSync()};
 const readSizes=()=>[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat((($('sizes')||{}).value||'').split(',').map(x=>x.trim()).filter(Boolean)))];
 function szSync(){szList=readSizes();colorRefresh()}
 const newVid=()=>'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -219,7 +231,7 @@ const ordersHtml=()=>orders.length?orders.map(o=>`<div class="ord ${o.status==='
   <div class="row"><b>${esc(o.name||o.email)}</b><small>${new Date(o.ts).toLocaleString()}</small></div>
   <small dir="ltr">${esc(o.email)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></small>
   ${o.note?`<div>📍 ${esc(o.note)}</div>`:''}
-  <ul>${o.items.map(i=>`<li>${esc((i.n&&(i.n[lang]||i.n.en))||'')} · ${esc(i.size)} · ${cname(i.color)}${i.code?' · <b dir="ltr">'+esc(i.code)+'</b>':''} · ×${i.qty} · ${fmt(i.price*i.qty)}</li>`).join('')}</ul>
+  <ul>${o.items.map(i=>`<li>${esc((i.n&&(i.n[lang]||i.n.en))||'')}${i.pn?' — '+esc(i.pn[lang]||i.pn.en||''):''} · ${esc(i.size)} · ${cname(i.color)}${i.code?' · <b dir="ltr">'+esc(i.code)+'</b>':''} · ×${i.qty} · ${fmt(i.price*i.qty)}</li>`).join('')}</ul>
   <div class="row"><b>${fmt(o.total)}</b>${o.coupon?`<small>🎟 ${esc(o.coupon)} (-${o.percent}%)</small>`:''}
   <select data-st="${esc(o.id)}">${['pending','approved','completed','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${t('s_'+s)}</option>`).join('')}</select></div></div>`).join(''):'<p class="msg">—</p>';
 function ordersCount(){const n=orders.filter(o=>o.status==='pending').length,c=$('ocnt'),bd=$('nbadge');if(bd)bd.textContent=n||'';if(c)c.textContent=n?`(${n} ${t('s_pending')})`:'';document.title=(n?`(${n}) `:'')+'Admin'}
@@ -239,8 +251,9 @@ function form(p){
    <label>${t('nAr')}</label><input id="nar" dir="rtl" value="${esc(p?.n.ar)}">
    <label>${t('catsL')}</label><div class="sw ccs">${CATS.map(c=>`<label class="szc"><input type="checkbox" class="cc" value="${c}" ${catsOf(p).includes(c)?'checked':''}><span>${t(c)}</span></label>`).join('')}</div>
    <label>${t('typesL')}</label><div class="sw ccs">${TYPE_KEYS.map(k=>`<label class="szc"><input type="checkbox" class="ty" value="${k}" ${(p&&p.types||[]).includes(k)?'checked':''}><span>${t(k)}</span></label>`).join('')}</div><small>${t('typesHint')}</small>
-   <label>${t('price')}</label><input id="price" type="number" min="0" step="0.01" value="${p?.price||''}">
-   <label>${t('old')}</label><input id="old" type="number" min="0" step="0.01" value="${p?.old||''}">
+   <label>🧩 ${t('prtT')}</label><div id="partsbox">${partsUI()}</div>
+   <label>${t('price')}</label><input id="price" type="number" min="0" step="0.01" value="${p?.price||''}" ${parts.length?'readonly':''}>
+   <label>${t('old')}</label><input id="old" type="number" min="0" step="0.01" value="${p?.old||''}" ${parts.length?'readonly':''}>
    <label>${t('code')}</label><input id="code" dir="ltr" placeholder="NKDH3158-101" value="${esc(p?.code)}">
    <label>${t('stock')}</label><input id="qty" type="number" min="0" step="1" placeholder="${t('stockPh')}" value="${p&&p.qty!==undefined&&p.qty!==null&&p.qty!==''?p.qty:''}"><small>${t('stockHint')}</small>
    <label>${t('sizes').split('(')[0].trim()}</label>${szHtml(p?p.sizes:[])}
@@ -339,7 +352,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-out]')){await DB.logout();if(!DB.live){ok=false;render()}}
   else if(g('#out')){await DB.logout();if(!DB.live){ok=false;render()}}
   else if(g('#save')){
-    const price=+v('price')||0,sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value);
+    const partsOut=parts.map(x=>({id:x.id,n:{ku:x.n.ku||x.n.en||x.n.ar||'',en:x.n.en||x.n.ku||x.n.ar||'',ar:x.n.ar||x.n.en||x.n.ku||''},price:+x.price||0,old:+x.old||0,sizes:x.sizes||[],qty:(x.qty==null||x.qty==='')?null:Math.max(0,Math.floor(+x.qty))})).filter(x=>x.n.en),price=partsOut.length?Math.round(partsOut.reduce((a,x)=>a+x.price,0)*100)/100:(+v('price')||0),oldv=partsOut.length?(Math.round(partsOut.reduce((a,x)=>a+Math.max(x.old,x.price),0)*100)/100):(+v('old')||0),sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value);
     if(!v('nku')&&!v('nen')&&!v('nar')){$('err').textContent=t('needName');return}
     const nm=v('nku')||v('nen')||v('nar'),btn=$('save');btn.disabled=true;
     const variants=vars.map(x=>{const szq={};sizes.forEach(s=>{const q=x.szq&&x.szq[s];if(q!==undefined&&q!==null&&q!=='')szq[s]=Math.max(0,Math.floor(+q))});
@@ -348,9 +361,9 @@ document.addEventListener('click',async e=>{
     let qty=v('qty')===''?null:Math.max(0,Math.floor(+v('qty')||0));if(variants.length&&variants.every(x=>x.qty!==null))qty=variants.reduce((a,x)=>a+x.qty,0);
     const code=[...new Set(variants.map(x=>x.code).concat(v('code').split(/[,;]+/).map(x=>x.trim())).filter(Boolean))].join(', ');
     const pm={};if(imgs.length)pm.shared=imgs;vars.forEach(x=>{if(x.imgs.length)pm[x.vid]=x.imgs});
-    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old:+v('old')||0,sizes,colors,variants,imgs:[],img:thumb};
+    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old:oldv>price?oldv:0,parts:partsOut,sizes,colors,variants,imgs:[],img:thumb};
     await DB.saveProduct(obj);await DB.savePhotos(obj.id,pm,loadedKeys);
-    editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');await render();window.scrollTo(0,0);
+    editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];parts=[];go('products');await render();window.scrollTo(0,0);
   }
   else if(g('#gAdm')){await DB.signIn('google',false)}
   else if(g('[data-cpick]')){pickColor(g('[data-cpick]').dataset.cpick)}
@@ -365,7 +378,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-szfill]')){const [i,m]=g('[data-szfill]').dataset.szfill.split(':'),v=vars[+i];if(m==='copy'&&+i>0)v.szq={...vars[+i-1].szq};else{v.szq={};if(m==='out')szList.forEach(s=>v.szq[s]=0)}colorRefresh()}
   else if(g('[data-pbtn]')){const vi=+g('[data-pbtn]').dataset.pbtn;try{const its=await navigator.clipboard.read(),fs=[];for(const it of its)for(const ty of it.types)if(ty.startsWith('image/')){const bl=await it.getType(ty);fs.push(new File([bl],'paste.'+ty.split('/')[1],{type:ty}))}
     if(fs.length)await addFiles(fs,vi);else alert(t('pasteNone'))}catch(err){alert(t('pasteFail'))}}
-  else if(g('[data-nav=add]')){if(editing){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[]}if(page==='add'){e.preventDefault();panel()}}
+  else if(g('[data-nav=add]')){if(editing){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];parts=[]}if(page==='add'){e.preventDefault();panel()}}
   else if(g('[data-dq]')){$('dPct').value=g('[data-dq]').dataset.dq;$('dPrev').innerHTML=discPreview()}
   else if(g('#pmSave')||g('#pmOff')){const off=!!g('#pmOff'),ms=id=>$(id).value?new Date($(id).value).getTime():0,all=$('dAll').checked,sc=all?['all']:[...document.querySelectorAll('.dsc:checked')].map(x=>x.value);
     const disc={on:off?false:$('dOn').checked||!!g('#pmSave'),pct:Math.max(1,Math.min(90,Math.round(+$('dPct').value||0))),scope:sc.length?sc:['all'],from:ms('dFrom'),to:ms('dTo'),label:$('dLabel').value.trim()};
@@ -373,6 +386,8 @@ document.addEventListener('click',async e=>{
     if(off){disc.on=false}
     await DB.saveSettings({disc,theme:off?(S.theme||'none'):theme,themeTo:ms('tTo'),banner});S.disc=disc;if(!off){S.theme=theme}S.themeTo=ms('tTo');S.banner=banner;panel();const m=$('pmMsg');if(m)m.textContent=t('pmSaved')}
   else if(g('[data-szaddb]')){const inp=g('[data-szaddb]').parentElement.querySelector('[data-szadd]'),v=(inp.value||'').trim();if(v&&$('sizes')){const cur=$('sizes').value.split(',').map(x=>x.trim()).filter(Boolean);if(!cur.includes(v)&&!document.querySelector('.sz[value="'+v+'"]'))cur.push(v);$('sizes').value=cur.join(', ');const pre=document.querySelector('.sz[value="'+v+'"]');if(pre)pre.checked=true;szSync()}}
+  else if(g('[data-padd]')){parts.push({id:newPid(),n:{ku:'',en:'',ar:''},price:'',old:'',sizes:[],qty:null});partsRefresh()}
+  else if(g('[data-pdel]')){parts.splice(+g('[data-pdel]').dataset.pdel,1);partsRefresh()}
   else if(g('#bulkSave')){await bulkSave()}
   else if(g('#optGo')){await optimizeAll()}
   else if(g('[data-uf]')){ufilter=g('[data-uf]').dataset.uf;usersRefresh()}
@@ -389,9 +404,9 @@ document.addEventListener('click',async e=>{
   else if(g('[data-pmv]')){const [vi,i,dd]=g('[data-pmv]').dataset.pmv.split(':').map(Number),L=plist(vi),j=i+dd;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];prevRefresh(vi)}}
   else if(g('[data-pmain]')){const [vi,i]=g('[data-pmain]').dataset.pmain.split(':').map(Number),L=plist(vi);L.unshift(L.splice(i,1)[0]);prevRefresh(vi)}
   else if(g('[data-prm]')){const [vi,i]=g('[data-prm]').dataset.prm.split(':').map(Number);plist(vi).splice(i,1);prevRefresh(vi)}
-  else if(g('#cancel')){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');panel()}
+  else if(g('#cancel')){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];parts=[];go('products');panel()}
   else if(g('[data-edit]')){const ed=list.find(p=>p.id===g('[data-edit]').dataset.edit),m=await loadPh(ed);editing=ed;loadedKeys=Object.keys(m);imgs=[...(m.shared||[])];
-    vars=((editing.variants&&editing.variants.length)?editing.variants:(editing.colors||[]).map(c=>({color:c,code:''}))).map(x=>({vid:x.vid||newVid(),color:x.color||'',code:x.code||'',qty:x.qty==null?'':x.qty,szq:{...(x.szq||{})},imgs:[...(m[x.vid]||[])]}));vAct=null;szList=[...(editing.sizes||[])];go('add');panel();window.scrollTo(0,0)}
+    vars=((editing.variants&&editing.variants.length)?editing.variants:(editing.colors||[]).map(c=>({color:c,code:''}))).map(x=>({vid:x.vid||newVid(),color:x.color||'',code:x.code||'',qty:x.qty==null?'':x.qty,szq:{...(x.szq||{})},imgs:[...(m[x.vid]||[])]}));vAct=null;szList=[...(editing.sizes||[])];parts=(editing.parts||[]).map(x=>({...x,n:{ku:'',en:'',ar:'',...x.n},sizes:[...(x.sizes||[])]}));go('add');panel();window.scrollTo(0,0)}
   else if(g('[data-del]')){if(confirm(t('sure'))){await DB.delProduct(g('[data-del]').dataset.del);render()}}
   else if(g('#mkC')){const u=users.find(x=>x.id===v('cu'));if(!u)return;await DB.createCoupon({uid:u.id,email:u.email||'',name:u.name||'',percent:Math.min(100,+v('cp')||10),note:v('cn')});await render()}
   else if(g('[data-cused]')){const c=coups.find(x=>x.id===g('[data-cused]').dataset.cused);await DB.setCoupon(c.id,{used:!c.used});await render()}
@@ -404,7 +419,7 @@ document.addEventListener('click',async e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s,ph})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click();alert(t('bkDone'))}
   }catch(err){alert(err.message)}
 });
-document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(e.target.classList.contains('dsc')){const r=document.querySelector('[name=dsc][value=only]');if(r)r.checked=true}
+document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.pf!==undefined){const [i,f]=ds.pf.split(':'),x=parts[+i],val=e.target.value;if(['ku','en','ar'].includes(f))x.n[f]=val;else if(f==='sizes')x.sizes=val.split(',').map(z=>z.trim()).filter(Boolean);else if(f==='qty')x.qty=val===''?null:val;else x[f]=val;partsSync()}if(e.target.classList.contains('dsc')){const r=document.querySelector('[name=dsc][value=only]');if(r)r.checked=true}
   if(e.target.id==='dPct'||e.target.classList.contains('dsc')||e.target.name==='dsc'){const p=$('dPrev');if(p)p.innerHTML=discPreview()}if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
 /* drag a photo to a new place (inside the same list) */
