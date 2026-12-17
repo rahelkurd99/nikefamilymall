@@ -701,3 +701,19 @@ html[data-theme=xmas] footer::after{content:"";position:absolute;left:0;right:0;
 html[data-theme=xmas] .sec>h2::before,html[data-theme=xmas] .shophead h2::before{content:"🎄 "}
 html[data-theme=xmas] .hero-text h1{text-shadow:0 2px 14px #0008}
 @media(max-width:640px){html[data-theme=xmas] .hero-card::before,html[data-theme=xmas] .hero-card::after{width:62px;height:82px}html[data-theme=xmas] footer::after{height:54px;top:-72px;background-size:auto 54px}}
+
+/* ===== v26: کۆمەڵە (set) ===== */
+.vgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pcard{display:grid;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.parts-ed{display:grid;gap:10px}
+.settot{font-size:1.05rem;padding:8px 12px;background:#fff4ec;border-radius:10px}
+.gtag.setg{background:#7b3fa0}
+.pdp .parts .part{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.pdp .parts .part.on{border-color:var(--ink);background:#fafafa}
+.pdp .parts .part.so{opacity:.55}
+.pchk{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700}
+.pchk input{width:20px;height:20px}
+.pchk .pn{flex:1}
+.pdp .parts .sgrid.sm{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.pdp .parts .sgrid.sm .sbtn{padding:8px 0}
+.pdp .settotal{margin-top:6px;padding:10px 12px;background:#f4f4f2;border-radius:10px}
