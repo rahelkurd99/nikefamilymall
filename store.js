@@ -63,14 +63,11 @@ const applyP=()=>{P=RAW.map(withDisc)};
 /* ---- themes: Christmas & New Year (snow) / Black Friday ---- */
 const themeNow=()=>{const th=(S&&S.theme)||'none';return S&&S.themeTo&&Date.now()>S.themeTo?'none':th};
 let snowOn=false,snowRaf=0;
-function snow(on){const cv=$('snow');if(!cv)return;if(!on){snowOn=false;cancelAnimationFrame(snowRaf);cv.hidden=true;return}if(snowOn)return;snowOn=true;cv.hidden=false;
-  const x=cv.getContext('2d'),slow=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?.45:1,dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0,F=[];
-  /* small flakes: white with a thin blue edge so they are visible on the light background too */
-  const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*1.7,v:(.35+Math.random()*.95)*slow,d:Math.random()*6.28});
-  const size=(keep)=>{const w=innerWidth,h=innerHeight;if(keep&&w===W){H=h;return}W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);F=Array.from({length:Math.round(Math.min(230,W/5.5))},mk)};
-  size();addEventListener('resize',()=>size(true));
-  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='#fff';x.shadowColor='rgba(40,90,170,.9)';x.shadowBlur=3;for(const f of F){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.5*slow;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
-  const loop=()=>{if(!snowOn)return;if(!document.hidden)draw();snowRaf=requestAnimationFrame(loop)};loop()}
+/* falling snowflakes (❄ ❅ ❆): the same pretty snowfall as in the previous update - plain elements moved with CSS */
+function snow(on){let f=$('fx');const cv=$('snow');if(cv)cv.hidden=true;if(!on){if(f)f.remove();return}if(f)return;
+  f=document.createElement('div');f.id='fx';f.setAttribute('aria-hidden','true');const sym=['❄','❅','❆','❄'],slow=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?2.2:1;
+  for(let i=0;i<34;i++){const e=document.createElement('span');e.textContent=sym[i%sym.length];e.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*18}px;animation-duration:${(6+Math.random()*9)*slow}s;animation-delay:${-Math.random()*12}s;opacity:${.55+Math.random()*.45}`;f.appendChild(e)}
+  document.body.appendChild(f)}
 function setBanner(){const a=document.querySelector('.announce');if(!a)return;const d=discOn(),th=themeNow();let txt='';
   if(th==='xmas')txt=t('annXmas');else if(th==='bf')txt=t('annBf');
   if(d)txt=(txt?txt+' · ':'')+'🏷 -'+d.pct+'%'+(d.label?' '+d.label:'');
