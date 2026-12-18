@@ -64,10 +64,13 @@ const applyP=()=>{P=RAW.map(withDisc)};
 const themeNow=()=>{const th=(S&&S.theme)||'none';return S&&S.themeTo&&Date.now()>S.themeTo?'none':th};
 let snowOn=false,snowRaf=0;
 function snow(on){const cv=$('snow');if(!cv)return;if(!on){snowOn=false;cancelAnimationFrame(snowRaf);cv.hidden=true;return}if(snowOn)return;snowOn=true;cv.hidden=false;
-  const x=cv.getContext('2d'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,F=[];
-  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.round(Math.min(220,W/6));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.5,v:.3+Math.random()*.9,d:Math.random()*6.28}))};size();addEventListener('resize',size);
-  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,160,220,.6)';x.shadowBlur=2;for(const f of F){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.6;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
-  const loop=()=>{if(!snowOn)return;if(!document.hidden)draw();snowRaf=requestAnimationFrame(loop)};if(still){draw()}else loop()}
+  const x=cv.getContext('2d'),slow=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?.45:1,dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0,F=[];
+  /* small flakes: white with a thin blue edge so they are visible on the light background too */
+  const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*1.7,v:(.35+Math.random()*.95)*slow,d:Math.random()*6.28});
+  const size=(keep)=>{const w=innerWidth,h=innerHeight;if(keep&&w===W){H=h;return}W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);F=Array.from({length:Math.round(Math.min(230,W/5.5))},mk)};
+  size();addEventListener('resize',()=>size(true));
+  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='#fff';x.shadowColor='rgba(40,90,170,.9)';x.shadowBlur=3;for(const f of F){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.5*slow;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
+  const loop=()=>{if(!snowOn)return;if(!document.hidden)draw();snowRaf=requestAnimationFrame(loop)};loop()}
 function setBanner(){const a=document.querySelector('.announce');if(!a)return;const d=discOn(),th=themeNow();let txt='';
   if(th==='xmas')txt=t('annXmas');else if(th==='bf')txt=t('annBf');
   if(d)txt=(txt?txt+' · ':'')+'🏷 -'+d.pct+'%'+(d.label?' '+d.label:'');
