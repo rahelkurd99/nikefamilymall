@@ -717,3 +717,9 @@ html[data-theme=xmas] .hero-text h1{text-shadow:0 2px 14px #0008}
 .pdp .parts .sgrid.sm{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
 .pdp .parts .sgrid.sm .sbtn{padding:8px 0}
 .pdp .settotal{margin-top:6px;padding:10px 12px;background:#f4f4f2;border-radius:10px}
+
+/* ===== v27: بەفربارینی جوان (هەمان ئەوەی ئەپدەیتی پێشوو) ===== */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+#fx span{position:absolute;top:-30px;animation:fxfall linear infinite;color:#fff;text-shadow:0 0 3px #3b7ea1,0 0 1px #3b7ea1}
+@keyframes fxfall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(30px,55vh,0) rotate(180deg)}100%{transform:translate3d(-10px,112vh,0) rotate(360deg)}}
+#snow{display:none!important}
