@@ -2,7 +2,7 @@
 :root{--body:"Vazirmatn","Noto Sans Arabic","Poppins",Tahoma,sans-serif;--head:"Reem Kufi","Vazirmatn","Poppins",sans-serif;--ink:#0d0d0f;--bg:#f7f7f5;--card:#fff;--accent:#ff4d00;--line:#e4e2dc;--muted:#66686e;--rad:16px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden;max-width:100%}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip;max-width:100vw;position:relative;-webkit-font-smoothing:antialiased}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip;overflow-anchor:none;max-width:100vw;position:relative;-webkit-font-smoothing:antialiased}
 @font-face{font-family:"Rudaw";src:url("fonts/rudawbold.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
 html[lang=ku]{--body:"Rudaw","Vazirmatn",Tahoma,sans-serif;--head:"Rudaw","Reem Kufi","Vazirmatn",sans-serif}
 html[lang=ku] body,html[lang=ku] body *,html[lang=ku] button,html[lang=ku] input,html[lang=ku] select,html[lang=ku] textarea{font-family:"Rudaw","Vazirmatn",Tahoma,sans-serif}
@@ -63,7 +63,7 @@ header .lg img,#splash .lg img,.marq .lg img,footer .lg img,.hero .lg img,.cat .
 
 /* Splash & Shapes */
 #splash{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;text-align:center;color:#fff;transition:opacity .7s,visibility .7s}
-#splash.out{opacity:0;visibility:hidden}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
 html:not(.js) #splash{animation:splashFail .4s 5s forwards}
 @keyframes splashFail{to{opacity:0;visibility:hidden}}
 .splashin{position:relative;z-index:1;display:grid;gap:14px;justify-items:center;padding:20px}
@@ -131,12 +131,11 @@ html[lang=en] .hero h1{font-size:clamp(2.8rem,7vw,5rem)}
 .promo b{font:700 clamp(1.4rem,3.5vw,2.1rem)/1.15 var(--head)}
 .promo .btn{background:#fff;color:var(--ink);padding:8px 20px;box-shadow:none}
 
-/* Shop Filter Bar, Sort & Discount Filter */
+/* Shop Filter Bar & Discount Filter */
 .bar{padding:14px 0 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .bar input{flex:1;min-width:210px;padding:11px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;transition:border-color .2s}
 .bar input:focus{border-color:var(--ink);outline:none}
 .subbar{padding:6px 0 10px;display:grid;gap:10px}
-.subtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .subrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .subrow>b{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px;gap:2px;flex-wrap:wrap}
@@ -146,16 +145,13 @@ html[lang=en] .hero h1{font-size:clamp(2.8rem,7vw,5rem)}
 .seg button.g-all.on{background:var(--ink)}
 .seg button.g-men.on{background:#1d6fe0}.seg button.g-women.on{background:#e91e8c}.seg button.g-kids.on{background:#f77f00}
 .seg button.g-men:not(.on){color:#1d6fe0}.seg button.g-women:not(.on){color:#e91e8c}.seg button.g-kids:not(.on){color:#f77f00}
-.sortwrap{display:flex;align-items:center;gap:8px}
-.sortwrap label{font-size:.85rem;color:var(--muted);font-weight:600}
-.sortsel{padding:7px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-weight:600}
 .discfilter{background:#fff6f2;border:1px solid #ffd8c7;border-radius:14px;padding:8px 12px}
 .discfilter .chip.on{background:var(--accent);border-color:var(--accent)}
 .types .chip.zero{opacity:.4}
 
 /* Product Grid & Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding:10px 0 40px}
-.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);text-align:start;padding:0;transition:transform .24s,box-shadow .24s;display:flex;flex-direction:column;min-width:0;content-visibility:auto;contain-intrinsic-size:260px 360px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);text-align:start;padding:0;transition:transform .24s,box-shadow .24s;display:flex;flex-direction:column;min-width:0}
 .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #0002}
 .card .ph{position:relative;aspect-ratio:4/5;width:100%;background-color:#fff;background-size:contain;background-repeat:no-repeat;background-position:center;background-origin:content-box;padding:10px;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .card .ph .lg{width:38%;height:38%;color:#bbb;opacity:.25}
@@ -236,7 +232,6 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;bord
 .tag{font-size:.8rem;padding:4px 12px;border-radius:99px;background:#ebe9e3;color:var(--muted);font-weight:600}
 .tag.g-men{background:#e3eeff;color:#1d6fe0}.tag.g-women{background:#fde3f0;color:#c2185b}.tag.g-kids{background:#fff0dc;color:#c25e00}.tag.ty{background:#e8f5ec;color:#1b6b34}
 .pname{font-size:clamp(1.4rem,3vw,2rem);line-height:1.25}
-.stylecode{color:var(--muted);font-family:monospace;font-size:.86rem}
 .pprice{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .pprice .price{font-size:1.9rem}
 .pprice .old{font-size:1.15rem}
@@ -305,8 +300,6 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;bord
 .fab2{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:14;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.3rem;box-shadow:0 4px 14px #0004}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 28px #0004}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.js .rv.in{opacity:1;transform:none}
 
 /* Seasonal Themes */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:14;overflow:hidden}
@@ -479,4 +472,5 @@ body[data-theme=ny] .hero-text::before{content:'🎆 HAPPY NEW YEAR 🎆';displa
   .cat .circ{width:88px;height:88px}
   .tiles{gap:16px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.shapes i,.track,.lg.big,.bartrack span,#fx span{animation:none!important}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.shapes i,.track,.lg.big,.bartrack span,#fx span{animation:none!important}}
+/* END OF style.css */
