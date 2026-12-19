@@ -25,7 +25,6 @@ w3T:['بۆ هەموو خێزان','For the whole family','لكل العائلة'
 w4T:['داواکردنی ئاسان','Easy ordering','طلب سهل'],w4D:['لە ڕێگەی واتساپەوە داوا بکە','Order through WhatsApp','اطلب عبر واتساب'],
 locT:['سەردانمان بکە','Visit us','زرنا'],dirs:['ڕێنمایی بۆ دووکان','Get directions','احصل على الاتجاهات'],call:['پەیوەندی','Call us','اتصل بنا'],follow:['شوێنمان بکەوە','Follow us','تابعنا'],
 welcome:['بەخێربێیت بۆ نایک فامیلی مۆڵ','Welcome to Nike Family Mall','أهلاً بك في نايك فاميلي مول'],enter:['بچۆ ژوورەوە','Enter','ادخل'],song:['گۆرانی ئەمڕۆ','Song of the day','أغنية اليوم'],
-/* admin */
 admin:['بەڕێوەبردن','Admin','لوحة الإدارة'],login:['چوونەژوورەوە','Log in','تسجيل الدخول'],email:['ئیمەیڵ','Email','البريد الإلكتروني'],pass:['وشەی نهێنی','Password','كلمة المرور'],
 wrong:['زانیارییەکان هەڵەن','Wrong login details','بيانات الدخول خاطئة'],logout:['چوونەدەرەوە','Log out','تسجيل الخروج'],
 addP:['زیادکردنی بەرهەم','Add product','إضافة منتج'],editP:['دەستکاریکردنی بەرهەم','Edit product','تعديل المنتج'],
@@ -67,12 +66,9 @@ getC:['بچۆ ژوورەوە بۆ کۆپۆنەکەت','Sign in to see your coupo
 offerD:['بچۆ ژوورەوە و کۆپۆنی تایبەت بە خۆت لە هەژمارەکەتدا دەبینیت. کاتی هاتنت بۆ دووکان نیشانی کارمەندەکان بدە.','Sign in and your personal coupon appears in your account. Show it to our staff when you visit the store.','سجّل الدخول لتظهر قسيمتك الشخصية في حسابك. أظهرها لموظفينا عند زيارة المتجر.'],
 orders:['داواکارییەکان','Orders','الطلبات'],noAccess:['ئەم هەژمارە ئادمین نییە. بە ئیمەیڵی ئادمین بچۆ ژوورەوە.','This account is not the admin. Log in with the admin email.','هذا الحساب ليس مشرفاً. سجّل الدخول ببريد المشرف.'],
 customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن','Discount %','نسبة الخصم %'],noteC:['تێبینی (ئارەزووییە)','Note (optional)','ملاحظة (اختياري)'],create:['دروستکردن','Create','إنشاء'],
-/* sort, discount filters, themes, world-class UI */
-sortL:['ڕیزکردن','Sort','ترتيب'],sNewest:['نوێترین','Newest','الأحدث'],sDisc:['زۆرترین داشکاندن','Biggest discount','أكبر خصم'],sLow:['نرخ: کەم بۆ زۆر','Price: Low to High','السعر: من الأقل'],sHigh:['نرخ: زۆر بۆ کەم','Price: High to Low','السعر: من الأعلى'],
 discFilter:['ڕێژەی داشکاندن','Discount %','نسبة الخصم'],discAll:['هەموو داشکاندنەکان','All discounts','كل الخصومات'],
 addedToast:['✓ زیادکرا بۆ سەبەتە','✓ Added to cart','✓ تمت الإضافة للسلة'],
 themeL:['ثیمی ماڵپەڕ (بۆنەکان)','Store theme (seasons)','مظهر الموقع (المواسم)'],th_def:['ئاسایی (نایک)','Default (Nike)','افتراضي'],th_xmas:['کریسمس 🎄','Christmas 🎄','كريسماس 🎄'],th_bf:['بلاک فڕایدەی 🖤','Black Friday 🖤','الجمعة السوداء 🖤'],th_ny:['سەری ساڵ 🎆','New Year 🎆','رأس السنة 🎆'],
-/* admin discounts */
 navDiscounts:['داشکاندنەکان','Discounts','الخصومات'],
 discTitle:['بەڕێوەبردنی داشکاندنەکان','Discount Management','إدارة الخصومات'],
 gsTitle:['جۆری ١: داشکاندنی گشتی (هەموو بەرهەمەکان جگە لە بەدەرکراوەکان)','Type 1: Storewide Sale (all except excluded)','النوع 1: خصم عام (الكل باستثناء المستثناة)'],
@@ -81,7 +77,7 @@ gsActive:['چالاککردنی داشکاندنی گشتی','Enable storewide s
 gsPct:['ڕێژەی داشکاندنی گشتی (%)','Storewide discount (%)','نسبة الخصم العام (%)'],
 gsTitlePh:['ناونیشانی ئۆفەر (ئارەزووییە، بۆ نموونە: داشکاندنی ٪٢٥)','Banner text (optional, e.g. 25% OFF Sale)','عنوان العرض (اختياري، مثل: خصم 25%)'],
 gsOverride:['بەسەر داشکاندنی تایبەتیشدا جێبەجێ ببێت (تێبینی: ئەگەر چالاک نەبێت، ئەوانەی ٪١٥ یان ٪٢٠ ی تایبەتیان هەیە وەک خۆیان دەمێننەوە)','Override individual discounts too (if off, items with 15% / 20% keep their own discount)','تطبيق فوق الخصومات الفردية أيضاً (إذا كان مغلقاً تحتفظ المنتجات بخصمها الخاص)'],
-gsStats:'{on} بەرهەم داشکاندنی ٪{p} یان لەسەرە · {ex} بەرهەم بەدەرکراون',
+gsStats:['{on} بەرهەم داشکاندنی ٪{p} یان لەسەرە · {ex} بەرهەم بەدەرکراون','{on} products have {p}% off · {ex} excluded','{on} منتج عليها خصم {p}% · {ex} مستثناة'],
 gsClrExcl:['لابردنی هەموو بەدەرکردنەکان','Clear all exclusions','مسح كل الاستثناءات'],
 indTitle:['جۆری ٢: داشکاندنی تایبەت و گەڕان بەپێی ڕێژە','Type 2: Individual Discounts & Search by %','النوع 2: خصومات فردية والبحث بالنسبة'],
 indHint:['سێرچ بکە بە ناو، کۆد یان ڕێژەی داشکاندن (بۆ نموونە 20% یان 15%)، یان چەند بەرهەمێک هەڵبژێرە و بە یەکجار داشکاندن یان بەدەرکردنیان بۆ دابنێ.','Search by name, code or discount % (e.g. 20% or 15%), or select multiple products to apply a discount or exclude them at once.','ابحث بالاسم أو الرمز أو نسبة الخصم (مثل 20% أو 15%)، أو حدّد عدة منتجات لتطبيق خصم أو استثنائها دفعة واحدة.'],
@@ -108,7 +104,7 @@ const CATS=['men','women','kids','shoes','acc'];
 const store={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let lang=store.get('nfm_lang','ku');
 const t=k=>T[lang][k]||k;
-/* ---------- discount helpers (Type 1: storewide with exclusions, Type 2: individual per product) ---------- */
+
 const basePrice=p=>(p&&+p.old>+p.price&&+p.price>0)?+p.old:(+(p&&p.price)||0);
 const indPct=p=>(p&&+p.old>+p.price&&+p.price>0)?Math.round((1-+p.price/+p.old)*100):0;
 function effPriceInfo(p,s){
@@ -127,7 +123,6 @@ const effPrice=(p,s)=>effPriceInfo(p,s).price;
 const effOld=(p,s)=>effPriceInfo(p,s).old;
 const effPct=(p,s)=>effPriceInfo(p,s).pct;
 
-/* ---------- time: everything is shown in Iraq time (Asia/Baghdad) ---------- */
 {const N={freshT:['نوێترین بەرهەمەکان','Newest arrivals','وصل حديثاً'],blockedMsg:['ئەم هەژمارە بلۆک کراوە. تکایە پەیوەندیمان پێوە بکە.','This account has been blocked. Please contact us.','تم حظر هذا الحساب. يرجى التواصل معنا.']};
  for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
 {const N={addedAt:['زیادکراوە لە','Added','أضيف في'],updAt:['دوایین دەستکاری','Last edited','آخر تعديل'],agoNow:['ئێستا','Just now','الآن'],agoM:['{n} خولەک لەمەوپێش','{n} min ago','قبل {n} دقيقة'],agoH:['{n} کاتژمێر لەمەوپێش','{n} h ago','قبل {n} ساعة'],agoD:['{n} ڕۆژ لەمەوپێش','{n} days ago','قبل {n} يوم'],tzNote:['کاتی عێراق','Iraq time','توقيت العراق']};
@@ -157,16 +152,14 @@ const cname=c=>c?String(c).split('+').filter(Boolean).map(cname1).join(lang==='e
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
-const pname=p=>p.n[lang]||p.n.en||p.n.ku;
+const pname=p=>(p&&p.n&&(p.n[lang]||p.n.en||p.n.ku))||'';
 
-/* ----- toast helper ----- */
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
 
 let LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 41L32 14l18 27" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 48h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
 function fillLogos(){document.querySelectorAll('.lg').forEach(e=>{if(!e.firstChild)e.innerHTML=LOGO})}
 {const im=new Image();im.onload=()=>{LOGO='<img src="logo.png" alt="">';document.querySelectorAll('.lg').forEach(e=>e.innerHTML=LOGO)};im.src='logo.png'}
 
-/* ----- data layer ----- */
 const CFG=window.FIREBASE_CONFIG||{},LIVE=!!(CFG.apiKey&&window.firebase);
 let fdb=null,fau=null;
 if(LIVE){firebase.initializeApp(CFG);fdb=firebase.firestore();try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}if(firebase.auth)fau=firebase.auth()}
@@ -192,7 +185,7 @@ const DB={
    old.docs.forEach(d=>{if(!(map[d.id]&&map[d.id].length))jobs.push(col.doc(d.id).delete())});Object.keys(map).forEach(k=>{if(map[k]&&map[k].length)jobs.push(col.doc(k).set({imgs:map[k]}))});await Promise.all(jobs);return}
   store.set('nfm2_ph_'+id,map)},
  async delProduct(id){if(LIVE){try{const s=await fdb.collection('products').doc(id).collection('photos').get();await Promise.all(s.docs.map(d=>d.ref.delete()))}catch(e){}await fdb.collection('products').doc(id).delete();return}try{localStorage.removeItem('nfm2_ph_'+id)}catch(e){}store.set('nfm2_products',(await this.products()).filter(x=>x.id!==id))},
- async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s,globalSale:{...DEF.globalSale,...(s.globalSale||{})}}},
+ async settings(){let s={};if(LIVE){const d=await fdb.collection('settings').doc('main').get();s=d.exists?d.data():{}}else s=store.get('nfm2_settings',{});return{...DEF,...s,globalSale:{...DEF.globalSale,...((s&&s.globalSale)||{})}}},
  async saveSettings(s){s={...s};if(LIVE){delete s.pass;await fdb.collection('settings').doc('main').set(s,{merge:true})}else store.set('nfm2_settings',{...store.get('nfm2_settings',{}),...s})},
  onUser(cb){if(!LIVE){cb(null);return}fau.onAuthStateChanged(async u=>{if(u&&!u.isAnonymous){let ok=true;try{ok=await this.touchUser(u)}catch(e){}if(ok===false){cb(null);return}}cb(u)})},
  async touchUser(u){const ref=fdb.collection('users').doc(u.uid),prov=((u.providerData||[])[0]||{}).providerId||'password';let d;
