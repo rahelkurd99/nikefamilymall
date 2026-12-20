@@ -308,18 +308,25 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;bord
 body[data-theme=bf] #fx span{color:#f5b800;text-shadow:0 0 6px #000a;font-weight:800}
 @keyframes fxfall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(24px,55vh,0) rotate(180deg)}100%{transform:translate3d(-10px,112vh,0) rotate(360deg)}}
 
-/* Christmas Theme (Pine Green, Crimson Red, Santa Hat, "JUST MERRY IT.") */
-body[data-theme=xmas]{--ink:#0f3d28;--accent:#c8102e;--bg:#f4f6f3}
+/* Christmas Theme (Pine Green, Crimson Red, Santa Hat, Ice & Snow around Products) */
+body[data-theme=xmas]{--ink:#0f3d28;--accent:#c8102e;--bg:#eef4f2}
 body[data-theme=xmas] .announce{background:linear-gradient(90deg,#0b2e1e,#8c0d20,#0b2e1e);border-bottom:2px solid #d4af37}
 body[data-theme=xmas] header{background:rgba(12,46,29,.94);border-bottom:2px solid #d4af37}
 body[data-theme=xmas] header .logo::after{content:'';display:inline-block;width:26px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M12 32C15 14 31 4 49 8c6 1 9 8 7 15-4-4-11-3-16 2-8-3-19-2-28 7z' fill='%23d0112b'/%3E%3Ccircle cx='53' cy='23' r='6.5' fill='%23fff'/%3E%3Crect x='7' y='28' width='36' height='10' rx='5' transform='rotate(-8 25 33)' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
-body[data-theme=xmas] .hero-card{background:radial-gradient(circle at 78% 22%,rgba(255,204,77,.2),transparent 44%),radial-gradient(circle at 20% 80%,rgba(200,16,46,.22),transparent 48%),linear-gradient(135deg,#092b1b,#155236 60%,#0b3321);border:1px solid #d4af3744}
+body[data-theme=xmas] .hero-card{background:radial-gradient(circle at 78% 22%,rgba(255,204,77,.2),transparent 44%),radial-gradient(circle at 20% 80%,rgba(200,16,46,.22),transparent 48%),linear-gradient(135deg,#092b1b,#155236 60%,#0b3321);border:1.5px solid #bfe6ff88;box-shadow:0 20px 50px #09261838,inset 0 0 30px rgba(186,230,253,.22)}
+body[data-theme=xmas] .hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:18px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0h200v7c-12 6-22 2-32 7-10 5-18-1-28 3-11 4-20-3-32 1-11 4-22-4-34 0-12 4-20-3-34 1-12 3-24-4-40-1V0z' fill='%23dff3ff' opacity='.88'/%3E%3Cpath d='M0 0h200v4c-15 4-28 1-42 5-14 3-24-2-38 2-15 3-26-2-42 1-15 3-28-2-44 1-12 2-24-1-34 1V0z' fill='%23ffffff'/%3E%3C/svg%3E") top/100% 100% no-repeat}
 body[data-theme=xmas] .hero-text::before{content:'JUST MERRY IT.';display:inline-flex;align-items:center;direction:ltr;font-family:'Bebas Neue','Poppins',sans-serif;font-size:1.5rem;letter-spacing:2px;color:#fff;background-color:rgba(0,0,0,.22);border:1.5px solid #d4af37;padding:4px 16px 4px 48px;border-radius:999px;margin-bottom:8px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cpath d='M8 26C11 11 23 3 38 6c5 1 7 6 5 12-3-3-9-2-13 2-6-3-15-2-22 6z' fill='%23d0112b'/%3E%3Ccircle cx='41' cy='18' r='5' fill='%23fff'/%3E%3Crect x='4' y='23' width='28' height='8' rx='4' transform='rotate(-8 18 27)' fill='%23fff'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;background-size:26px 20px}
 body[data-theme=xmas] .hero-img{border-inline-start:6px solid #d4af37}
 body[data-theme=xmas] .marq{background:#0b2e1e}
 body[data-theme=xmas] .marq.alt{background:linear-gradient(90deg,#9e0b22,#c8102e,#9e0b22)}
 body[data-theme=xmas] .offer{background:radial-gradient(circle at 20% 20%,rgba(255,215,90,.18),transparent 45%),linear-gradient(135deg,#9b0b20,#c8102e 55%,#7d0819);border:2px solid #d4af3766}
-body[data-theme=xmas] .card:hover{border-color:#d4af37}
+
+/* Ice & Frost Frame around Product Cards */
+body[data-theme=xmas] .card{border:2px solid #c9e8fc;box-shadow:0 8px 22px rgba(15,61,40,.1),inset 0 0 18px rgba(186,230,253,.42),0 0 0 3px rgba(255,255,255,.85)}
+body[data-theme=xmas] .card .ph{box-shadow:inset 0 0 28px rgba(186,230,253,.55);border-bottom:1.5px solid #cfe9fb}
+body[data-theme=xmas] .card .ph::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0h200v7c-12 6-22 2-32 7-10 5-18-1-28 3-11 4-20-3-32 1-11 4-22-4-34 0-12 4-20-3-34 1-12 3-24-4-40-1V0z' fill='%23dff3ff' opacity='.92'/%3E%3Cpath d='M0 0h200v4c-15 4-28 1-42 5-14 3-24-2-38 2-15 3-26-2-42 1-15 3-28-2-44 1-12 2-24-1-34 1V0z' fill='%23ffffff'/%3E%3C/svg%3E") top/100% 100% no-repeat}
+body[data-theme=xmas] .card .badge{z-index:2}
+body[data-theme=xmas] .card:hover{border-color:#8ed1fc;box-shadow:0 14px 32px rgba(15,61,40,.18),inset 0 0 24px rgba(186,230,253,.7),0 0 0 3px #d4af37}
 
 /* Black Friday */
 body[data-theme=bf]{--ink:#0a0a0a;--accent:#f5b800}
