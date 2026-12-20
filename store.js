@@ -64,10 +64,14 @@ function applyTheme(){
   let fx=$('fx');
   if(!th){if(fx)fx.remove();return}
   if(!fx){fx=document.createElement('div');fx.id='fx';document.body.appendChild(fx)}
-  if(fx.dataset.t!==th){fx.dataset.t=th;const ch=th==='xmas'?'❄':(th==='bf'?'%':'✦');
-    fx.innerHTML=Array.from({length:16},(_,i)=>`<span style="left:${(i*6.4)%100}%;font-size:${12+(i%4)*5}px;animation-duration:${7+(i%5)*2}s;animation-delay:${-(i*1.1)}s">${ch}</span>`).join('')}
+  if(fx.dataset.t!==th){fx.dataset.t=th;
+    const ch=th==='xmas'?'❄':(th==='bf'?'%':'✦');
+    fx.innerHTML=Array.from({length:18},(_,i)=>{
+      const dot=th==='xmas'&&i%3===0,sz=dot?(6+(i%3)*3):(11+(i%4)*4);
+      return`<span class="${dot?'snowdot':''}" style="left:${(i*5.6)%100}%;${dot?`width:${sz}px;height:${sz}px;`:`font-size:${sz}px;`}opacity:${(.4+(i%4)*.12).toFixed(2)};animation-duration:${(8+(i%5)*2).toFixed(1)}s;animation-delay:${-(i*1.1).toFixed(1)}s">${dot?'':ch}</span>`;
+    }).join('');
+  }
 }
-
 function render(){
   applyTheme();
   const annEl=document.querySelector('.announce'),gs=S.globalSale||{};
