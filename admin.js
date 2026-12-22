@@ -266,7 +266,7 @@ function listRows(){
   const L=list.filter(p=>(!q||[p.code,p.n&&p.n.ku,p.n&&p.n.en,p.n&&p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='noimg'&&!(p.img||(p.imgs&&p.imgs.length)))||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
   const c=$('lcnt');if(c)c.textContent=L.length===list.length?list.length:L.length+' / '+list.length;
   document.querySelectorAll('[data-lf]').forEach(b=>b.classList.toggle('on',b.dataset.lf===lf));document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===lg));
-  return L.length?L.map(p=>{const inf=effPriceInfo(p,S);return`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))} ${inf.pct?`<span class="dpct-badge ${inf.src}">-${inf.pct}%</span>`:''}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small class="tm" data-tm="${esc(p.id)}">${tmHtml(p)}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${inf.price?fmt(inf.price):'—'}${inf.old>inf.price?` <del>${fmt(inf.old)}</del>`:''}</small></div></div>
+  return L.length?L.map(p=>{const inf=effPriceInfo(p,S);return`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))} ${hasParts(p)?`<span class="set-badge">👕👖 ${t('setBadge')}</span> `:''}${inf.pct?`<span class="dpct-badge ${inf.src}">-${inf.pct}%</span>`:''}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small class="tm" data-tm="${esc(p.id)}">${tmHtml(p)}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${inf.price?fmt(inf.price):'—'}${inf.old>inf.price?` <del>${fmt(inf.old)}</del>`:''}</small></div></div>
    <div class="stk"><label class="sk ${stCls(p)}"><small>${t('stock')}</small><input type="number" min="0" step="1" data-qtyset="${esc(p.id)}" value="${p.qty===undefined||p.qty===null||p.qty===''?'':p.qty}" placeholder="—"></label>
    <div><button class="pill" data-edit="${esc(p.id)}">${t('edit')}</button><button class="pill" data-del="${esc(p.id)}">${t('del')}</button></div></div></div>`}).join(''):`<p class="msg">${t('qNone')}</p>`;
 }
@@ -329,6 +329,28 @@ const plist=vi=>vi<0?imgs:(vars[vi]?vars[vi].imgs:[]);
 const prevHtml=(vi=-1)=>{const L=plist(vi);return L.map((s,i)=>`<div class="pv" draggable="true" data-pv="${vi}" data-pi="${i}"><div class="thumb" style="background-image:url(${s})"></div><button type="button" class="x" data-prm="${vi}:${i}" aria-label="remove">×</button>
   <div class="mv"><button type="button" data-pmv="${vi}:${i}:-1" aria-label="left" ${i?'':'disabled'}>◀</button>${i?`<button type="button" class="st" data-pmain="${vi}:${i}" title="${t('mainImg')}">★</button>`:'<span class="st on">★</span>'}<button type="button" data-pmv="${vi}:${i}:1" aria-label="right" ${i<L.length-1?'':'disabled'}>▶</button></div></div>`).join('')};
 const prevRefresh=(vi=-1)=>{if(vi<0){const e=$('prev');if(e)e.innerHTML=prevHtml(-1);imgInfo()}else colorRefresh()};
+
+const partsBox=p=>{const pt=p&&p.parts&&p.parts.length>=2?p.parts:null,on=!!pt;
+  const p0=pt?pt[0]:{n:{ku:'سەرەوە',en:'Top',ar:'العلوية'},price:'',sizes:[]},p1=pt?pt[1]:{n:{ku:'خوارەوە',en:'Bottom',ar:'السفلية'},price:'',sizes:[]};
+  const sum=(+p0.price||0)+(+p1.price||0);
+  return`<div class="parts-adm">
+    <label class="dswitch"><input type="checkbox" id="hasParts" ${on?'checked':''}><span><b>👕👖 ${t('hasPartsL')}</b></span></label>
+    <div id="partsBody" style="${on?'':'display:none'}">
+      <small>${t('hasPartsHint')}</small>
+      <div class="part-box"><b>${t('part1T')}</b>
+        <div class="vgrid"><input id="pt0ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p0.n?.ku)}"><input id="pt0en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p0.n?.en)}"></div>
+        <div class="vgrid"><input id="pt0ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p0.n?.ar)}"><input id="pt0pr" type="number" min="0" step="0.01" placeholder="${t('partPrice')}" value="${p0.price||''}"></div>
+        <input id="pt0sz" dir="ltr" placeholder="${t('partSz')}" value="${esc((p0.sizes||[]).join(', '))}">
+      </div>
+      <div class="part-box"><b>${t('part2T')}</b>
+        <div class="vgrid"><input id="pt1ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p1.n?.ku)}"><input id="pt1en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p1.n?.en)}"></div>
+        <div class="vgrid"><input id="pt1ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p1.n?.ar)}"><input id="pt1pr" type="number" min="0" step="0.01" placeholder="${t('partPrice')}" value="${p1.price||''}"></div>
+        <input id="pt1sz" dir="ltr" placeholder="${t('partSz')}" value="${esc((p1.sizes||[]).join(', '))}">
+      </div>
+      <div class="part-sum">${t('bothSum')}: <b id="ptSum">${fmt(sum)}</b></div>
+    </div>
+  </div>`};
+
 function form(p){
   return`<div class="panel"><h2>${p?t('editP'):t('addP')}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
    <div class="quick"><label>⚡ ${t('quick')}</label>
@@ -342,6 +364,7 @@ function form(p){
    <label>${t('typesL')}</label><div class="sw ccs">${TYPE_KEYS.map(k=>`<label class="szc"><input type="checkbox" class="ty" value="${k}" ${(p&&p.types||[]).includes(k)?'checked':''}><span>${t(k)}</span></label>`).join('')}</div><small>${t('typesHint')}</small>
    <label>${t('price')}</label><input id="price" type="number" min="0" step="0.01" value="${p?.price||''}">
    <label>${t('old')}</label><input id="old" type="number" min="0" step="0.01" value="${p?.old||''}">
+   ${partsBox(p)}
    <label>${t('code')}</label><input id="code" dir="ltr" placeholder="NKDH3158-101" value="${esc(p?.code)}">
    <label>${t('stock')}</label><input id="qty" type="number" min="0" step="1" placeholder="${t('stockPh')}" value="${p&&p.qty!==undefined&&p.qty!==null&&p.qty!==''?p.qty:''}"><small>${t('stockHint')}</small>
    <label>${t('sizes').split('(')[0].trim()}</label>${szHtml(p?p.sizes:[])}
@@ -431,7 +454,14 @@ document.addEventListener('click',async e=>{
     let qty=v('qty')===''?null:Math.max(0,Math.floor(+v('qty')||0));if(variants.length&&variants.every(x=>x.qty!==null))qty=variants.reduce((a,x)=>a+x.qty,0);
     const code=[...new Set(variants.map(x=>x.code).concat(v('code').split(/[,;]+/).map(x=>x.trim())).filter(Boolean))].join(', ');
     const pm={};if(imgs.length)pm.shared=imgs;vars.forEach(x=>{if(x.imgs.length)pm[x.vid]=x.imgs});
-    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old:+v('old')||0,sizes,colors,variants,imgs:[],img:thumb};
+    let parts=[],finalPrice=price;
+    if($('hasParts')&&$('hasParts').checked){
+      const sp=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+      const p0={id:'p0',n:{ku:v('pt0ku')||'سەرەوە',en:v('pt0en')||'Top',ar:v('pt0ar')||'العلوية'},price:+v('pt0pr')||0,sizes:sp(v('pt0sz'))};
+      const p1={id:'p1',n:{ku:v('pt1ku')||'خوارەوە',en:v('pt1en')||'Bottom',ar:v('pt1ar')||'السفلية'},price:+v('pt1pr')||0,sizes:sp(v('pt1sz'))};
+      if(p0.price>0||p1.price>0){parts=[p0,p1];finalPrice=+(p0.price+p1.price).toFixed(2)}
+    }
+    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price:finalPrice,old:+v('old')||0,sizes,colors,variants,parts,imgs:[],img:thumb};
     await DB.saveProduct(obj);await DB.savePhotos(obj.id,pm,loadedKeys);
     editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');await render();window.scrollTo(0,0);
   }
@@ -493,7 +523,7 @@ document.addEventListener('click',async e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s,ph})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click();alert(t('bkDone'))}
   }catch(err){alert(err.message)}
 });
-document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}if(e.target.id==='ds'){discQ=e.target.value;discRefresh()}});
+document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}if(e.target.id==='ds'){discQ=e.target.value;discRefresh()}if(e.target.id==='pt0pr'||e.target.id==='pt1pr'){const sm=(+(($('pt0pr')||{}).value||0))+(+(($('pt1pr')||{}).value||0));if($('ptSum'))$('ptSum').textContent=fmt(sm);if($('price')&&sm>0)$('price').value=+sm.toFixed(2)}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
 
 let dragPi=null,dragPv=null;
@@ -509,6 +539,7 @@ document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.clo
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw'))$('go').click()});
 document.addEventListener('change',async e=>{
   try{
+  if(e.target.id==='hasParts'&&$('partsBody'))$('partsBody').style.display=e.target.checked?'':'none';
   if(e.target.classList&&e.target.classList.contains('sz'))szSync();
   if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
   if(e.target.dataset&&e.target.dataset.dsel!==undefined){const id=e.target.dataset.dsel;e.target.checked?discSel.add(id):discSel.delete(id);const sc=$('dscnt');if(sc)sc.textContent=discSel.size;const b=$('dbulkbar');if(b)b.classList.toggle('on',discSel.size>0)}
