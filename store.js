@@ -19,10 +19,9 @@ const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><
 document.documentElement.classList.add('js');
 if(!location.hash){if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0)}
 const $=id=>document.getElementById(id);
-let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
+let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),cur=null,sel={size:'',size2:'',part:'both',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
 let sub='all',gen='all',discPct='all',loaded=false;
 
-/* effective price & discount helpers (respects both individual discounts and Type-1 Global Sale) */
 const epi=p=>effPriceInfo(p,S);
 const ePrice=p=>epi(p).price;
 const eOld=p=>epi(p).old;
@@ -33,7 +32,7 @@ const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}
 
 const stockOf=p=>(p.qty===undefined||p.qty===null||p.qty==='')?Infinity:Math.max(0,+p.qty||0);
 const soldOut=p=>stockOf(p)<=0;
-const hasPrice=p=>ePrice(p)>0;
+const hasPrice=p=>hasParts(p)?partPriceInfo(p,S,'both').price>0:ePrice(p)>0;
 const PH={};
 async function loadPh(p){if(PH[p.id])return PH[p.id];let m={};try{m=await DB.photos(p.id)}catch(e){}PH[p.id]=m;return m}
 const vOf=(p,c)=>c?(p.variants||[]).find(v=>v.color===c):null;
@@ -54,9 +53,11 @@ const pgens=p=>GENS.filter(g=>pcats(p).includes(g));
 const gk=p=>{const g=pgens(p);return g.length===1?g[0]:(g.length>1?'uni':'')};
 const pcats=p=>(p.cats&&p.cats.length?p.cats:[p.cat]).filter(Boolean);
 const prodLink=p=>location.href.split('#')[0].split('?')[0]+'?p='+encodeURIComponent(p.id);
-/* product code is never sent or shown to customers */
-function askMsg(p,x){const pr=ePrice(p),L=[t('waAsk'),'🛍 '+pname(p),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',pr>0?'💲 '+t('waPrice')+': '+fmt(pr)+(pct(p)?` (-${pct(p)}%)`:''):''];
-  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color));
+
+function askMsg(p,x){const isS=hasParts(p),inf=isS?partPriceInfo(p,S,(x&&x.part)||'both'):epi(p),pr=inf.price;
+  const pLbl=isS?(x&&x.part==='p0'?pnamePart(p.parts[0]):(x&&x.part==='p1'?pnamePart(p.parts[1]):t('buyBoth'))):'';
+  const L=[t('waAsk'),'🛍 '+pname(p)+(pLbl?' ('+pLbl+')':''),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',pr>0?'💲 '+t('waPrice')+': '+fmt(pr)+(inf.pct?` (-${inf.pct}%)`:''):''];
+  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size+(x.size2?' / '+x.size2:''));if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color));
   L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
 
 function applyTheme(){
@@ -72,6 +73,7 @@ function applyTheme(){
     }).join('');
   }
 }
+
 function render(){
   applyTheme();
   const annEl=document.querySelector('.announce'),gs=S.globalSale||{};
@@ -111,8 +113,13 @@ function render(){
   }
   $('subbar').innerHTML=sb;
 
-  const card=(p,tag=!isG)=>{const pr=ePrice(p),ol=eOld(p);return`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
-    <div class="info">${tag&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}<div class="ptitle">${esc(pname(p))}</div>${pr>0?`<div class="prwrap"><span class="price">${fmt(pr)}</span>${ol>pr?`<span class="old">${fmt(ol)}</span>`:''}</div>`:`<span class="askp">${t('askPrice')}</span>`}
+  const card=(p,tag=!isG)=>{const isS=hasParts(p),pr=ePrice(p),ol=eOld(p);
+    let prHtml='';
+    if(isS){const a=partPriceInfo(p,S,'p0').price,b=partPriceInfo(p,S,'p1').price,both=partPriceInfo(p,S,'both'),mn=Math.min(a||both.price,b||both.price);
+      prHtml=`<div class="prwrap"><span class="price">${fmt(mn)} – ${fmt(both.price)}</span>${both.old>both.price?`<span class="old">${fmt(both.old)}</span>`:''}</div>`}
+    else prHtml=pr>0?`<div class="prwrap"><span class="price">${fmt(pr)}</span>${ol>pr?`<span class="old">${fmt(ol)}</span>`:''}</div>`:`<span class="askp">${t('askPrice')}</span>`;
+    return`<button class="card ${soldOut(p)?'so':''}" data-id="${esc(p.id)}" data-g="${gk(p)}">${ph(p)}
+    <div class="info">${tag&&gk(p)?`<span class="gtag g-${gk(p)}">${t(gk(p))}</span>`:''}${isS?`<span class="set-badge">👕👖 ${t('setBadge')}</span>`:''}<div class="ptitle">${esc(pname(p))}</div>${prHtml}
     <div class="dots">${dots(p)}</div>${p.ts?`<small class="ago">🕒 ${ago(p.ts)}</small>`:''}</div></button>`};
 
   const groups=['men','women','kids','uni',''].map(k=>[k,list.filter(p=>gk(p)===k)]).filter(x=>x[1].length),grouped=!isG&&cat!=='all'&&gsel==='all'&&groups.length>=2;
@@ -132,14 +139,23 @@ function render(){
 function openP(id,keep){
   cur=P.find(p=>p.id===id);if(!cur)return;
   const mdl=$('modal'),opening=!mdl.classList.contains('open');
-  if(!keep)sel={size:'',color:'',qty:1,i:0};
-  const firstLoad=!PH[cur.id],im=gimgs(cur,sel.color);if(sel.i>=im.length)sel.i=0;
-  const ph0=PH[cur.id]||{},hasC=cur.colors&&cur.colors.length,hasS=cur.sizes&&cur.sizes.length;
-  const pr=ePrice(cur),ol=eOld(cur),pc=pct(cur);
+  if(!keep)sel={size:'',size2:'',part:'both',color:'',qty:1,i:0};
+  const isS=hasParts(cur),firstLoad=!PH[cur.id],im=gimgs(cur,sel.color);if(sel.i>=im.length)sel.i=0;
+  const ph0=PH[cur.id]||{},hasC=cur.colors&&cur.colors.length;
+  const inf=isS?partPriceInfo(cur,S,sel.part):epi(cur),pr=inf.price,ol=inf.old,pc=inf.pct;
+  const partSz=idx=>isS&&cur.parts[idx]&&cur.parts[idx].sizes&&cur.parts[idx].sizes.length?cur.parts[idx].sizes:(cur.sizes||[]);
+  const sz1=isS?(sel.part==='p1'?partSz(1):partSz(0)):(cur.sizes||[]),sz2=isS&&sel.part==='both'?partSz(1):[];
   const colorBtn=c=>{const v=vOf(cur,c),th=v&&ph0[v.vid]&&ph0[v.vid][0],so=vqty(cur,c)<=0||(sel.size&&sqtyOf(cur,c,sel.size)<=0);
     return`<button class="cbtn ${c===sel.color?'on':''} ${so?'so':''}" data-color="${esc(c)}" ${so?'disabled':''} title="${esc(cname(c))}${so?' - '+t('soldOut'):''}" aria-label="${esc(cname(c))}">${th?`<span class="cimg" style="background-image:url(${th})"></span>`:`<span class="cdot" style="background:${cbg(c)}"></span>`}</button>`};
-  const sizeBtn=z=>{const so=sizeSold(cur,sel.color,z);return`<button class="sbtn ${z===sel.size?'on':''} ${so?'so':''}" data-size="${esc(z)}" ${so?'disabled':''}>${esc(z)}</button>`};
+  const sizeBtn=(z,curZ,attr)=>{const so=sizeSold(cur,sel.color,z);return`<button class="sbtn ${z===curZ?'on':''} ${so?'so':''}" ${attr}="${esc(z)}" ${so?'disabled':''}>${esc(z)}</button>`};
   const bd=`${pc?`<em class="badge">-${pc}%</em>`:''}${isNew(cur)?`<em class="badge new">${t('new')}</em>`:''}${soldOut(cur)?`<em class="soldtag">${t('soldOut')}</em>`:''}`;
+  const partsHtml=isS?`<div class="blk"><div class="bl"><b>${t('buyOpt')}</b></div><div class="part-tabs">
+    <button type="button" class="part-btn ${sel.part==='both'?'on':''}" data-part="both"><b>${t('buyBoth')}</b><span>${fmt(partPriceInfo(cur,S,'both').price)}</span></button>
+    <button type="button" class="part-btn ${sel.part==='p0'?'on':''}" data-part="p0"><b>${esc(pnamePart(cur.parts[0]))}</b><span>${fmt(partPriceInfo(cur,S,'p0').price)}</span></button>
+    <button type="button" class="part-btn ${sel.part==='p1'?'on':''}" data-part="p1"><b>${esc(pnamePart(cur.parts[1]))}</b><span>${fmt(partPriceInfo(cur,S,'p1').price)}</span></button>
+  </div></div>`:'';
+  const szHtml1=sz1.length?`<div class="blk"><div class="bl"><b>${isS?(sel.part==='both'?esc(pnamePart(cur.parts[0]))+' · ':'')+t('size'):t('size')}</b></div><div class="sgrid">${sz1.map(z=>sizeBtn(z,sel.size,'data-size')).join('')}</div></div>`:'';
+  const szHtml2=sz2.length?`<div class="blk"><div class="bl"><b>${esc(pnamePart(cur.parts[1]))} · ${t('size')}</b></div><div class="sgrid">${sz2.map(z=>sizeBtn(z,sel.size2,'data-size2')).join('')}</div></div>`:'';
   mdl.classList.add('pdp');
   $('box').innerHTML=`<div class="pdpbar"><button class="back" data-close="1" aria-label="back"><span>${t('back')}</span></button><b>${esc(pname(cur))}</b></div>
   <div class="pdpgrid">
@@ -149,8 +165,9 @@ function openP(id,keep){
     <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
     <h1 class="pname">${esc(pname(cur))}</h1>
     <div class="pprice">${pr>0?`<span class="price">${fmt(pr)}</span>${ol>pr?`<span class="old">${fmt(ol)}</span>`:''}${pc?`<em class="badge inline">-${pc}%</em>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</div>
+    ${partsHtml}
     ${hasC?`<div class="blk"><div class="bl"><b>${t('color')}</b><span>${sel.color?esc(cname(sel.color)):''}</span></div><div class="cbtns">${cur.colors.map(colorBtn).join('')}</div></div>`:''}
-    ${hasS?`<div class="blk"><div class="bl"><b>${t('size')}</b></div><div class="sgrid">${cur.sizes.map(sizeBtn).join('')}</div></div>`:''}
+    ${szHtml1}${szHtml2}
     <div class="buy">${soldOut(cur)||pr<=0?`<p class="${soldOut(cur)?'soldmsg':'askmsg'}">${soldOut(cur)?t('soldMsg'):t('askPriceMsg')}</p>`:`<p id="warn" class="warn"></p><div class="buyrow"><div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div><button class="btn big" id="addBtn">${t('add')} · ${fmt(pr*sel.qty)}</button></div>`}
      <a class="btn alt wab" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(askMsg(cur,sel))}">💬 ${t('waAskBtn')}</a></div>
     ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<div class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</div>`:''}
@@ -170,8 +187,8 @@ window.addEventListener('popstate',()=>{if($('lb')&&!$('lb').hidden){$('lb').hid
 
 function drawCart(){
   let sum=0;
-  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=soldOut(p),pr=ePrice(p);if(!so)sum+=pr*i.qty;
-    return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc([i.size,i.color?cname(i.color):''].filter(Boolean).join(' · '))}</small>
+  const rows=cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return'';const so=soldOut(p),pr=(hasParts(p)&&i.part)?partPriceInfo(p,S,i.part).price:ePrice(p),pLbl=(hasParts(p)&&i.part)?(i.part==='both'?t('buyBoth'):pnamePart(p.parts[i.part==='p0'?0:1])):'';if(!so)sum+=pr*i.qty;
+    return`<div class="row ${so?'so':''}"><div>${esc(pname(p))}<br><small>${esc([pLbl,i.size,i.color?cname(i.color):''].filter(Boolean).join(' · '))}</small>
     ${so?`<div class="soldtxt">${t('soldOut')}</div>`:`<div class="qty sm"><button data-cq="${n}:-1">−</button><span>${i.qty}</span><button data-cq="${n}:1">+</button></div>`}</div>
     <div>${so?'':fmt(pr*i.qty)} <button class="x" data-rm="${n}">×</button></div></div>`}).join('');
   const cs=myC.filter(c=>!c.used),pc=(cs.find(c=>c.id===selC)||{}).percent||0,disc=sum*pc/100;if(!pc)selC='';
@@ -192,7 +209,7 @@ async function place(){
   if(!U.emailVerified){w.innerHTML=`${t('verifyNeed')} <button class="pill" id="resendV">${t('resend')}</button>`;return}
   if(!phone){w.textContent=t('needPhone');return}
   let sum=0;
-  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return null;const pr=ePrice(p);sum+=pr*i.qty;return{id:p.id,n:p.n,size:i.size,color:i.color,code:i.code||'',qty:i.qty,price:pr}}).filter(Boolean);
+  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return null;const pr=(hasParts(p)&&i.part)?partPriceInfo(p,S,i.part).price:ePrice(p),pLbl=(hasParts(p)&&i.part)?(i.part==='both'?t('buyBoth'):pnamePart(p.parts[i.part==='p0'?0:1])):'';sum+=pr*i.qty;return{id:p.id,n:p.n,size:[pLbl,i.size].filter(Boolean).join(' · '),color:i.color,code:i.code||'',qty:i.qty,price:pr}}).filter(Boolean);
   if(!items.length){w.textContent=t('soldOut');return}
   const c=myC.find(x=>x.id===selC&&!x.used),pc=c?c.percent:0;
   const o={userId:U.uid,name:U.displayName||'',email:U.email||'',phone,note:oNote,items,total:+(sum*(1-pc/100)).toFixed(2),coupon:c?c.id:'',percent:pc,status:'pending',ts:Date.now()};
@@ -229,8 +246,8 @@ const closeAll=()=>{if($('lb')&&!$('lb').hidden){$('lb').hidden=true;return}if($
 const saveCart=()=>{store.set('nfm2_cart',cart);render()};
 function send(){
   let sum=0;
-  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return'';const pr=ePrice(p);sum+=pr*i.qty;
-    return`• ${pname(p)} ${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}| ×${i.qty} | ${fmt(pr*i.qty)}\n  ${prodLink(p)}`});
+  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);if(!p||soldOut(p))return'';const pr=(hasParts(p)&&i.part)?partPriceInfo(p,S,i.part).price:ePrice(p),pLbl=(hasParts(p)&&i.part)?(i.part==='both'?t('buyBoth'):pnamePart(p.parts[i.part==='p0'?0:1])):'';sum+=pr*i.qty;
+    return`• ${pname(p)} ${pLbl?'('+pLbl+') ':''}${i.size?'| '+t('size')+': '+i.size+' ':''}${i.color?'| '+t('color')+': '+cname(i.color)+' ':''}| ×${i.qty} | ${fmt(pr*i.qty)}\n  ${prodLink(p)}`});
   const cp=selC;
   const msg=`${t('store')}\n${lines.filter(Boolean).join('\n')}\n${t('total')}: ${fmt(sum)}${cp?'\n'+t('yourC')+': '+cp:''}`;
   window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg),'_blank');
@@ -272,14 +289,20 @@ document.addEventListener('click',e=>{
   else if(g('[data-lbp]')){lbI+= +g('[data-lbp]').dataset.lbp;lbShow()}
   else if(g('[data-lbx]')||e.target.id==='lb'){$('lb').hidden=true}
   else if(g('[data-gi]')){sel.i=+g('[data-gi]').dataset.gi;openP(cur.id,true)}
+  else if(g('[data-part]')){sel.part=g('[data-part]').dataset.part;sel.size='';sel.size2='';openP(cur.id,true)}
   else if(g('[data-size]')){sel.size=g('[data-size]').dataset.size;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size)));openP(cur.id,true)}
+  else if(g('[data-size2]')){sel.size2=g('[data-size2]').dataset.size2;openP(cur.id,true)}
   else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;sel.i=0;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size)));openP(cur.id,true)}
   else if(g('[data-q]')){const mx=capQ(cur,sel.color,sel.size),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
   else if(g('#addBtn')){
-    if((cur.sizes&&cur.sizes.length&&!sel.size)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
+    const isS=hasParts(cur),partSz=idx=>isS&&cur.parts[idx]&&cur.parts[idx].sizes&&cur.parts[idx].sizes.length?cur.parts[idx].sizes:(cur.sizes||[]);
+    const sz1=isS?(sel.part==='p1'?partSz(1):partSz(0)):(cur.sizes||[]),sz2=isS&&sel.part==='both'?partSz(1):[];
+    if((sz1.length&&!sel.size)||(sz2.length&&!sel.size2)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
     if(soldOut(cur)||!hasPrice(cur))return;
-    const f=cart.find(i=>i.id===cur.id&&i.size===sel.size&&i.color===sel.color);
-    f?f.qty=Math.min(capQ(cur,sel.color,sel.size),f.qty+sel.qty):cart.push({id:cur.id,size:sel.size,color:sel.color,code:(vOf(cur,sel.color)||{}).code||'',qty:sel.qty});
+    const partKey=isS?sel.part:'';
+    const szStr=(isS&&sel.part==='both')?[sz1.length?pnamePart(cur.parts[0])+': '+sel.size:'',sz2.length?pnamePart(cur.parts[1])+': '+sel.size2:''].filter(Boolean).join(' / '):sel.size;
+    const f=cart.find(i=>i.id===cur.id&&i.size===szStr&&i.color===sel.color&&(i.part||'')===partKey);
+    f?f.qty=Math.min(capQ(cur,sel.color,sel.size),f.qty+sel.qty):cart.push({id:cur.id,size:szStr,color:sel.color,code:(vOf(cur,sel.color)||{}).code||'',qty:sel.qty,part:partKey});
     $('modal').classList.remove('open');saveCart();toast(t('addedToast'));$('drawer').classList.add('open');drawCart();
   }
   else if(g('[data-cq]')){const[n,d]=g('[data-cq]').dataset.cq.split(':');const pp=P.find(x=>x.id===cart[n].id);cart[n].qty=Math.max(1,Math.min(pp?capQ(pp,cart[n].color,cart[n].size):50,cart[n].qty+ +d));saveCart()}
@@ -312,3 +335,4 @@ DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
 let tapN=0,tapT;
 document.addEventListener('click',e=>{if(e.target.closest('footer .logo')){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>tapN=0,1500);if(tapN>=5)location.href='admin.html'}});
 startClock();
+/* END OF store.js */
