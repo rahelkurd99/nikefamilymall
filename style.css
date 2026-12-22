@@ -155,7 +155,7 @@ html[lang=en] .hero h1{font-size:clamp(2.8rem,7vw,5rem)}
 .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #0002}
 .card .ph{position:relative;aspect-ratio:4/5;width:100%;background-color:#fff;background-size:contain;background-repeat:no-repeat;background-position:center;background-origin:content-box;padding:10px;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .card .ph .lg{width:38%;height:38%;color:#bbb;opacity:.25}
-.badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--accent);color:#fff;font-style:normal;font-weight:800;font-size:.78rem;border-radius:999px;padding:3px 10px;box-shadow:0 3px 10px #ff4d0044}
+.badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--accent);color:#fff;font-style:normal;font-weight:800;font-size:.78rem;border-radius:999px;padding:3px 10px;box-shadow:0 3px 10px #ff4d0044;z-index:2}
 .badge.new{inset-inline-start:auto;inset-inline-end:10px;background:var(--ink);box-shadow:0 3px 10px #0003}
 .badge.inline{position:static;margin-inline-start:4px}
 .card.so .ph{filter:grayscale(1);opacity:.55}.card.so .info{opacity:.65}
@@ -265,6 +265,17 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;bord
 .qual{background:#fafaf8;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .qual ul{padding-inline-start:20px;margin:6px 0 0;line-height:1.85;color:#444}
 
+/* Two-Piece Set Products */
+.set-badge{display:inline-block;width:fit-content;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#eef5ff;color:#1456b8;border:1px solid #cfe0fc}
+.part-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.part-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;display:grid;gap:3px;text-align:center;transition:all .15s}
+.part-btn span{color:var(--accent);font-weight:800;font-size:.95rem}
+.part-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.part-btn.on span{color:#ffd24c}
+.parts-adm{border:1.5px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;background:#fafaf8}
+.part-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.part-sum{background:#fff4ec;border:1px solid #ffd5be;border-radius:10px;padding:8px 12px;font-weight:700;text-align:center}
+
 /* Full-screen Lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:#000e;display:grid;place-items:center;padding:20px}
 .lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:12px;background:#fff}
@@ -301,14 +312,14 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;bord
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 28px #0004}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* Seasonal Themes (Clean & Safe) */
+/* Seasonal Themes */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
 #fx span{position:absolute;top:-30px;animation:fxfall linear infinite;color:#fff;text-shadow:0 1px 4px #0004}
 #fx span.snowdot{border-radius:50%;background:#fff;box-shadow:0 0 6px #fff8;text-shadow:none}
 body[data-theme=bf] #fx span{color:#f5b800;text-shadow:0 0 6px #000a;font-weight:800}
 @keyframes fxfall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(24px,55vh,0) rotate(180deg)}100%{transform:translate3d(-10px,112vh,0) rotate(360deg)}}
 
-/* Christmas Theme (Pine Green, Crimson Red, Santa Hat, Ice & Snow around Products) */
+/* Christmas Theme (Pine Green, Crimson Red, Santa Hat, Ice & Frost around Products) */
 body[data-theme=xmas]{--ink:#0f3d28;--accent:#c8102e;--bg:#eef4f2}
 body[data-theme=xmas] .announce{background:linear-gradient(90deg,#0b2e1e,#8c0d20,#0b2e1e);border-bottom:2px solid #d4af37}
 body[data-theme=xmas] header{background:rgba(12,46,29,.94);border-bottom:2px solid #d4af37}
@@ -320,12 +331,9 @@ body[data-theme=xmas] .hero-img{border-inline-start:6px solid #d4af37}
 body[data-theme=xmas] .marq{background:#0b2e1e}
 body[data-theme=xmas] .marq.alt{background:linear-gradient(90deg,#9e0b22,#c8102e,#9e0b22)}
 body[data-theme=xmas] .offer{background:radial-gradient(circle at 20% 20%,rgba(255,215,90,.18),transparent 45%),linear-gradient(135deg,#9b0b20,#c8102e 55%,#7d0819);border:2px solid #d4af3766}
-
-/* Ice & Frost Frame around Product Cards */
 body[data-theme=xmas] .card{border:2px solid #c9e8fc;box-shadow:0 8px 22px rgba(15,61,40,.1),inset 0 0 18px rgba(186,230,253,.42),0 0 0 3px rgba(255,255,255,.85)}
 body[data-theme=xmas] .card .ph{box-shadow:inset 0 0 28px rgba(186,230,253,.55);border-bottom:1.5px solid #cfe9fb}
 body[data-theme=xmas] .card .ph::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0h200v7c-12 6-22 2-32 7-10 5-18-1-28 3-11 4-20-3-32 1-11 4-22-4-34 0-12 4-20-3-34 1-12 3-24-4-40-1V0z' fill='%23dff3ff' opacity='.92'/%3E%3Cpath d='M0 0h200v4c-15 4-28 1-42 5-14 3-24-2-38 2-15 3-26-2-42 1-15 3-28-2-44 1-12 2-24-1-34 1V0z' fill='%23ffffff'/%3E%3C/svg%3E") top/100% 100% no-repeat}
-body[data-theme=xmas] .card .badge{z-index:2}
 body[data-theme=xmas] .card:hover{border-color:#8ed1fc;box-shadow:0 14px 32px rgba(15,61,40,.18),inset 0 0 24px rgba(186,230,253,.7),0 0 0 3px #d4af37}
 
 /* Black Friday */
@@ -500,4 +508,3 @@ body[data-theme=ny] .hero-text::before{content:'🎆 HAPPY NEW YEAR 🎆';displa
   .tiles{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.shapes i,.track,.lg.big,.bartrack span,#fx span{animation:none!important}}
-/* END OF style.css */
