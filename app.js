@@ -90,7 +90,17 @@ dExclBtn:['بەدەرکردن','Exclude','استثناء'],dInclBtn:['لادان
 dSrcInd:['تایبەت','Custom','خاص'],dSrcGlob:['گشتی','Global','عام'],dSrcExcl:['بەدەرکراو','Excluded','مستثنى'],
 dOrig:['نرخی ئەسڵی','Original','الأصلي'],dNow:['نرخی ئێستا','Current','الحالي'],
 dNoPrice:['بێ نرخ','No price','بلا سعر'],
-dSaved:['✓ داشکاندنەکان نوێ کرانەوە','✓ Discounts updated','✓ تم تحديث الخصومات']
+dSaved:['✓ داشکاندنەکان نوێ کرانەوە','✓ Discounts updated','✓ تم تحديث الخصومات'],
+setBadge:['٢ پارچە','2-Piece Set','قطعتان'],
+hasPartsL:['بەرهەمی دوو پارچەیی (سەر و بن — هەر یەکە و نرخی خۆی هەبێت)','Two-piece set (Top & Bottom — separate prices)','منتج من قطعتين (علوي وسفلي — لكل قطعة سعر)'],
+hasPartsHint:['کڕیار دەتوانێت هەردووکی پێکەوە (بە کۆی نرخەکەیان) یان تەنها یەکێکیان بکڕێت.','Customer can buy both together (combined price) or each piece alone.','يمكن للزبون شراء القطعتين معاً أو واحدة فقط مع جمع السعر تلقائياً.'],
+part1T:['پارچەی یەکەم (سەرەوە)','Piece 1 (Top)','القطعة الأولى (العلوية)'],
+part2T:['پارچەی دووەم (خوارەوە)','Piece 2 (Bottom)','القطعة الثانية (السفلية)'],
+partPrice:['نرخی ئەم پارچەیە ($)','Price of this piece ($)','سعر هذه القطعة ($)'],
+partSz:['قیاسی تایبەت بەم پارچەیە (ئارەزووییە، بە کۆما جیای بکەرەوە)','Sizes for this piece (optional, comma separated)','مقاسات هذه القطعة (اختياري، افصل بفواصل)'],
+bothSum:['کۆی نرخی هەردووکیان پێکەوە','Combined set price','السعر الإجمالي للقطعتين'],
+buyOpt:['هەڵبژاردنی کڕین','Choose option','اختر طريقة الشراء'],
+buyBoth:['هەردووکی پێکەوە','Both pieces (Set)','القطعتان معاً']
 };
 Object.assign(D,D2);
 const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
@@ -122,6 +132,17 @@ function effPriceInfo(p,s){
 const effPrice=(p,s)=>effPriceInfo(p,s).price;
 const effOld=(p,s)=>effPriceInfo(p,s).old;
 const effPct=(p,s)=>effPriceInfo(p,s).pct;
+
+function hasParts(p){return !!(p&&Array.isArray(p.parts)&&p.parts.length>=2&&(+p.parts[0].price>0||+p.parts[1].price>0))}
+const pnamePart=pt=>(pt&&pt.n&&(pt.n[lang]||pt.n.en||pt.n.ku))||'';
+function partPriceInfo(p,s,mode){
+  if(!hasParts(p))return effPriceInfo(p,s);
+  const p0=+p.parts[0].price||0,p1=+p.parts[1].price||0,base=mode==='p0'?p0:(mode==='p1'?p1:(p0+p1));
+  if(base<=0)return{price:0,old:0,pct:0,src:'none',excl:false,orig:0};
+  const inf=effPriceInfo(p,s),pc=inf.pct;
+  if(pc>0)return{price:+(base*(1-pc/100)).toFixed(2),old:base,pct:pc,src:inf.src,excl:inf.excl,orig:base};
+  return{price:base,old:0,pct:0,src:'none',excl:inf.excl,orig:base};
+}
 
 {const N={freshT:['نوێترین بەرهەمەکان','Newest arrivals','وصل حديثاً'],blockedMsg:['ئەم هەژمارە بلۆک کراوە. تکایە پەیوەندیمان پێوە بکە.','This account has been blocked. Please contact us.','تم حظر هذا الحساب. يرجى التواصل معنا.']};
  for(const k in N){T.ku[k]=N[k][0];T.en[k]=N[k][1];T.ar[k]=N[k][2]}}
@@ -247,3 +268,4 @@ function applyLang(){
 }
 function setLang(l){lang=l;store.set('nfm_lang',l);applyLang();if(window.render)render();}
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
+/* END OF app.js */
