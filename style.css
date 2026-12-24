@@ -278,6 +278,8 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:#aaa;bord
 .part-btn.on span{color:#ffd24c}
 .part-btn.so{opacity:.48;cursor:not-allowed;background:#f4f4f2;border-style:dashed}
 .part-btn.so span{color:#b42318}
+.part-pick{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fafaf8;display:grid;gap:10px}
+.pp-h{font-size:.95rem;color:var(--ink)}
 
 /* Full-screen Lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:#000e;display:grid;place-items:center;padding:20px}
