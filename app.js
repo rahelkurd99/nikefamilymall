@@ -30,7 +30,7 @@ wrong:['زانیارییەکان هەڵەن','Wrong login details','بيانات
 addP:['زیادکردنی بەرهەم','Add product','إضافة منتج'],editP:['دەستکاریکردنی بەرهەم','Edit product','تعديل المنتج'],
 nKu:['ناو بە کوردی','Name in Kurdish','الاسم بالكردية'],nEn:['ناو بە ئینگلیزی','Name in English','الاسم بالإنجليزية'],nAr:['ناو بە عەرەبی','Name in Arabic','الاسم بالعربية'],cat:['جۆر','Category','الفئة'],
 price:['نرخ ($)','Price ($)','السعر ($)'],old:['نرخی پێشوو ($) - ئارەزووییە','Old price ($) - optional','السعر السابق ($) - اختياري'],
-sizes:['قیاسەکان (بە کۆما جیا بکەرەوە)','Sizes (separate with commas)','المقاسات (افصل بينها بفواصل)'],colors:['ڕەنگەکان','Colors','الألوان'],img:['وێنە','Photo','الصورة'],
+sizes:['قیاسەکان','Sizes','المقاسات'],colors:['ڕەنگەکان','Colors','الألوان'],img:['وێنە','Photo','الصورة'],
 save:['پاشەکەوتکردن','Save','حفظ'],cancel:['هەڵوەشاندنەوە','Cancel','إلغاء'],del:['سڕینەوە','Delete','حذف'],edit:['دەستکاری','Edit','تعديل'],sure:['دڵنیای لە سڕینەوە؟','Delete this product?','هل تريد حذف هذا المنتج؟'],
 list:['بەرهەمەکان','Products','المنتجات'],set:['ڕێکخستنەکان','Settings','الإعدادات'],wa:['ژمارەی واتساپ (بە کۆدی وڵات، بێ +)','WhatsApp number (with country code, no +)','رقم واتساب (مع رمز الدولة بدون +)'],
 ig:['لینکی ئینستاگرام','Instagram link','رابط إنستغرام'],fb:['لینکی فەیسبووک','Facebook link','رابط فيسبوك'],phone:['ژمارەی تەلەفۆن','Phone number','رقم الهاتف'],map:['لینکی گووگڵ ماپ (ئارەزووییە)','Google Maps link (optional)','رابط خرائط جوجل (اختياري)'],
@@ -42,8 +42,6 @@ fill:['تکایە هەموو خانەکان پڕ بکەرەوە','Please fill in
 };
 const D2={
 new:['نوێ','New','جديد'],signIn:['چوونەژوورەوە','Sign in','تسجيل الدخول'],
-signInTitle:['بچۆ ژوورەوە بۆ ئەوەی داواکاری بکەیت','Sign in to place orders','سجّل الدخول لإتمام الطلبات'],
-loginHint:['بە Google، Facebook یان Apple بچۆ ژوورەوە.','Sign in with Google, Facebook or Apple.','سجّل الدخول عبر Google أو Facebook أو Apple.'],
 myOrders:['داواکارییەکانم','My orders','طلباتي'],myCoupons:['کۆپۆنەکانم','My coupons','قسائمي'],
 noOrders:['هێشتا داواکاریت نییە','No orders yet','لا توجد طلبات بعد'],
 noCoupons:['هێشتا کۆپۆنت نییە. دووکان بۆت دروست دەکات.','No coupon yet. The store will add one for you.','لا توجد قسيمة بعد. سيضيفها المتجر لك.'],
@@ -68,6 +66,7 @@ orders:['داواکارییەکان','Orders','الطلبات'],noAccess:['ئە�
 customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن','Discount %','نسبة الخصم %'],noteC:['تێبینی (ئارەزووییە)','Note (optional)','ملاحظة (اختياري)'],create:['دروستکردن','Create','إنشاء'],
 discFilter:['ڕێژەی داشکاندن','Discount %','نسبة الخصم'],discAll:['هەموو داشکاندنەکان','All discounts','كل الخصومات'],
 addedToast:['✓ زیادکرا بۆ سەبەتە','✓ Added to cart','✓ تمت الإضافة للسلة'],
+favs:['دڵخوازەکان','Favorites','المفضلة'],favAdded:['♥ زیادکرا بۆ دڵخوازەکان','♥ Saved to favorites','♥ تمت الإضافة للمفضلة'],favRm:['♡ لابرا لە دڵخوازەکان','♡ Removed from favorites','♡ تمت الإزالة من المفضلة'],
 themeL:['ثیمی ماڵپەڕ (بۆنەکان)','Store theme (seasons)','مظهر الموقع (المواسم)'],th_def:['ئاسایی (نایک)','Default (Nike)','افتراضي'],th_xmas:['کریسمس 🎄','Christmas 🎄','كريسماس 🎄'],th_bf:['بلاک فڕایدەی 🖤','Black Friday 🖤','الجمعة السوداء 🖤'],th_ny:['سەری ساڵ 🎆','New Year 🎆','رأس السنة 🎆'],
 navDiscounts:['داشکاندنەکان','Discounts','الخصومات'],
 discTitle:['بەڕێوەبردنی داشکاندنەکان','Discount Management','إدارة الخصومات'],
@@ -91,17 +90,33 @@ dSrcInd:['تایبەت','Custom','خاص'],dSrcGlob:['گشتی','Global','عام
 dOrig:['نرخی ئەسڵی','Original','الأصلي'],dNow:['نرخی ئێستا','Current','الحالي'],
 dNoPrice:['بێ نرخ','No price','بلا سعر'],
 dSaved:['✓ داشکاندنەکان نوێ کرانەوە','✓ Discounts updated','✓ تم تحديث الخصومات'],
+/* Clean Admin Pages + Two-Piece Set (Separate Page) */
+navAddSet:['زیادکردنی سێت (٢ پارچە)','Add 2-Piece Set','إضافة طقم (قطعتان)'],
+setTitle:['زیادکردنی سێتی دوو پارچە (سەر و بن)','Add Two-Piece Set (Top & Bottom)','إضافة طقم من قطعتين'],
+editSetTitle:['دەستکاریکردنی سێتی دوو پارچە','Edit Two-Piece Set','تعديل طقم من قطعتين'],
+setHintPage:['ئەم پەڕەیە تایبەتە بە سێتەکان (وەک تراکسووت یان تیشێرت و شۆرت). هەر پارچەیەک نرخ و قیاس و ستۆکی خۆی هەیە و کڕیار دەتوانێت بە تەنیا یان پێکەوە بیان کڕێت.','Dedicated page for two-piece sets. Each piece has its own price, sizes & stock, and customers can buy either piece alone or both together.','صفحة مخصصة للأطقم من قطعتين. لكل قطعة سعرها ومقاساتها ومخزونها، ويمكن للزبون شراؤها منفردة أو معاً.'],
 setBadge:['٢ پارچە','2-Piece Set','قطعتان'],
-hasPartsL:['بەرهەمی دوو پارچەیی (سەر و بن — هەر یەکە و نرخی خۆی هەبێت)','Two-piece set (Top & Bottom — separate prices)','منتج من قطعتين (علوي وسفلي — لكل قطعة سعر)'],
-hasPartsHint:['کڕیار دەتوانێت هەردووکی پێکەوە (بە کۆی نرخەکەیان) یان تەنها یەکێکیان بکڕێت.','Customer can buy both together (combined price) or each piece alone.','يمكن للزبون شراء القطعتين معاً أو واحدة فقط مع جمع السعر تلقائياً.'],
+fSet:['سێت (٢ پارچە)','2-Piece Sets','أطقم (قطعتان)'],
 part1T:['پارچەی یەکەم (سەرەوە)','Piece 1 (Top)','القطعة الأولى (العلوية)'],
 part2T:['پارچەی دووەم (خوارەوە)','Piece 2 (Bottom)','القطعة الثانية (السفلية)'],
-partPrice:['نرخی ئەم پارچەیە ($)','Price of this piece ($)','سعر هذه القطعة ($)'],
-partSz:['قیاسی تایبەت بەم پارچەیە (ئارەزووییە، بە کۆما جیای بکەرەوە)','Sizes for this piece (optional, comma separated)','مقاسات هذه القطعة (اختياري، افصل بفواصل)'],
-bothSum:['کۆی نرخی هەردووکیان پێکەوە','Combined set price','السعر الإجمالي للقطعتين'],
+partPrice:['نرخی ئەم پارچەیە ($)','Price ($)','السعر ($)'],
+partQtyL:['ستۆکی ئەم پارچەیە (ئارەزووییە)','Stock (optional)','المخزون (اختياري)'],
+partSz:['قیاسەکان (بۆ نموونە: S, M, L, XL)','Sizes (e.g. S, M, L, XL)','المقاسات (مثل: S, M, L, XL)'],
+bothSum:['کۆی نرخی هەردووکیان پێکەوە','Combined price','مجموع السعرين معاً'],
+bundlePrice:['نرخی تایبەت ئەگەر هەردووکیان پێکەوە بکڕدرێت (ئارەزووییە)','Special bundle price when bought together (optional)','سعر خاص عند الشراء معاً (اختياري)'],
 buyOpt:['هەڵبژاردنی کڕین','Choose option','اختر طريقة الشراء'],
-buyBoth:['هەردووکی پێکەوە','Both pieces (Set)','القطعتان معاً']
+buyBoth:['هەردووکی پێکەوە','Both pieces (Set)','القطعتان معاً'],
+stQuick:['⚡ هەڵبژاردنی خێرا لە لیستی دووکان (ئارەزووییە)','⚡ Quick pick from shop stock (optional)','⚡ اختيار سريع من مخزون المحل (اختياري)'],
+stBasic:['١. ناو و جۆری بەرهەم','1. Name & category','1. الاسم والفئة'],
+stPrice:['٢. نرخ، کۆد و ستۆک','2. Price, code & stock','2. السعر والرمز والمخزون'],
+stPieces:['٢. پارچەکان و نرخەکان (سەرەوە و خوارەوە)','2. Pieces & pricing (Top & Bottom)','2. القطع والأسعار (علوي وسفلي)'],
+stSizes:['٣. قیاسەکان','3. Sizes','3. المقاسات'],
+stMedia:['٤. ڕەنگ و وێنەکان','4. Colors & photos','4. الألوان والصور'],
+stDesc:['٥. وەسفی بەرهەم (ئارەزووییە)','5. Description (optional)','5. الوصف (اختياري)'],
+advColors:['ڕەنگی دەستی یان تێکەڵاو (ئارەزووییە)','Custom or mixed colors (optional)','ألوان مخصصة أو مختلطة (اختياري)'],
+needPieces:'تکایە لانیکەم نرخی یەک پارچە بنووسە'
 };
+D2.needPieces=['تکایە نرخی پارچەی یەکەم و دووەم بنووسە','Please enter prices for both pieces','يرجى إدخال سعر القطعتين'];
 Object.assign(D,D2);
 const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
 const COLORS={black:'#111',white:'#fff',red:'#d62828',blue:'#1d6fe0',green:'#2a9d4b',grey:'#8d8d8d',beige:'#d8c3a5',navy:'#14213d'};
@@ -133,15 +148,20 @@ const effPrice=(p,s)=>effPriceInfo(p,s).price;
 const effOld=(p,s)=>effPriceInfo(p,s).old;
 const effPct=(p,s)=>effPriceInfo(p,s).pct;
 
+/* Two-Piece Set Helpers */
 function hasParts(p){return !!(p&&Array.isArray(p.parts)&&p.parts.length>=2&&(+p.parts[0].price>0||+p.parts[1].price>0))}
 const pnamePart=pt=>(pt&&pt.n&&(pt.n[lang]||pt.n.en||pt.n.ku))||'';
+const partQty=(p,idx)=>{const s=(p&&p.qty!==undefined&&p.qty!==null&&p.qty!=='')?Math.max(0,+p.qty||0):Infinity;const pt=p&&p.parts&&p.parts[idx];const pq=(pt&&pt.qty!==undefined&&pt.qty!==null&&pt.qty!=='')?Math.max(0,+pt.qty||0):Infinity;return Math.min(s,pq)};
+const partSold=(p,mode)=>mode==='p0'?partQty(p,0)<=0:(mode==='p1'?partQty(p,1)<=0:(partQty(p,0)<=0||partQty(p,1)<=0));
 function partPriceInfo(p,s,mode){
   if(!hasParts(p))return effPriceInfo(p,s);
-  const p0=+p.parts[0].price||0,p1=+p.parts[1].price||0,base=mode==='p0'?p0:(mode==='p1'?p1:(p0+p1));
+  const p0=+p.parts[0].price||0,p1=+p.parts[1].price||0,sum=+(p0+p1).toFixed(2);
+  const bnd=+p.bundlePrice>0?+p.bundlePrice:sum;
+  const base=mode==='p0'?p0:(mode==='p1'?p1:bnd);
   if(base<=0)return{price:0,old:0,pct:0,src:'none',excl:false,orig:0};
   const inf=effPriceInfo(p,s),pc=inf.pct;
-  if(pc>0)return{price:+(base*(1-pc/100)).toFixed(2),old:base,pct:pc,src:inf.src,excl:inf.excl,orig:base};
-  return{price:base,old:0,pct:0,src:'none',excl:inf.excl,orig:base};
+  if(pc>0)return{price:+(base*(1-pc/100)).toFixed(2),old:(mode==='both'&&sum>bnd?sum:base),pct:pc,src:inf.src,excl:inf.excl,orig:base};
+  return{price:base,old:(mode==='both'&&sum>bnd?sum:0),pct:0,src:'none',excl:inf.excl,orig:base};
 }
 
 {const N={freshT:['نوێترین بەرهەمەکان','Newest arrivals','وصل حديثاً'],blockedMsg:['ئەم هەژمارە بلۆک کراوە. تکایە پەیوەندیمان پێوە بکە.','This account has been blocked. Please contact us.','تم حظر هذا الحساب. يرجى التواصل معنا.']};
