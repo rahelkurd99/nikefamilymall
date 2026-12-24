@@ -420,4 +420,4 @@ DB.onUser(async u=>{U=u;myC=u?await DB.myCoupons(u.uid).catch(()=>[]):[];
 let tapN=0,tapT;
 document.addEventListener('click',e=>{if(e.target.closest('footer .logo')){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>tapN=0,1500);if(tapN>=5)location.href='admin.html'}});
 startClock();
-/* END OF store.js */
+DB.hitVisit();
