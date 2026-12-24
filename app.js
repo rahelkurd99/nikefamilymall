@@ -67,6 +67,7 @@ customer:['کڕیار','Customer','العميل'],percent:['٪ داشکاندن'
 discFilter:['ڕێژەی داشکاندن','Discount %','نسبة الخصم'],discAll:['هەموو داشکاندنەکان','All discounts','كل الخصومات'],
 addedToast:['✓ زیادکرا بۆ سەبەتە','✓ Added to cart','✓ تمت الإضافة للسلة'],
 favs:['دڵخوازەکان','Favorites','المفضلة'],favAdded:['♥ زیادکرا بۆ دڵخوازەکان','♥ Saved to favorites','♥ تمت الإضافة للمفضلة'],favRm:['♡ لابرا لە دڵخوازەکان','♡ Removed from favorites','♡ تمت الإزالة من المفضلة'],
+vToday:['سەردانکەرانی ئەمڕۆ','Today\'s visitors','زوار اليوم'],vTotal:['کۆی سەردانکەران','Total visitors','إجمالي الزوار'],
 themeL:['ثیمی ماڵپەڕ (بۆنەکان)','Store theme (seasons)','مظهر الموقع (المواسم)'],th_def:['ئاسایی (نایک)','Default (Nike)','افتراضي'],th_xmas:['کریسمس 🎄','Christmas 🎄','كريسماس 🎄'],th_bf:['بلاک فڕایدەی 🖤','Black Friday 🖤','الجمعة السوداء 🖤'],th_ny:['سەری ساڵ 🎆','New Year 🎆','رأس السنة 🎆'],
 navDiscounts:['داشکاندنەکان','Discounts','الخصومات'],
 discTitle:['بەڕێوەبردنی داشکاندنەکان','Discount Management','إدارة الخصومات'],
@@ -147,7 +148,6 @@ const effPrice=(p,s)=>effPriceInfo(p,s).price;
 const effOld=(p,s)=>effPriceInfo(p,s).old;
 const effPct=(p,s)=>effPriceInfo(p,s).pct;
 
-/* Two-Piece Set Helpers (with independent variants, colors, sizes & stock per piece) */
 function hasParts(p){return !!(p&&Array.isArray(p.parts)&&p.parts.length>=2&&(+p.parts[0].price>0||+p.parts[1].price>0))}
 const pnamePart=pt=>(pt&&pt.n&&(pt.n[lang]||pt.n.en||pt.n.ku))||'';
 const pVars=(p,idx)=>{const pt=p&&p.parts&&p.parts[idx];return(pt&&Array.isArray(pt.variants)&&pt.variants.length)?pt.variants:(p&&p.variants||[])};
@@ -274,7 +274,14 @@ const DB={
  async coupons(){const s=await fdb.collection('coupons').get();return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)},
  async createCoupon(c){const code='NFM-'+Math.random().toString(36).slice(2,7).toUpperCase();await fdb.collection('coupons').doc(code).set({...c,used:false,ts:Date.now()})},
  async setCoupon(id,d){await fdb.collection('coupons').doc(id).update(d)},
- async delCoupon(id){await fdb.collection('coupons').doc(id).delete()}
+ async delCoupon(id){await fdb.collection('coupons').doc(id).delete()},
+ todayKey(){const p=_parts(Date.now());return p.year+'-'+String(p.month).padStart(2,'0')+'-'+String(p.day).padStart(2,'0')},
+ async hitVisit(){const k=this.todayKey();try{if(sessionStorage.getItem('nfm_v_'+k))return;sessionStorage.setItem('nfm_v_'+k,'1')}catch(e){}
+  if(!LIVE){const v=store.get('nfm_visits',{});v[k]=(v[k]||0)+1;store.set('nfm_visits',v);return}
+  try{await fdb.collection('stats').doc(k).set({n:firebase.firestore.FieldValue.increment(1),ts:Date.now()},{merge:true})}catch(e){}},
+ async visits(){const k=this.todayKey();
+  if(!LIVE){const v=store.get('nfm_visits',{});return{today:v[k]||0,total:Object.values(v).reduce((a,b)=>a+(+b||0),0)}}
+  try{const s=await fdb.collection('stats').get();let today=0,total=0;s.docs.forEach(d=>{const n=+d.data().n||0;total+=n;if(d.id===k)today=n});return{today,total}}catch(e){return{today:0,total:0}}}
 };
 
 function applyLang(){
