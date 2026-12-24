@@ -3,7 +3,7 @@ const D={ // key:[Kurdish, English, Arabic]
 store:['نایک فامیلی مۆڵ','Nike Family Mall','نايك فاميلي مول'],
 all:['هەموو','All','الكل'],men:['پیاوان','Men','رجال'],women:['ژنان','Women','نساء'],kids:['منداڵان','Kids','أطفال'],shoes:['پێڵاو','Shoes','أحذية'],acc:['ئەکسسوار','Accessories','إكسسوارات'],sale:['داشکاندن','Sale','تخفيضات'],
 search:['گەڕان بۆ بەرهەم یان ڕێژەی داشکاندن (20%)...','Search products or discount (20%)...','ابحث عن منتج أو نسبة خصم (20%)...'],
-heroT:['جلوبەرگی نوێ، هەموو خێزانەکەت','New styles for the whole family','أحدث الأزياء لكل العائلة'],
+heroT:['جلوبەرگی نوێ، بۆ هەموو خێزانەکەت','New styles for the whole family','أحدث الأزياء لكل العائلة'],
 heroS:['باشترین جۆر و نرخ بۆ پیاو، ژن و منداڵ','Quality clothing and shoes for men, women and kids','ملابس وأحذية عالية الجودة للرجال والنساء والأطفال'],
 shop:['بڕۆ بۆ بەرهەمەکان','Shop now','تسوق الآن'],
 nHome:['سەرەتا','Home','الرئيسية'],nShop:['بەرهەمەکان','Shop','المنتجات'],nOffer:['ئۆفەر','Offer','العرض'],nWhy:['بۆچی ئێمە','Why us','لماذا نحن'],nLoc:['ناونیشان','Location','الموقع'],
