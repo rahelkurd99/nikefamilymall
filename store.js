@@ -19,7 +19,7 @@ const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><
 document.documentElement.classList.add('js');
 if(!location.hash){if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0)}
 const $=id=>document.getElementById(id);
-let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),favs=store.get('nfm_favs',[]),cur=null,sel={size:'',size2:'',part:'both',color:'',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
+let P=[],S={...DEF},cat='all',cart=store.get('nfm2_cart',[]),favs=store.get('nfm_favs',[]),cur=null,sel={size:'',size2:'',part:'both',color:'',color2:'',focus:'shared',qty:1,i:0},U=null,myC=[],myO=[],selC='',oNote='',acctMode='in';
 let sub='all',gen='all',discPct='all',loaded=false;
 
 const epi=p=>effPriceInfo(p,S);
@@ -36,17 +36,48 @@ const ph=p=>`<div class="ph" style="${p.img?`background-image:url(${p.img})`:''}
 
 const PH={};
 async function loadPh(p){if(PH[p.id])return PH[p.id];let m={};try{m=await DB.photos(p.id)}catch(e){}PH[p.id]=m;return m}
-const vOf=(p,c)=>c?(p.variants||[]).find(v=>v.color===c):null;
-const vqty=(p,c)=>{const v=vOf(p,c);return v&&v.qty!=null&&v.qty!==''?Math.max(0,+v.qty):Infinity};
-const sqtyOf=(p,color,sz)=>{const v=vOf(p,color);if(v&&v.szq&&sz&&v.szq[sz]!==undefined&&v.szq[sz]!==null&&v.szq[sz]!=='')return Math.max(0,+v.szq[sz]);return Infinity};
-const sizeSold=(p,color,sz)=>{if(color)return sqtyOf(p,color,sz)<=0;const vs=(p.variants||[]).filter(v=>v.color);return vs.length?vs.every(v=>sqtyOf(p,v.color,sz)<=0):false};
-const capQ=(p,color,sz,mode)=>{const baseQ=hasParts(p)?(mode==='p0'?partQty(p,0):(mode==='p1'?partQty(p,1):Math.min(partQty(p,0),partQty(p,1)))):stockOf(p);return Math.min(50,baseQ,vqty(p,color),sqtyOf(p,color,sz))};
-const gimgs=(p,color)=>{const ph=PH[p.id]||{},vs=p.variants||[],v=vOf(p,color);
-  if(v&&ph[v.vid]&&ph[v.vid].length)return ph[v.vid];
-  if(ph.shared&&ph.shared.length)return ph.shared;
-  if(!color){const f=vs.find(x=>ph[x.vid]&&ph[x.vid].length);if(f)return ph[f.vid]}
-  if(p.imgs&&p.imgs.length)return p.imgs;
-  return p.img?[p.img]:[]};
+const vOf=(p,c,idx)=>{const vs=idx===0||idx===1?pVars(p,idx):(p.variants||[]);return c?vs.find(v=>v.color===c):null};
+const vqty=(p,c,idx)=>{const v=vOf(p,c,idx);return v&&v.qty!=null&&v.qty!==''?Math.max(0,+v.qty):Infinity};
+const sqtyOf=(p,color,sz,idx)=>{const v=vOf(p,color,idx);if(v&&v.szq&&sz&&v.szq[sz]!==undefined&&v.szq[sz]!==null&&v.szq[sz]!=='')return Math.max(0,+v.szq[sz]);return Infinity};
+const sizeSold=(p,color,sz,idx)=>{if(color)return sqtyOf(p,color,sz,idx)<=0;const vs=(idx===0||idx===1?pVars(p,idx):(p.variants||[])).filter(v=>v.color);return vs.length?vs.every(v=>sqtyOf(p,v.color,sz,idx)<=0):false};
+const capQ=(p,color,sz,mode,color2,sz2)=>{
+  if(hasParts(p)){
+    const q0=Math.min(partQty(p,0),vqty(p,color,0),sqtyOf(p,color,sz,0));
+    const q1=Math.min(partQty(p,1),vqty(p,color2,1),sqtyOf(p,color2,sz2,1));
+    const bq=mode==='p0'?q0:(mode==='p1'?q1:Math.min(q0,q1));
+    return Math.min(50,bq);
+  }
+  return Math.min(50,stockOf(p),vqty(p,color),sqtyOf(p,color,sz));
+};
+
+function gimgs(p,x){
+  const ph=PH[p.id]||{};
+  if(!hasParts(p)){
+    const color=typeof x==='string'?x:(x&&x.color||''),vs=p.variants||[],v=vOf(p,color);
+    if(v&&ph[v.vid]&&ph[v.vid].length)return ph[v.vid];
+    if(ph.shared&&ph.shared.length)return ph.shared;
+    if(!color){const f=vs.find(vv=>ph[vv.vid]&&ph[vv.vid].length);if(f)return ph[f.vid]}
+    if(p.imgs&&p.imgs.length)return p.imgs;
+    return p.img?[p.img]:[];
+  }
+  const st=x||sel,imS=ph.shared||[];
+  const v0=vOf(p,st.color,0),v1=vOf(p,st.color2,1);
+  const im0=(v0&&ph[v0.vid]&&ph[v0.vid].length)?ph[v0.vid]:[];
+  const im1=(v1&&ph[v1.vid]&&ph[v1.vid].length)?ph[v1.vid]:[];
+  const allOf=idx=>pVars(p,idx).reduce((a,vv)=>a.concat(ph[vv.vid]||[]),[]);
+  let out=[];
+  if(st.part==='p0')out=im0.length?im0:[...imS,...allOf(0)];
+  else if(st.part==='p1')out=im1.length?im1:[...imS,...allOf(1)];
+  else{
+    if(st.focus==='p0'&&im0.length)out=[...im0,...im1,...imS];
+    else if(st.focus==='p1'&&im1.length)out=[...im1,...im0,...imS];
+    else out=[...imS,...im0,...im1];
+    if(!out.length)out=[...allOf(0),...allOf(1)];
+  }
+  out=[...new Set(out.filter(Boolean))];
+  return out.length?out:(p.img?[p.img]:[]);
+}
+
 const TYPES_G=['training','running','football','basketball','tennis','sportswear','casual','swimming'],TYPES_S=['running','training','casual','lifestyle','basketball','tennis','football'],GENS=['men','women','kids'];
 const skel=n=>Array.from({length:n},()=>'<div class="card sk"><div class="ph"></div><div class="info"><i></i><i></i></div></div>').join('');
 const ptypes=p=>p.types||[];
@@ -58,7 +89,15 @@ const prodLink=p=>location.href.split('#')[0].split('?')[0]+'?p='+encodeURICompo
 function askMsg(p,x){const isS=hasParts(p),inf=isS?partPriceInfo(p,S,(x&&x.part)||'both'):epi(p),pr=inf.price;
   const pLbl=isS?(x&&x.part==='p0'?pnamePart(p.parts[0]):(x&&x.part==='p1'?pnamePart(p.parts[1]):t('buyBoth'))):'';
   const L=[t('waAsk'),'🛍 '+pname(p)+(pLbl?' ('+pLbl+')':''),pcats(p).length?'📂 '+t('waCat')+': '+pcats(p).map(c=>t(c)).join(lang==='en'?', ':'، '):'',pr>0?'💲 '+t('waPrice')+': '+fmt(pr)+(inf.pct?` (-${inf.pct}%)`:''):''];
-  if(x&&x.size)L.push('📏 '+t('size')+': '+x.size+(x.size2?' / '+x.size2:''));if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color));
+  if(!isS){if(x&&x.size)L.push('📏 '+t('size')+': '+x.size);if(x&&x.color)L.push('🎨 '+t('color')+': '+cname(x.color))}
+  else if(x){
+    if(x.part==='p0'){if(x.color)L.push('🎨 '+t('color')+': '+cname(x.color));if(x.size)L.push('📏 '+t('size')+': '+x.size)}
+    else if(x.part==='p1'){if(x.color2)L.push('🎨 '+t('color')+': '+cname(x.color2));if(x.size2)L.push('📏 '+t('size')+': '+x.size2)}
+    else{
+      if(x.color||x.size)L.push('👕 '+pnamePart(p.parts[0])+': '+[x.color?cname(x.color):'',x.size].filter(Boolean).join(' · '));
+      if(x.color2||x.size2)L.push('👖 '+pnamePart(p.parts[1])+': '+[x.color2?cname(x.color2):'',x.size2].filter(Boolean).join(' · '));
+    }
+  }
   L.push('🔗 '+prodLink(p));return L.filter(Boolean).join('\n')}
 
 function applyTheme(){
@@ -142,25 +181,46 @@ function openP(id,keep){
   const mdl=$('modal'),opening=!mdl.classList.contains('open'),isS=hasParts(cur);
   if(!keep){
     const defPart=isS?(!partSold(cur,'both')?'both':(!partSold(cur,'p0')?'p0':'p1')):'both';
-    sel={size:'',size2:'',part:defPart,color:'',qty:1,i:0};
+    sel={size:'',size2:'',part:defPart,color:'',color2:'',focus:'shared',qty:1,i:0};
   }
-  const firstLoad=!PH[cur.id],im=gimgs(cur,sel.color);if(sel.i>=im.length)sel.i=0;
-  const ph0=PH[cur.id]||{},hasC=cur.colors&&cur.colors.length;
+  const firstLoad=!PH[cur.id],im=gimgs(cur,sel);if(sel.i>=im.length)sel.i=0;
+  const ph0=PH[cur.id]||{};
   const inf=isS?partPriceInfo(cur,S,sel.part):epi(cur),pr=inf.price,ol=inf.old,pc=inf.pct;
   const partSz=idx=>isS&&cur.parts[idx]&&cur.parts[idx].sizes&&cur.parts[idx].sizes.length?cur.parts[idx].sizes:(cur.sizes||[]);
-  const sz1=isS?(sel.part==='p1'?partSz(1):partSz(0)):(cur.sizes||[]),sz2=isS&&sel.part==='both'?partSz(1):[];
-  const colorBtn=c=>{const v=vOf(cur,c),th=v&&ph0[v.vid]&&ph0[v.vid][0],so=vqty(cur,c)<=0||(sel.size&&sqtyOf(cur,c,sel.size)<=0);
-    return`<button class="cbtn ${c===sel.color?'on':''} ${so?'so':''}" data-color="${esc(c)}" ${so?'disabled':''} title="${esc(cname(c))}${so?' - '+t('soldOut'):''}" aria-label="${esc(cname(c))}">${th?`<span class="cimg" style="background-image:url(${th})"></span>`:`<span class="cdot" style="background:${cbg(c)}"></span>`}</button>`};
-  const sizeBtn=(z,curZ,attr)=>{const so=sizeSold(cur,sel.color,z);return`<button class="sbtn ${z===curZ?'on':''} ${so?'so':''}" ${attr}="${esc(z)}" ${so?'disabled':''}>${esc(z)}</button>`};
+  const colsOf=idx=>{const vs=idx===0||idx===1?pVars(cur,idx):(cur.variants||[]);const cs=vs.map(v=>v.color).filter(Boolean);return cs.length?cs:(!isS?(cur.colors||[]):[])};
+  const cBtn=(c,curC,curZ,attr,idx)=>{const v=vOf(cur,c,idx),th=v&&ph0[v.vid]&&ph0[v.vid][0],so=vqty(cur,c,idx)<=0||(curZ&&sqtyOf(cur,c,curZ,idx)<=0);
+    return`<button class="cbtn ${c===curC?'on':''} ${so?'so':''}" ${attr}="${esc(c)}" ${so?'disabled':''} title="${esc(cname(c))}${so?' - '+t('soldOut'):''}" aria-label="${esc(cname(c))}">${th?`<span class="cimg" style="background-image:url(${th})"></span>`:`<span class="cdot" style="background:${cbg(c)}"></span>`}</button>`};
+  const sBtn=(z,curZ,curC,attr,idx)=>{const so=sizeSold(cur,curC,z,idx);return`<button class="sbtn ${z===curZ?'on':''} ${so?'so':''}" ${attr}="${esc(z)}" ${so?'disabled':''}>${esc(z)}</button>`};
+
+  let optHtml='';
+  if(!isS){
+    const cs=colsOf(-1),sz=cur.sizes||[];
+    if(cs.length)optHtml+=`<div class="blk"><div class="bl"><b>${t('color')}</b><span>${sel.color?esc(cname(sel.color)):''}</span></div><div class="cbtns">${cs.map(c=>cBtn(c,sel.color,sel.size,'data-color',-1)).join('')}</div></div>`;
+    if(sz.length)optHtml+=`<div class="blk"><div class="bl"><b>${t('size')}</b></div><div class="sgrid">${sz.map(z=>sBtn(z,sel.size,sel.color,'data-size',-1)).join('')}</div></div>`;
+  }else{
+    optHtml+=`<div class="blk"><div class="bl"><b>${t('buyOpt')}</b></div><div class="part-tabs">
+      <button type="button" class="part-btn ${sel.part==='both'?'on':''} ${partSold(cur,'both')?'so':''}" data-part="both" ${partSold(cur,'both')?'disabled':''}><b>${t('buyBoth')}</b><span>${partSold(cur,'both')?t('soldOut'):fmt(partPriceInfo(cur,S,'both').price)}</span></button>
+      <button type="button" class="part-btn ${sel.part==='p0'?'on':''} ${partSold(cur,'p0')?'so':''}" data-part="p0" ${partSold(cur,'p0')?'disabled':''}><b>${esc(pnamePart(cur.parts[0]))}</b><span>${partSold(cur,'p0')?t('soldOut'):fmt(partPriceInfo(cur,S,'p0').price)}</span></button>
+      <button type="button" class="part-btn ${sel.part==='p1'?'on':''} ${partSold(cur,'p1')?'so':''}" data-part="p1" ${partSold(cur,'p1')?'disabled':''}><b>${esc(pnamePart(cur.parts[1]))}</b><span>${partSold(cur,'p1')?t('soldOut'):fmt(partPriceInfo(cur,S,'p1').price)}</span></button>
+    </div></div>`;
+    if(sel.part==='both'||sel.part==='p0'){
+      const c0=colsOf(0),sz0=partSz(0),lbl=esc(pnamePart(cur.parts[0]));
+      if(c0.length||sz0.length)optHtml+=`<div class="part-pick">${sel.part==='both'?`<b class="pp-h">👕 ${lbl}</b>`:''}
+        ${c0.length?`<div class="blk"><div class="bl"><b>${t('color')}</b><span>${sel.color?esc(cname(sel.color)):''}</span></div><div class="cbtns">${c0.map(c=>cBtn(c,sel.color,sel.size,'data-color',0)).join('')}</div></div>`:''}
+        ${sz0.length?`<div class="blk"><div class="bl"><b>${t('size')}</b></div><div class="sgrid">${sz0.map(z=>sBtn(z,sel.size,sel.color,'data-size',0)).join('')}</div></div>`:''}
+      </div>`;
+    }
+    if(sel.part==='both'||sel.part==='p1'){
+      const c1=colsOf(1),sz1=partSz(1),lbl=esc(pnamePart(cur.parts[1]));
+      if(c1.length||sz1.length)optHtml+=`<div class="part-pick">${sel.part==='both'?`<b class="pp-h">👖 ${lbl}</b>`:''}
+        ${c1.length?`<div class="blk"><div class="bl"><b>${t('color')}</b><span>${sel.color2?esc(cname(sel.color2)):''}</span></div><div class="cbtns">${c1.map(c=>cBtn(c,sel.color2,sel.size2,'data-color2',1)).join('')}</div></div>`:''}
+        ${sz1.length?`<div class="blk"><div class="bl"><b>${t('size')}</b></div><div class="sgrid">${sz1.map(z=>sBtn(z,sel.size2,sel.color2,'data-size2',1)).join('')}</div></div>`:''}
+      </div>`;
+    }
+  }
+
   const curSold=isS?partSold(cur,sel.part):soldOut(cur);
   const bd=`${pc?`<em class="badge">-${pc}%</em>`:''}${isNew(cur)?`<em class="badge new">${t('new')}</em>`:''}${soldOut(cur)?`<em class="soldtag">${t('soldOut')}</em>`:''}`;
-  const partsHtml=isS?`<div class="blk"><div class="bl"><b>${t('buyOpt')}</b></div><div class="part-tabs">
-    <button type="button" class="part-btn ${sel.part==='both'?'on':''} ${partSold(cur,'both')?'so':''}" data-part="both" ${partSold(cur,'both')?'disabled':''}><b>${t('buyBoth')}</b><span>${partSold(cur,'both')?t('soldOut'):fmt(partPriceInfo(cur,S,'both').price)}</span></button>
-    <button type="button" class="part-btn ${sel.part==='p0'?'on':''} ${partSold(cur,'p0')?'so':''}" data-part="p0" ${partSold(cur,'p0')?'disabled':''}><b>${esc(pnamePart(cur.parts[0]))}</b><span>${partSold(cur,'p0')?t('soldOut'):fmt(partPriceInfo(cur,S,'p0').price)}</span></button>
-    <button type="button" class="part-btn ${sel.part==='p1'?'on':''} ${partSold(cur,'p1')?'so':''}" data-part="p1" ${partSold(cur,'p1')?'disabled':''}><b>${esc(pnamePart(cur.parts[1]))}</b><span>${partSold(cur,'p1')?t('soldOut'):fmt(partPriceInfo(cur,S,'p1').price)}</span></button>
-  </div></div>`:'';
-  const szHtml1=sz1.length?`<div class="blk"><div class="bl"><b>${isS?(sel.part==='both'?esc(pnamePart(cur.parts[0]))+' · ':'')+t('size'):t('size')}</b></div><div class="sgrid">${sz1.map(z=>sizeBtn(z,sel.size,'data-size')).join('')}</div></div>`:'';
-  const szHtml2=sz2.length?`<div class="blk"><div class="bl"><b>${esc(pnamePart(cur.parts[1]))} · ${t('size')}</b></div><div class="sgrid">${sz2.map(z=>sizeBtn(z,sel.size2,'data-size2')).join('')}</div></div>`:'';
   mdl.classList.add('pdp');
   $('box').innerHTML=`<div class="pdpbar"><button class="back" data-close="1" aria-label="back"><span>${t('back')}</span></button><b>${esc(pname(cur))}</b><button type="button" class="pill favpdp ${favs.includes(cur.id)?'on':''}" data-fav="${esc(cur.id)}">♥</button></div>
   <div class="pdpgrid">
@@ -170,9 +230,7 @@ function openP(id,keep){
     <div class="cats">${pcats(cur).map(c=>`<span class="tag g-${c}">${t(c)}</span>`).join('')}${ptypes(cur).map(k=>`<span class="tag ty">${t(k)}</span>`).join('')}</div>
     <h1 class="pname">${esc(pname(cur))}</h1>
     <div class="pprice">${pr>0?`<span class="price">${fmt(pr)}</span>${ol>pr?`<span class="old">${fmt(ol)}</span>`:''}${pc?`<em class="badge inline">-${pc}%</em>`:''}`:`<span class="askp">${t('askPrice')}</span>`}</div>
-    ${partsHtml}
-    ${hasC?`<div class="blk"><div class="bl"><b>${t('color')}</b><span>${sel.color?esc(cname(sel.color)):''}</span></div><div class="cbtns">${cur.colors.map(colorBtn).join('')}</div></div>`:''}
-    ${szHtml1}${szHtml2}
+    ${optHtml}
     <div class="buy">${curSold||pr<=0?`<p class="${curSold?'soldmsg':'askmsg'}">${curSold?t('soldMsg'):t('askPriceMsg')}</p>`:`<p id="warn" class="warn"></p><div class="buyrow"><div class="qty"><button data-q="-1">−</button><span>${sel.qty}</span><button data-q="1">+</button></div><button class="btn big" id="addBtn">${t('add')} · ${fmt(pr*sel.qty)}</button></div>`}
      <a class="btn alt wab" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(askMsg(cur,sel))}">💬 ${t('waAskBtn')}</a></div>
     ${cur.desc&&(cur.desc[lang]||cur.desc.en||cur.desc.ku)?`<div class="desc">${esc(cur.desc[lang]||cur.desc.en||cur.desc.ku)}</div>`:''}
@@ -184,10 +242,10 @@ function openP(id,keep){
   if(firstLoad)loadPh(cur).then(()=>{if(cur&&cur.id===id&&mdl.classList.contains('open'))openP(id,true)});
 }
 let lbI=0;
-function lbShow(){const im=cur?gimgs(cur,sel.color):[];if(!im.length)return;lbI=(lbI+im.length)%im.length;$('lbimg').src=im[lbI];$('lb').hidden=false}
+function lbShow(){const im=cur?gimgs(cur,sel):[];if(!im.length)return;lbI=(lbI+im.length)%im.length;$('lbimg').src=im[lbI];$('lb').hidden=false}
 let tch=null;
 document.addEventListener('touchstart',e=>{const z=e.target.closest&&e.target.closest('.gmain,#lb');tch=z?{x:e.touches[0].clientX,lb:!!e.target.closest('#lb')}:null},{passive:true});
-document.addEventListener('touchend',e=>{if(!tch||!cur)return;const dx=e.changedTouches[0].clientX-tch.x;if(Math.abs(dx)>50){const im=gimgs(cur,sel.color);if(im.length>1){const d=dx<0?1:-1;if(tch.lb){lbI+=d;lbShow()}else{sel.i=(sel.i+d+im.length)%im.length;openP(cur.id,true)}}}tch=null},{passive:true});
+document.addEventListener('touchend',e=>{if(!tch||!cur)return;const dx=e.changedTouches[0].clientX-tch.x;if(Math.abs(dx)>50){const im=gimgs(cur,sel);if(im.length>1){const d=dx<0?1:-1;if(tch.lb){lbI+=d;lbShow()}else{sel.i=(sel.i+d+im.length)%im.length;openP(cur.id,true)}}}tch=null},{passive:true});
 window.addEventListener('popstate',()=>{if($('lb')&&!$('lb').hidden){$('lb').hidden=true;return}document.querySelectorAll('.modal,.drawer').forEach(x=>x.classList.remove('open'))});
 
 function drawCart(){
@@ -290,25 +348,46 @@ document.addEventListener('click',e=>{
   else if(g('#signOut')){DB.signOut().then(closeAll)}
   else if(g('#place')){place()}
   else if(g('.card')){openP(g('.card').dataset.id)}
-  else if(g('[data-gnav]')){const im=gimgs(cur,sel.color);sel.i=(sel.i+ +g('[data-gnav]').dataset.gnav+im.length)%im.length;openP(cur.id,true)}
-  else if(g('[data-zoom]')){if(gimgs(cur,sel.color).length){lbI=sel.i;lbShow()}}
+  else if(g('[data-gnav]')){const im=gimgs(cur,sel);sel.i=(sel.i+ +g('[data-gnav]').dataset.gnav+im.length)%im.length;openP(cur.id,true)}
+  else if(g('[data-zoom]')){if(gimgs(cur,sel).length){lbI=sel.i;lbShow()}}
   else if(g('[data-lbp]')){lbI+= +g('[data-lbp]').dataset.lbp;lbShow()}
   else if(g('[data-lbx]')||e.target.id==='lb'){$('lb').hidden=true}
   else if(g('[data-gi]')){sel.i=+g('[data-gi]').dataset.gi;openP(cur.id,true)}
-  else if(g('[data-part]')){sel.part=g('[data-part]').dataset.part;sel.size='';sel.size2='';sel.qty=1;openP(cur.id,true)}
-  else if(g('[data-size]')){sel.size=g('[data-size]').dataset.size;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size,sel.part)));openP(cur.id,true)}
-  else if(g('[data-size2]')){sel.size2=g('[data-size2]').dataset.size2;openP(cur.id,true)}
-  else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;sel.i=0;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size,sel.part)));openP(cur.id,true)}
-  else if(g('[data-q]')){const mx=capQ(cur,sel.color,sel.size,sel.part),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
+  else if(g('[data-part]')){sel.part=g('[data-part]').dataset.part;sel.size='';sel.size2='';sel.focus=sel.part;sel.i=0;sel.qty=1;openP(cur.id,true)}
+  else if(g('[data-size]')){sel.size=g('[data-size]').dataset.size;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size,sel.part,sel.color2,sel.size2)));openP(cur.id,true)}
+  else if(g('[data-size2]')){sel.size2=g('[data-size2]').dataset.size2;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size,sel.part,sel.color2,sel.size2)));openP(cur.id,true)}
+  else if(g('[data-color]')){sel.color=g('[data-color]').dataset.color;sel.focus=hasParts(cur)?'p0':'shared';sel.i=0;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size,sel.part,sel.color2,sel.size2)));openP(cur.id,true)}
+  else if(g('[data-color2]')){sel.color2=g('[data-color2]').dataset.color2;sel.focus='p1';sel.i=0;sel.qty=Math.max(1,Math.min(sel.qty,capQ(cur,sel.color,sel.size,sel.part,sel.color2,sel.size2)));openP(cur.id,true)}
+  else if(g('[data-q]')){const mx=capQ(cur,sel.color,sel.size,sel.part,sel.color2,sel.size2),w=sel.qty+ +g('[data-q]').dataset.q;sel.qty=Math.max(1,Math.min(mx,w));openP(cur.id,true);if(w>mx&&$('warn'))$('warn').textContent=t('maxQ')}
   else if(g('#addBtn')){
-    const isS=hasParts(cur),partSz=idx=>isS&&cur.parts[idx]&&cur.parts[idx].sizes&&cur.parts[idx].sizes.length?cur.parts[idx].sizes:(cur.sizes||[]);
-    const sz1=isS?(sel.part==='p1'?partSz(1):partSz(0)):(cur.sizes||[]),sz2=isS&&sel.part==='both'?partSz(1):[];
-    if((sz1.length&&!sel.size)||(sz2.length&&!sel.size2)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
+    const isS=hasParts(cur);
     if((isS?partSold(cur,sel.part):soldOut(cur))||!hasPrice(cur))return;
-    const partKey=isS?sel.part:'';
-    const szStr=(isS&&sel.part==='both')?[sz1.length?pnamePart(cur.parts[0])+': '+sel.size:'',sz2.length?pnamePart(cur.parts[1])+': '+sel.size2:''].filter(Boolean).join(' / '):sel.size;
-    const f=cart.find(i=>i.id===cur.id&&i.size===szStr&&i.color===sel.color&&(i.part||'')===partKey);
-    f?f.qty=Math.min(capQ(cur,sel.color,sel.size,sel.part),f.qty+sel.qty):cart.push({id:cur.id,size:szStr,color:sel.color,code:(vOf(cur,sel.color)||{}).code||'',qty:sel.qty,part:partKey});
+    let szStr='',colStr='',codeStr='',partKey='';
+    if(!isS){
+      if((cur.sizes&&cur.sizes.length&&!sel.size)||(cur.colors&&cur.colors.length&&!sel.color)){$('warn').textContent=t('pick');return}
+      szStr=sel.size;colStr=sel.color;codeStr=(vOf(cur,sel.color)||{}).code||'';
+    }else{
+      partKey=sel.part;
+      const partSz=idx=>cur.parts[idx]&&cur.parts[idx].sizes&&cur.parts[idx].sizes.length?cur.parts[idx].sizes:(cur.sizes||[]);
+      const c0=pVars(cur,0).map(v=>v.color).filter(Boolean),c1=pVars(cur,1).map(v=>v.color).filter(Boolean);
+      const sz0=partSz(0),sz1=partSz(1);
+      if(sel.part==='p0'){
+        if((c0.length&&!sel.color)||(sz0.length&&!sel.size)){$('warn').textContent=t('pick');return}
+        szStr=sel.size;colStr=sel.color;codeStr=(vOf(cur,sel.color,0)||{}).code||'';
+      }else if(sel.part==='p1'){
+        if((c1.length&&!sel.color2)||(sz1.length&&!sel.size2)){$('warn').textContent=t('pick');return}
+        szStr=sel.size2;colStr=sel.color2;codeStr=(vOf(cur,sel.color2,1)||{}).code||'';
+      }else{
+        if((c0.length&&!sel.color)||(c1.length&&!sel.color2)||(sz0.length&&!sel.size)||(sz1.length&&!sel.size2)){$('warn').textContent=t('pick');return}
+        const t0=[sel.color?cname(sel.color):'',sel.size].filter(Boolean).join(' · ');
+        const t1=[sel.color2?cname(sel.color2):'',sel.size2].filter(Boolean).join(' · ');
+        szStr=[t0?pnamePart(cur.parts[0])+': '+t0:'',t1?pnamePart(cur.parts[1])+': '+t1:''].filter(Boolean).join(' / ');
+        codeStr=[(vOf(cur,sel.color,0)||{}).code,(vOf(cur,sel.color2,1)||{}).code].filter(Boolean).join(' + ');
+      }
+    }
+    const f=cart.find(i=>i.id===cur.id&&i.size===szStr&&(i.color||'')===colStr&&(i.part||'')===partKey);
+    const mx=capQ(cur,sel.color,sel.size,sel.part,sel.color2,sel.size2);
+    f?f.qty=Math.min(mx,f.qty+sel.qty):cart.push({id:cur.id,size:szStr,color:colStr,code:codeStr,qty:sel.qty,part:partKey});
     $('modal').classList.remove('open');saveCart();toast(t('addedToast'));$('drawer').classList.add('open');drawCart();
   }
   else if(g('[data-cq]')){const[n,d]=g('[data-cq]').dataset.cq.split(':');const pp=P.find(x=>x.id===cart[n].id);cart[n].qty=Math.max(1,Math.min(pp?capQ(pp,cart[n].color,cart[n].size,cart[n].part):50,cart[n].qty+ +d));saveCart()}
