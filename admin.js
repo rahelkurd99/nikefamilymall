@@ -36,7 +36,7 @@ Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navP
 
 let page='products',szList=[],role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
 let vState={main:[],p0:[],p1:[]},vAct={main:null,p0:null,p1:null},pasteTarget={k:'main',vi:-1};
-let discQ='',discF='all',discSel=new Set(),discBusy=false;
+let discQ='',discF='all',discSel=new Set(),discBusy=false,visits={today:0,total:0};
 
 const readSizes=()=>[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat((($('sizes')||{}).value||'').split(',').map(x=>x.trim()).filter(Boolean)))];
 const szListFor=k=>{if(k==='p0'||k==='p1'){const el=$(k==='p0'?'pt0sz':'pt1sz');const a=(el?el.value:'').split(',').map(x=>x.trim()).filter(Boolean);return a.length?a:szList}return szList};
@@ -53,7 +53,7 @@ const PERM={products:['owner','admin','staff'],orders:['owner','admin','staff'],
 const can=k=>!DB.live||(PERM[k]||[]).includes(role);
 const isTeam=u=>['owner','admin','staff'].includes(u.role);
 const meBar=()=>DB.live?`<div class="panel me"><span>👤 <b dir="ltr">${esc(gUser&&gUser.email||'')}</b></span> <span class="rb r-${role}">${t('r_'+role)}</span><button class="pill" data-out="1">${t('logout')}</button></div>`:'';
-const ustats=()=>{const n=Date.now(),d=864e5;return[[t('uAllN'),users.length],[t('uNew'),users.filter(u=>u.ts>n-d).length],[t('uActive'),users.filter(u=>u.lastLogin>n-d).length],[t('uTeam'),users.filter(isTeam).length],[t('uBlockedN'),users.filter(u=>u.status==='blocked').length]].map(([l,c])=>`<div><b>${c}</b><small>${l}</small></div>`).join('')};
+const ustats=()=>{const n=Date.now(),d=864e5;return[[t('vToday'),visits.today],[t('vTotal'),visits.total],[t('uAllN'),users.length],[t('uNew'),users.filter(u=>u.ts>n-d).length],[t('uActive'),users.filter(u=>u.lastLogin>n-d).length],[t('uTeam'),users.filter(isTeam).length],[t('uBlockedN'),users.filter(u=>u.status==='blocked').length]].map(([l,c])=>`<div><b>${c}</b><small>${l}</small></div>`).join('')};
 function usersRows(){
   const q=uq.trim().toLowerCase(),me=gUser?gUser.uid:'';
   const L=users.filter(u=>(!q||[u.name,u.email,u.phone].join(' ').toLowerCase().includes(q))&&(ufilter==='all'||(ufilter==='team'&&isTeam(u))||(ufilter==='cust'&&!isTeam(u))||(ufilter==='blocked'&&u.status==='blocked'))).sort((a,b)=>(b.lastLogin||b.ts||0)-(a.lastLogin||a.ts||0));
@@ -316,7 +316,8 @@ const app=document.getElementById('app'),$=id=>document.getElementById(id),v=id=
 async function render(){
   if(!ok){loginView();return}
   try{
-    [list,S]=await Promise.all([DB.products(),DB.settings()]);if(S&&S.catDone)catDone=Object.assign({},catDone,S.catDone);
+    [list,S,visits]=await Promise.all([DB.products(),DB.settings(),can('orders')?DB.visits():Promise.resolve({today:0,total:0})]);
+    if(S&&S.catDone)catDone=Object.assign({},catDone,S.catDone);
     if(DB.live){users=can('users')?await DB.users():[];coups=can('coupons')?await DB.coupons():[]}
     panel();
   }catch(e){console.error(e);app.innerHTML='<div class="panel"><p style="color:#d62828">'+esc(e.message)+'</p></div>'}
@@ -439,7 +440,9 @@ function routeNow(){const h=(location.hash||'').slice(1);if(NAV.some(n=>n[0]===h
 function go(p){page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}}
 const navHtml=()=>`<nav class="anav">${NAV.filter(navOK).map(n=>`<a href="#${n[0]}" class="${page===n[0]?'on':''}" data-nav="${n[0]}"><span class="ni">${n[1]}</span><b>${t(n[2])}</b>${n[0]==='orders'?'<i class="nbadge" id="nbadge"></i>':''}</a>`).join('')}<a class="shoplink" href="index.html"><span class="ni">🛍</span><b>${t('navShop')}</b></a></nav>`;
 const ordersPanel=()=>`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`;
-const listPanel=()=>`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
+const listPanel=()=>`<div class="panel">
+   <div class="ustats"><div><b>${visits.today}</b><small>👁 ${t('vToday')}</small></div><div><b>${visits.total}</b><small>🌐 ${t('vTotal')}</small></div><div><b>${list.length}</b><small>📦 ${t('list')}</small></div></div>
+   <h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
    <input id="ls" type="search" placeholder="${t('searchL')}" value="${esc(lq)}" autocomplete="off">
    <div class="qg">${[['all','stAll'],['set','fSet'],['low','stLow'],['out','stOut'],['noimg','noImg']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
