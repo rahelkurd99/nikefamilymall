@@ -2,40 +2,37 @@ Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)'});Obje
 Object.assign(T.ku,{g_clothes:'جلوبەرگ',g_shoes:'پێڵاو (٢٩ - ٤٥)',g_kids:'منداڵان (تەمەن)',selAll:'هەموو',clr:'پاککردنەوە',szCustom:'قیاسی تر (بە کۆما جیا بکەرەوە)',catsL:'جۆرەکان (دەتوانیت چەند دانەیەک هەڵبژێریت)',descL:'وەسفی بەرهەم / نووسینی زیاتر (ئارەزووییە)',dKu:'وەسف بە کوردی',dEn:'وەسف بە ئینگلیزی',dAr:'وەسف بە عەرەبی',needCat:'تکایە لانیکەم یەک جۆر هەڵبژێرە'});
 Object.assign(T.en,{g_clothes:'Clothes',g_shoes:'Shoes (29 - 45)',g_kids:'Kids (age)',selAll:'All',clr:'Clear',szCustom:'Other sizes (separate with commas)',catsL:'Categories (you can pick more than one)',descL:'Product description / more details (optional)',dKu:'Description in Kurdish',dEn:'Description in English',dAr:'Description in Arabic',needCat:'Please pick at least one category'});
 Object.assign(T.ar,{g_clothes:'ملابس',g_shoes:'أحذية (29 - 45)',g_kids:'أطفال (العمر)',selAll:'الكل',clr:'مسح',szCustom:'مقاسات أخرى (افصل بينها بفواصل)',catsL:'الفئات (يمكنك اختيار أكثر من فئة)',descL:'وصف المنتج / تفاصيل أكثر (اختياري)',dKu:'الوصف بالكردية',dEn:'الوصف بالإنجليزية',dAr:'الوصف بالعربية',needCat:'يرجى اختيار فئة واحدة على الأقل'});
-Object.assign(T.ku,{quick:'هەڵبژاردنی خێرا لە بەرهەمەکانی دووکان',quickPh:'بگەڕێ... Quest، پێڵاو، جانتا',qAll:'هەموو',qShoes:'پێڵاو',qClothes:'جلوبەرگ',qAcc:'ئەکسسوار',qNone:'هیچ نەدۆزرایەوە',qAdded:'✓ زیادکراوە',qHint:'ناو بە سێ زمان و جۆرەکان خۆکارانە پڕ دەبنەوە. نرخ و ڕەنگ و وێنە خۆت دایبنێ.'});
-Object.assign(T.en,{quick:'Quick pick from the shop stock list',quickPh:'Search... Quest, shoes, bag',qAll:'All',qShoes:'Shoes',qClothes:'Clothes',qAcc:'Accessories',qNone:'Nothing found',qAdded:'✓ Added',qHint:'Names in 3 languages and categories are filled in automatically. Add the price, colors and photos yourself.'});
-Object.assign(T.ar,{quick:'اختيار سريع من قائمة مخزون المحل',quickPh:'ابحث... Quest، حذاء، حقيبة',qAll:'الكل',qShoes:'أحذية',qClothes:'ملابس',qAcc:'إكسسوارات',qNone:'لا توجد نتائج',qAdded:'✓ مضاف',qHint:'تُملأ الأسماء بالثلاث لغات والفئات تلقائياً. أضف السعر والألوان والصور بنفسك.'});
-Object.assign(T.ku,{code:'کۆدی بەرهەم',stock:'ژمارەی ماوە (ستۆک)',stockPh:'بۆ نموونە 12',stockHint:'ئەم ژمارەیە تەنها لێرە دەبینرێت. کاتێک ببێتە 0، لای کڕیار «نەماوە» دەردەکەوێت. بەتاڵی بهێڵەوە ئەگەر نەتەوێت بژمێردرێت.',searchL:'گەڕان بە کۆد یان ناو...',stAll:'هەموو',stLow:'کەم ماوە (٥ یان کەمتر)',stOut:'نەماوە'});
-Object.assign(T.en,{code:'Product code',stock:'Quantity in stock',stockPh:'e.g. 12',stockHint:'Only you see this number here. When it reaches 0 the customer sees "Out of stock". Leave empty if you do not want to track it.',searchL:'Search by code or name...',stAll:'All',stLow:'Low (5 or less)',stOut:'Out of stock'});
-Object.assign(T.ar,{code:'رمز المنتج',stock:'الكمية المتوفرة',stockPh:'مثلاً 12',stockHint:'هذا الرقم يظهر لك هنا فقط. عندما يصبح 0 يرى الزبون «نفذت الكمية». اتركه فارغاً إذا لا تريد تتبعه.',searchL:'ابحث بالرمز أو الاسم...',stAll:'الكل',stLow:'قليل (5 أو أقل)',stOut:'نفذت الكمية'});
-Object.assign(T.ku,{chosenC:'ڕەنگە هەڵبژێردراوەکان',noColors:'هیچ ڕەنگێک هەڵنەبژێردراوە (ئارەزووییە)',boardT:'تەختەی ڕەنگەکان - کلیک بکە بۆ هەڵبژاردن/لابردن',customT:'ڕەنگی دەستی (هەر ڕەنگێک)',addB:'زیادکردن',mixT:'ڕەنگی تێکەڵاو (وەک نیوەی ڕەش و نیوەی سپی)',mixA:'ڕەنگی یەکەم',mixB:'ڕەنگی دووەم',mixC:'ڕەنگی سێیەم (ئارەزووییە)',mixAdd:'زیادکردنی تێکەڵاو',mixReady:'تێکەڵاوی ئامادە',imgWork:'وێنەکان ئامادە دەکرێن...',imgBig:'وێنەکان زۆر قەبارەیان گەورەیە، هەندێکیان بسڕەوە',needName:'تکایە لانیکەم ناوێک بنووسە (بە هەر زمانێک)',optHint:'تەنها ناو پێویستە. هەموو خانەکانی تر ئارەزووین و دەتوانیت دواتر پڕیان بکەیتەوە.',imgNote:'وێنە: بێ سنوور. بۆ ئەوەی هەموو وێنەکان لە یەک بەرهەمدا جێ ببنەوە، خۆکارانە بچووک دەکرێنەوە.'});
-Object.assign(T.en,{chosenC:'Selected colors',noColors:'No color selected (optional)',boardT:'Color board - tap to select / remove',customT:'Custom color (any color)',addB:'Add',mixT:'Mixed color (e.g. half black, half white)',mixA:'First color',mixB:'Second color',mixC:'Third color (optional)',mixAdd:'Add mix',mixReady:'Ready-made mixes',imgWork:'Preparing photos...',imgBig:'The photos are too large, remove some',needName:'Please write at least one name (any language)',optHint:'Only a name is required. Every other field is optional and can be filled later.',imgNote:'Photos: no limit. To fit all photos in one product they are shrunk automatically.'});
-Object.assign(T.ar,{chosenC:'الألوان المختارة',noColors:'لم يتم اختيار لون (اختياري)',boardT:'لوحة الألوان - اضغط للاختيار / الإزالة',customT:'لون مخصص (أي لون)',addB:'إضافة',mixT:'لون مختلط (مثل نصف أسود ونصف أبيض)',mixA:'اللون الأول',mixB:'اللون الثاني',mixC:'اللون الثالث (اختياري)',mixAdd:'إضافة المزيج',mixReady:'مزيج جاهز',imgWork:'جاري تجهيز الصور...',imgBig:'حجم الصور كبير جداً، احذف بعضها',needName:'يرجى كتابة اسم واحد على الأقل (بأي لغة)',optHint:'الاسم فقط مطلوب. باقي الحقول اختيارية ويمكن ملؤها لاحقاً.',imgNote:'الصور: بلا حد. لكي تتسع كل الصور في منتج واحد يتم تصغيرها تلقائياً.'});
-Object.assign(T.ku,{typesL:'جۆری وەرزشی / بەکارهێنان (بۆ بەشەکانی پیاوان، ژنان، منداڵان و پێڵاو)',typesHint:'بۆ پێڵاو: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. بۆ جلوبەرگ: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
-Object.assign(T.en,{typesL:'Sport type / use (for the Men, Women, Kids and Shoes sections)',typesHint:'Shoes: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. Clothes: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
-Object.assign(T.ar,{typesL:'النوع الرياضي / الاستخدام (لأقسام الرجال والنساء والأطفال والأحذية)',typesHint:'الأحذية: Running, Training, Casual, Lifestyle, Basketball, Tennis, Football. الملابس: Training, Running, Football, Basketball, Tennis, Sportswear, Casual, Swimming.'});
+Object.assign(T.ku,{quick:'هەڵبژاردنی خێرا لە بەرهەمەکانی دووکان',quickPh:'بگەڕێ... Quest، پێڵاو، جانتا',qAll:'هەموو',qShoes:'پێڵاو',qClothes:'جلوبەرگ',qAcc:'ئەکسسوار',qNone:'هیچ نەدۆزرایەوە',qAdded:'✓ زیادکراوە',qHint:'ناو بە سێ زمان و جۆرەکان خۆکارانە پڕ دەبنەوە.'});
+Object.assign(T.en,{quick:'Quick pick from the shop stock list',quickPh:'Search... Quest, shoes, bag',qAll:'All',qShoes:'Shoes',qClothes:'Clothes',qAcc:'Accessories',qNone:'Nothing found',qAdded:'✓ Added',qHint:'Names in 3 languages and categories are filled automatically.'});
+Object.assign(T.ar,{quick:'اختيار سريع من قائمة مخزون المحل',quickPh:'ابحث... Quest، حذاء، حقيبة',qAll:'الكل',qShoes:'أحذية',qClothes:'ملابس',qAcc:'إكسسوارات',qNone:'لا توجد نتائج',qAdded:'✓ مضاف',qHint:'تُملأ الأسماء بالثلاث لغات والفئات تلقائياً.'});
+Object.assign(T.ku,{code:'کۆدی بەرهەم',stock:'ژمارەی ماوە (ستۆک)',stockPh:'بۆ نموونە 12',stockHint:'تەنها لێرە دەبینرێت. 0 = لای کڕیار «نەماوە» دەردەکەوێت.',searchL:'گەڕان بە کۆد یان ناو...',stAll:'هەموو',stLow:'کەم ماوە (٥ یان کەمتر)',stOut:'نەماوە'});
+Object.assign(T.en,{code:'Product code',stock:'Stock quantity',stockPh:'e.g. 12',stockHint:'Only visible here. 0 = customer sees "Out of stock".',searchL:'Search by code or name...',stAll:'All',stLow:'Low (5 or less)',stOut:'Out of stock'});
+Object.assign(T.ar,{code:'رمز المنتج',stock:'الكمية المتوفرة',stockPh:'مثلاً 12',stockHint:'يظهر لك هنا فقط. 0 = يرى الزبون «نفذت الكمية».',searchL:'ابحث بالرمز أو الاسم...',stAll:'الكل',stLow:'قليل (5 أو أقل)',stOut:'نفذت الكمية'});
+Object.assign(T.ku,{chosenC:'ڕەنگە هەڵبژێردراوەکان',noColors:'هیچ ڕەنگێک هەڵنەبژێردراوە',boardT:'تەختەی ڕەنگەکان',customT:'ڕەنگی دەستی',addB:'زیادکردن',mixT:'ڕەنگی تێکەڵاو',mixA:'ڕەنگی ١',mixB:'ڕەنگی ٢',mixC:'ڕەنگی ٣ (ئارەزووییە)',mixAdd:'زیادکردن',mixReady:'تێکەڵاوی ئامادە',imgWork:'وێنەکان ئامادە دەکرێن...',needName:'تکایە لانیکەم ناوێک بنووسە',optHint:'تەنها ناو پێویستە. خانەکانی تر ئارەزووین.',imgNote:'وێنەکان خۆکارانە قەبارەیان بچووک دەکرێتەوە تا خێرا باربن.'});
+Object.assign(T.en,{chosenC:'Selected colors',noColors:'No color selected',boardT:'Color board',customT:'Custom color',addB:'Add',mixT:'Mixed color',mixA:'Color 1',mixB:'Color 2',mixC:'Color 3 (optional)',mixAdd:'Add',mixReady:'Ready mixes',imgWork:'Preparing photos...',needName:'Please write at least one name',optHint:'Only a name is required. Everything else is optional.',imgNote:'Photos are automatically resized for fast loading.'});
+Object.assign(T.ar,{chosenC:'الألوان المختارة',noColors:'لم يتم اختيار لون',boardT:'لوحة الألوان',customT:'لون مخصص',addB:'إضافة',mixT:'لون مختلط',mixA:'اللون 1',mixB:'اللون 2',mixC:'اللون 3 (اختياري)',mixAdd:'إضافة',mixReady:'مزيج جاهز',imgWork:'جاري تجهيز الصور...',needName:'يرجى كتابة اسم واحد على الأقل',optHint:'الاسم فقط مطلوب، وباقي الحقول اختيارية.',imgNote:'يتم تصغير الصور تلقائياً لسرعة التحميل.'});
+Object.assign(T.ku,{typesL:'جۆری وەرزشی / بەکارهێنان',typesHint:'Running, Training, Casual, Lifestyle, Basketball, Tennis, Football, Sportswear, Swimming'});
+Object.assign(T.en,{typesL:'Sport type / use',typesHint:'Running, Training, Casual, Lifestyle, Basketball, Tennis, Football, Sportswear, Swimming'});
+Object.assign(T.ar,{typesL:'النوع الرياضي / الاستخدام',typesHint:'Running, Training, Casual, Lifestyle, Basketball, Tennis, Football, Sportswear, Swimming'});
 const TYPE_KEYS=['running','training','casual','lifestyle','basketball','tennis','football','sportswear','swimming'];
-Object.assign(T.ku,{users:'بەکارهێنەرەکان',uAllN:'هەموو',uNew:'نوێ (٢٤ کاتژمێر)',uActive:'چالاک (٢٤ کاتژمێر)',uTeam:'تیم',uBlockedN:'بلۆک',uAll:'هەموو',uTeamF:'تیم (خاوەن/بەڕێوەبەر/کارمەند)',uCust:'کڕیارەکان',uBlockedF:'بلۆککراوەکان',uSearch:'گەڕان بە ناو، ئیمەیڵ یان ژمارە...',uJoined:'تۆمارکرا',uLast:'دوایین چوونەژوورەوە',ordersN:'داواکاری',r_owner:'خاوەن',r_admin:'بەڕێوەبەر',r_staff:'کارمەند',r_customer:'کڕیار',r_blocked:'بلۆککراو',block:'بلۆک',unblock:'لابردنی بلۆک',you:'تۆ',cBlock:'ئەم کەسە بلۆک بکرێت؟ ناتوانێت ئۆردەر بدات و لە هەژمارەکەی دەردەکرێت.',cUnblock:'بلۆکی ئەم کەسە لابەرێت؟',cRole:'ڕۆڵی ئەم کەسە بگۆڕدرێت بۆ',cDelUser:'پڕۆفایلی ئەم کەسە بسڕدرێتەوە؟ (هەژمارەکەی لە Firebase Authentication ناسڕێتەوە)',rolesInfo:'ڕۆڵەکان چ دەسەڵاتێکیان هەیە؟',d_owner:'دەسەڵاتی تەواو: هەموو شتێک + ڕۆڵدان و کۆنترۆڵکردنی هەمووان.',d_admin:'بەرهەم، داواکاری، کۆپۆن، ڕێکخستنەکان، بینینی بەکارهێنەران و بلۆککردنی کڕیاران.',d_staff:'تەنها بەرهەم و داواکارییەکان.',d_customer:'کڕیاری ئاسایی، دەسەڵاتی بەڕێوەبردنی نییە.',d_blocked:'ناتوانێت ئۆردەر بدات و لە هەژمارەکەی دەردەکرێت.',noAdmin:'تۆ دەسەڵاتی ئەم بەشەت نییە'});
-Object.assign(T.en,{users:'Users',uAllN:'All',uNew:'New (24h)',uActive:'Active (24h)',uTeam:'Team',uBlockedN:'Blocked',uAll:'All',uTeamF:'Team (owner/admin/staff)',uCust:'Customers',uBlockedF:'Blocked',uSearch:'Search by name, e-mail or phone...',uJoined:'Joined',uLast:'Last sign-in',ordersN:'Orders',r_owner:'Owner',r_admin:'Admin',r_staff:'Staff',r_customer:'Customer',r_blocked:'Blocked',block:'Block',unblock:'Unblock',you:'you',cBlock:'Block this person? They cannot place orders and are signed out.',cUnblock:'Unblock this person?',cRole:'Change this person\'s role to',cDelUser:'Delete this person\'s profile? (the account stays in Firebase Authentication)',rolesInfo:'What can each role do?',d_owner:'Full control: everything + gives roles and controls everyone.',d_admin:'Products, orders, coupons, settings, sees users and blocks customers.',d_staff:'Products and orders only.',d_customer:'Normal customer, no management access.',d_blocked:'Cannot place orders and is signed out.',noAdmin:'You do not have access to this section'});
-Object.assign(T.ar,{users:'المستخدمون',uAllN:'الكل',uNew:'جدد (24 ساعة)',uActive:'نشطون (24 ساعة)',uTeam:'الفريق',uBlockedN:'محظورون',uAll:'الكل',uTeamF:'الفريق (مالك/مدير/موظف)',uCust:'الزبائن',uBlockedF:'المحظورون',uSearch:'ابحث بالاسم أو البريد أو الهاتف...',uJoined:'تاريخ التسجيل',uLast:'آخر دخول',ordersN:'الطلبات',r_owner:'المالك',r_admin:'مدير',r_staff:'موظف',r_customer:'زبون',r_blocked:'محظور',block:'حظر',unblock:'إلغاء الحظر',you:'أنت',cBlock:'هل تريد حظر هذا الشخص؟ لن يستطيع الطلب وسيتم تسجيل خروجه.',cUnblock:'إلغاء حظر هذا الشخص؟',cRole:'تغيير دور هذا الشخص إلى',cDelUser:'حذف ملف هذا الشخص؟ (يبقى الحساب في Firebase Authentication)',rolesInfo:'ماذا يستطيع كل دور؟',d_owner:'تحكم كامل: كل شيء + منح الأدوار والتحكم بالجميع.',d_admin:'المنتجات والطلبات والقسائم والإعدادات، يرى المستخدمين ويحظر الزبائن.',d_staff:'المنتجات والطلبات فقط.',d_customer:'زبون عادي بلا صلاحيات إدارة.',d_blocked:'لا يستطيع الطلب ويتم تسجيل خروجه.',noAdmin:'ليس لديك صلاحية لهذا القسم'});
-Object.assign(T.ku,{mainImg:'بیکە بە وێنەی سەرەکی',moveHint:'بۆ ڕیزکردنی وێنەکان: تیرەکان بەکاربهێنە یان وێنەکە ڕابکێشە. وێنەی یەکەم (★) وێنەی سەرەکییە.'});
-Object.assign(T.en,{mainImg:'Make main photo',moveHint:'To reorder photos: use the arrows or drag a photo. The first one (★) is the main photo.'});
-Object.assign(T.ar,{mainImg:'اجعلها الصورة الرئيسية',moveHint:'لترتيب الصور: استخدم الأسهم أو اسحب الصورة. الأولى (★) هي الصورة الرئيسية.'});
-Object.assign(T.ku,{dropT:'وێنەکان لێرە دابنێ، یان کلیک بکە بۆ هەڵبژاردن (Ctrl+V یش دەکرێت)',dropS:'هەر چەند وێنەیەک بە یەکجار',copyFrom:'وێنەی بەرهەمێکی تر بەکاربهێنە (بۆ ڕەنگی جیاوازی هەمان بەرهەم)',bulkT:'زیادکردنی وێنە بە کۆمەڵ (خێراترین ڕێگا)',bulkHint:'ناوی هەر وێنەیەک بکە بە کۆدی بەرهەمەکە، بۆ نموونە NKIM6368-001.jpg (وێنەی دووەم: NKIM6368-001_2.jpg). هەموو وێنەکان بە یەکجار هەڵبژێرە، خۆی بەرهەمەکە دەدۆزێتەوە.',bulkDrop:'وێنەکان لێرە دابنێ یان کلیک بکە بۆ هەڵبژاردنی هەموویان',bulkAdd:'زیادکردن بۆ وێنە کۆنەکان',bulkRep:'جێگۆڕکێ (وێنە کۆنەکان دەسڕێنەوە)',bulkOk:'دۆزرایەوە',bulkUn:'نەدۆزرایەوە - بەرهەمەکە خۆت هەڵبژێرە',bulkSave:'پاشەکەوتکردنی هەموو',bulkDone:'✓ وێنەی {n} بەرهەم نوێ کرانەوە',noImg:'بێ وێنە',pickProd:'— بەرهەم هەڵبژێرە —',bulkRead:'خوێندنەوەی وێنەکان...',bulkSaving:'پاشەکەوتکردن...'});
-Object.assign(T.en,{dropT:'Drop photos here or click to choose (Ctrl+V works too)',dropS:'Any number of photos at once',copyFrom:'Use the photos of another product (for another color of the same item)',bulkT:'Bulk photos (the fastest way)',bulkHint:'Name each photo with the product code, e.g. NKIM6368-001.jpg (second photo: NKIM6368-001_2.jpg). Choose all photos at once and each one finds its product.',bulkDrop:'Drop photos here or click to choose all of them',bulkAdd:'Add to existing photos',bulkRep:'Replace (delete the old photos)',bulkOk:'matched',bulkUn:'Not matched - choose the product yourself',bulkSave:'Save all',bulkDone:'✓ Photos updated for {n} products',noImg:'No photo',pickProd:'— choose product —',bulkRead:'Reading photos...',bulkSaving:'Saving...'});
-Object.assign(T.ar,{dropT:'اسحب الصور إلى هنا أو اضغط للاختيار (Ctrl+V يعمل أيضاً)',dropS:'أي عدد من الصور دفعة واحدة',copyFrom:'استخدم صور منتج آخر (للون مختلف من نفس المنتج)',bulkT:'إضافة صور بالجملة (أسرع طريقة)',bulkHint:'سمِّ كل صورة برمز المنتج مثل NKIM6368-001.jpg (الصورة الثانية: NKIM6368-001_2.jpg). اختر كل الصور دفعة واحدة وسيجد كل منها منتجه.',bulkDrop:'اسحب الصور إلى هنا أو اضغط لاختيارها كلها',bulkAdd:'إضافة إلى الصور الحالية',bulkRep:'استبدال (حذف الصور القديمة)',bulkOk:'مطابق',bulkUn:'غير مطابق - اختر المنتج بنفسك',bulkSave:'حفظ الكل',bulkDone:'✓ تم تحديث صور {n} منتج',noImg:'بدون صورة',pickProd:'— اختر المنتج —',bulkRead:'جاري قراءة الصور...',bulkSaving:'جاري الحفظ...'});
-Object.assign(T.ku,{vNoColor:'ڕەنگ دیاری نەکراوە',vPick:'کلیک بکە و دواتر ڕەنگێک لە تەختەکە هەڵبژێرە',vPhotos:'وێنەی ئەم ڕەنگە (ڕایبکێشە یان کلیک بکە)',vAdd:'جۆرێکی نوێ (ڕەنگێکی نوێ)',vHint:'ڕەنگی هەندێک جۆر دیاری نەکراوە. کلیک بکە لەسەر ڕەنگێک لە تەختەی خوارەوە.',vDelAsk:'ئەم جۆرە و وێنەکانی دەسڕێنەوە. دڵنیایت؟',vActHint:'⬇ ڕەنگەکە بۆ ئەو جۆرە دادەنرێت کە هەڵتبژاردووە',boardT2:'تەختەی ڕەنگەکان - کلیک بکە بۆ زیادکردنی جۆرێکی نوێ بەو ڕەنگە',vIntro:'هەر ڕەنگێک جۆرێکە لەناو هەمان بەرهەم: کۆد، ستۆک و وێنەی تایبەتی خۆی هەیە. ناو، نرخ، قیاس و وەسف تەنها یەکجار دەنووسرێت.',imgShared:'وێنەی هاوبەش (بۆ هەموو ڕەنگەکان)',imgNote2:'ئارەزووییە: تەنها ئەو وێنانە کە بۆ هەموو ڕەنگەکان دەشێن. وێنەی تایبەتی هەر ڕەنگێک لە ژێر خۆی دابنێ.',shared:'هاوبەش',qMark:'وەک زیادکراو دیاری بکە / لایببە',qVars:'ڕەنگ/کۆد',qsAll:'هەموو',qsTodo:'زیادنەکراوە',qsDone:'زیادکراوە',qMarkAll:'هەمووی دیاری بکە',qUnmarkAll:'هەمووی لابەرە',qHint2:'خانەی تیک: دیاریبکە کامیان زیاد کراون'});
-Object.assign(T.en,{vNoColor:'No color chosen',vPick:'Click, then choose a color on the board',vPhotos:'Photos of this color (drop or click)',vAdd:'New variant (new color)',vHint:'Some variants have no color. Click a color on the board below.',vDelAsk:'This variant and its photos will be deleted. Sure?',vActHint:'⬇ The color goes to the variant you selected',boardT2:'Color board - click to add a new variant with that color',vIntro:'Each color is a variant of the same product: its own code, stock and photos. Name, price, sizes and description are written only once.',imgShared:'Shared photos (for all colors)',imgNote2:'Optional: only photos that fit every color. Put each color\'s own photos under that color.',shared:'shared',qMark:'Mark / unmark as added',qVars:'colors/codes',qsAll:'All',qsTodo:'Not added',qsDone:'Added',qMarkAll:'Mark all shown',qUnmarkAll:'Unmark all shown',qHint2:'Tick box: mark which ones are already added'});
-Object.assign(T.ar,{vNoColor:'لم يُحدد اللون',vPick:'اضغط ثم اختر لوناً من اللوحة',vPhotos:'صور هذا اللون (اسحب أو اضغط)',vAdd:'نوع جديد (لون جديد)',vHint:'بعض الأنواع بلا لون. اضغط على لون من اللوحة أدناه.',vDelAsk:'سيتم حذف هذا النوع وصوره. هل أنت متأكد؟',vActHint:'⬇ سيُوضع اللون للنوع الذي اخترته',boardT2:'لوحة الألوان - اضغط لإضافة نوع جديد بهذا اللون',vIntro:'كل لون هو نوع من نفس المنتج: له رمزه ومخزونه وصوره. الاسم والسعر والمقاسات والوصف تُكتب مرة واحدة.',imgShared:'صور مشتركة (لكل الألوان)',imgNote2:'اختياري: الصور التي تناسب كل الألوان فقط. ضع صور كل لون تحت لونه.',shared:'مشترك',qMark:'تحديد / إلغاء كمضاف',qVars:'ألوان/رموز',qsAll:'الكل',qsTodo:'غير مضاف',qsDone:'مضاف',qMarkAll:'حدد الكل',qUnmarkAll:'إلغاء الكل',qHint2:'مربع الاختيار: حدد ما تمت إضافته'});
-Object.assign(T.ku,{optT:'خێراکردنی وێبسایت (چاککردنی وێنەکان)',optHint:'ئەگەر وێبسایتەکە درەنگ دەکرێتەوە و زۆر ئینتەرنێت دەخوات، دوگمەکە دابگرە. وێنە گەورەکانی بەرهەمە کۆنەکان دەگوازێتەوە بۆ شوێنێکی جیا و وێنەیەکی بچووک بۆ کارتەکان دروست دەکات. یەکجار دەیکەیت، وێنەکانت ناسڕێنەوە.',optSize:'قەبارەی داتای بەرهەمەکان کە کڕیار دایدەبەزێنێت',optHeavy:'بەرهەمی قورس',optGo:'چاککردن',optDone:'✓ {n} بەرهەم چاک کرا. قەبارە: {a} KB ← {b} KB',optNone:'✓ هیچ بەرهەمێکی قورس نییە، هەموو شتێک خێرایە.'});
-Object.assign(T.en,{optT:'Speed up the website (optimize photos)',optHint:'If the site opens slowly and uses a lot of data, press this. It moves the big photos of old products to a separate place and makes a small picture for the cards. Do it once. Your photos are not deleted.',optSize:'Data size of the products (what the customer downloads)',optHeavy:'Heavy products',optGo:'Optimize',optDone:'✓ {n} products optimized. Size: {a} KB ← {b} KB',optNone:'✓ No heavy products, everything is fast.'});
-Object.assign(T.ar,{optT:'تسريع الموقع (تحسين الصور)',optHint:'إذا كان الموقع يفتح ببطء ويستهلك بيانات كثيرة اضغط هنا. ينقل الصور الكبيرة للمنتجات القديمة إلى مكان منفصل وينشئ صورة صغيرة للبطاقات. مرة واحدة فقط ولا تُحذف صورك.',optSize:'حجم بيانات المنتجات (ما يحمّله الزبون)',optHeavy:'منتجات ثقيلة',optGo:'تحسين',optDone:'✓ تم تحسين {n} منتج. الحجم: {a} KB ← {b} KB',optNone:'✓ لا توجد منتجات ثقيلة، كل شيء سريع.'});
-Object.assign(T.ku,{rulesNeed:'ڕێساکانی Firebase نوێ نەکراونەتەوە. فایلی firestore.rules بکەرەوە و لە Firestore ← Rules ← Publish بیکە، دواتر دووبارە هەوڵ بدەرەوە. هیچ وێنەیەک نەسڕاوەتەوە.',bkDone:'✓ باکئەپ دابەزی (لەگەڵ هەموو وێنەکان)'});
-Object.assign(T.en,{rulesNeed:'The Firebase rules are not updated yet. Open firestore.rules, publish it in Firestore > Rules > Publish, then try again. No photo was deleted.',bkDone:'✓ Backup downloaded (with all photos)'});
-Object.assign(T.ar,{rulesNeed:'قواعد Firebase لم تُحدَّث بعد. افتح firestore.rules وانشره من Firestore > Rules > Publish ثم أعد المحاولة. لم تُحذف أي صورة.',bkDone:'✓ تم تنزيل النسخة الاحتياطية (مع كل الصور)'});
-Object.assign(T.ku,{navOrders:'داواکارییەکان',navAdd:'زیادکردنی بەرهەم',navProducts:'بەرهەمەکانم',navPhotos:'وێنە بە کۆمەڵ',navCoupons:'کۆپۆن',navUsers:'بەکارهێنەران',navSettings:'ڕێکخستنەکان',navShop:'بینینی وێبسایت',vSizes:'قیاسەکانی ئەم ڕەنگە',szAllOk:'هەموو ماوە',szAllOut:'هەموو نەماوە',szCopy:'وەک ڕەنگی پێشوو',szLegend:'بەتاڵ = ماوە ✓ · ٠ = نەماوە (خەتی پێدا دێت) · ژمارە = چەند دانە ماوە',pasteBtn:'📋 پەیستی وێنە',pasteTip:'Ctrl+V: وێنەکە دەچێتە ئەو ڕەنگەی کلیکت لێ کردووە',pasteNone:'هیچ وێنەیەک لە کلیپبۆرد نییە',pasteFail:'ناتوانرێت لە کلیپبۆرد بخوێنرێتەوە. Ctrl+V بەکاربهێنە.',szFirst:'سەرەتا لە سەرەوە قیاسەکان هەڵبژێرە، دواتر لێرە بۆ هەر ڕەنگێک دیاریان بکە.'});
-Object.assign(T.en,{navOrders:'Orders',navAdd:'Add product',navProducts:'My products',navPhotos:'Bulk photos',navCoupons:'Coupons',navUsers:'Users',navSettings:'Settings',navShop:'View website',vSizes:'Sizes of this color',szAllOk:'All available',szAllOut:'All sold out',szCopy:'Same as previous color',szLegend:'Empty = available ✓ · 0 = sold out (crossed) · number = how many left',pasteBtn:'📋 Paste photo',pasteTip:'Ctrl+V: the photo goes to the color you clicked',pasteNone:'No photo in the clipboard',pasteFail:'Cannot read the clipboard. Use Ctrl+V.',szFirst:'First choose the sizes above, then set them here for each color.'});
-Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navProducts:'منتجاتي',navPhotos:'صور بالجملة',navCoupons:'القسائم',navUsers:'المستخدمون',navSettings:'الإعدادات',navShop:'عرض الموقع',vSizes:'مقاسات هذا اللون',szAllOk:'الكل متوفر',szAllOut:'الكل نفذ',szCopy:'مثل اللون السابق',szLegend:'فارغ = متوفر ✓ · 0 = نفذ (مشطوب) · رقم = الكمية المتبقية',pasteBtn:'📋 لصق صورة',pasteTip:'Ctrl+V: تذهب الصورة إلى اللون الذي نقرت عليه',pasteNone:'لا توجد صورة في الحافظة',pasteFail:'تعذّرت قراءة الحافظة. استخدم Ctrl+V.',szFirst:'اختر المقاسات أعلاه أولاً ثم حدّدها هنا لكل لون.'});
+Object.assign(T.ku,{users:'بەکارهێنەرەکان',uAllN:'هەموو',uNew:'نوێ (٢٤ کاتژمێر)',uActive:'چالاک (٢٤ کاتژمێر)',uTeam:'تیم',uBlockedN:'بلۆک',uAll:'هەموو',uTeamF:'تیم (خاوەن/بەڕێوەبەر/کارمەند)',uCust:'کڕیارەکان',uBlockedF:'بلۆککراوەکان',uSearch:'گەڕان بە ناو، ئیمەیڵ یان ژمارە...',uJoined:'تۆمارکرا',uLast:'دوایین چوونەژوورەوە',ordersN:'داواکاری',r_owner:'خاوەن',r_admin:'بەڕێوەبەر',r_staff:'کارمەند',r_customer:'کڕیار',r_blocked:'بلۆککراو',block:'بلۆک',unblock:'لابردنی بلۆک',you:'تۆ',cBlock:'ئەم کەسە بلۆک بکرێت؟',cUnblock:'بلۆکی ئەم کەسە لابەرێت؟',cRole:'ڕۆڵی بگۆڕدرێت بۆ',cDelUser:'پڕۆفایلی بسڕدرێتەوە؟',rolesInfo:'دەسەڵاتی ڕۆڵەکان',d_owner:'دەسەڵاتی تەواو.',d_admin:'بەرهەم، داواکاری، کۆپۆن، ڕێکخستنەکان، بلۆککردنی کڕیار.',d_staff:'تەنها بەرهەم و داواکارییەکان.',d_customer:'کڕیاری ئاسایی.',d_blocked:'ناتوانێت ئۆردەر بدات.',noAdmin:'دەسەڵاتت نییە'});
+Object.assign(T.en,{users:'Users',uAllN:'All',uNew:'New (24h)',uActive:'Active (24h)',uTeam:'Team',uBlockedN:'Blocked',uAll:'All',uTeamF:'Team',uCust:'Customers',uBlockedF:'Blocked',uSearch:'Search by name, email or phone...',uJoined:'Joined',uLast:'Last sign-in',ordersN:'Orders',r_owner:'Owner',r_admin:'Admin',r_staff:'Staff',r_customer:'Customer',r_blocked:'Blocked',block:'Block',unblock:'Unblock',you:'you',cBlock:'Block this user?',cUnblock:'Unblock this user?',cRole:'Change role to',cDelUser:'Delete this profile?',rolesInfo:'Role permissions',d_owner:'Full control.',d_admin:'Products, orders, coupons, settings & block customers.',d_staff:'Products and orders only.',d_customer:'Normal customer.',d_blocked:'Cannot place orders.',noAdmin:'No access'});
+Object.assign(T.ar,{users:'المستخدمون',uAllN:'الكل',uNew:'جدد (24 ساعة)',uActive:'نشطون (24 ساعة)',uTeam:'الفريق',uBlockedN:'محظورون',uAll:'الكل',uTeamF:'الفريق',uCust:'الزبائن',uBlockedF:'المحظورون',uSearch:'ابحث بالاسم أو البريد أو الهاتف...',uJoined:'تاريخ التسجيل',uLast:'آخر دخول',ordersN:'الطلبات',r_owner:'المالك',r_admin:'مدير',r_staff:'موظف',r_customer:'زبون',r_blocked:'محظور',block:'حظر',unblock:'إلغاء الحظر',you:'أنت',cBlock:'حظر هذا الشخص؟',cUnblock:'إلغاء الحظر؟',cRole:'تغيير الدور إلى',cDelUser:'حذف هذا الملف؟',rolesInfo:'صلاحيات الأدوار',d_owner:'تحكم كامل.',d_admin:'المنتجات والطلبات والقسائم والإعدادات.',d_staff:'المنتجات والطلبات فقط.',d_customer:'زبون عادي.',d_blocked:'لا يستطيع الطلب.',noAdmin:'لا تملك صلاحية'});
+Object.assign(T.ku,{mainImg:'وێنەی سەرەکی',moveHint:'تیرەکان بەکاربهێنە یان وێنە ڕابکێشە. یەکەم وێنە (★) دەبێتە وێنەی سەرەکی.',dropT:'وێنەکان لێرە دابنێ یان کلیک بکە (Ctrl+V یش دەکرێت)',dropS:'هەر چەند وێنەیەک بە یەکجار',copyFrom:'وێنەی بەرهەمێکی تر بەکاربهێنە',bulkT:'زیادکردنی وێنە بە کۆمەڵ',bulkHint:'ناوی هەر وێنەیەک بکە بە کۆدی بەرهەمەکە، بۆ نموونە NKIM6368-001.jpg.',bulkDrop:'وێنەکان لێرە دابنێ یان کلیک بکە',bulkAdd:'زیادکردن بۆ وێنە کۆنەکان',bulkRep:'جێگۆڕکێ',bulkOk:'دۆزرایەوە',bulkUn:'نەدۆزرایەوە',bulkSave:'پاشەکەوتکردنی هەموو',bulkDone:'✓ وێنەی {n} بەرهەم نوێ کرانەوە',noImg:'بێ وێنە',pickProd:'— بەرهەم هەڵبژێرە —',bulkRead:'خوێندنەوەی وێنەکان...',bulkSaving:'پاشەکەوتکردن...'});
+Object.assign(T.en,{mainImg:'Main photo',moveHint:'Use arrows or drag to reorder. First photo (★) is the main one.',dropT:'Drop photos here or click (Ctrl+V works)',dropS:'Any number of photos',copyFrom:'Copy photos from another product',bulkT:'Bulk photos',bulkHint:'Name each photo with its product code, e.g. NKIM6368-001.jpg.',bulkDrop:'Drop photos here or click',bulkAdd:'Add to existing photos',bulkRep:'Replace old photos',bulkOk:'matched',bulkUn:'Not matched',bulkSave:'Save all',bulkDone:'✓ Updated {n} products',noImg:'No photo',pickProd:'— choose product —',bulkRead:'Reading...',bulkSaving:'Saving...'});
+Object.assign(T.ar,{mainImg:'الصورة الرئيسية',moveHint:'استخدم الأسهم أو اسحب للترتيب. الأولى (★) هي الرئيسية.',dropT:'اسحب الصور هنا أو اضغط (Ctrl+V يعمل)',dropS:'أي عدد من الصور',copyFrom:'نسخ صور من منتج آخر',bulkT:'صور بالجملة',bulkHint:'سمِّ كل صورة برمز المنتج مثل NKIM6368-001.jpg.',bulkDrop:'اسحب الصور هنا أو اضغط',bulkAdd:'إضافة للصور الحالية',bulkRep:'استبدال القديمة',bulkOk:'مطابق',bulkUn:'غير مطابق',bulkSave:'حفظ الكل',bulkDone:'✓ تم تحديث {n} منتج',noImg:'بدون صورة',pickProd:'— اختر المنتج —',bulkRead:'جاري القراءة...',bulkSaving:'جاري الحفظ...'});
+Object.assign(T.ku,{vNoColor:'ڕەنگ دیاری نەکراوە',vPick:'کلیک بکە و ڕەنگێک هەڵبژێرە',vPhotos:'وێنەی ئەم ڕەنگە',vAdd:'ڕەنگێکی نوێ زیاد بکە',vHint:'ڕەنگێک لە تەختەکە هەڵبژێرە بۆ ئەم جۆرە.',vDelAsk:'ئەم ڕەنگە و وێنەکانی دەسڕێنەوە. دڵنیایت؟',vActHint:'⬇ ڕەنگەکە بۆ ئەو جۆرە دادەنرێت کە هەڵتبژاردووە',boardT2:'کلیک لە ڕەنگێک بکە بۆ زیادکردنی',vIntro:'هەر ڕەنگێک کۆد و ستۆک و وێنەی خۆی هەیە.',imgShared:'وێنە هاوبەشەکان (بۆ هەموو ڕەنگەکان)',imgNote2:'ئەگەر ڕەنگت دیاری نەکردووە وێنەکان لێرە دابنێ.',shared:'هاوبەش',qMark:'دیاریکردن وەک زیادکراو',qVars:'ڕەنگ/کۆد',qsAll:'هەموو',qsTodo:'زیادنەکراوە',qsDone:'زیادکراوە',qMarkAll:'هەمووی دیاری بکە',qUnmarkAll:'هەمووی لابەرە'});
+Object.assign(T.en,{vNoColor:'No color',vPick:'Click then pick a color',vPhotos:'Photos of this color',vAdd:'Add a color variant',vHint:'Pick a color from the board below.',vDelAsk:'Delete this color and its photos?',vActHint:'⬇ Applied to the selected variant',boardT2:'Tap a color to add/remove',vIntro:'Each color has its own code, stock and photos.',imgShared:'Shared photos (all colors)',imgNote2:'Put photos here if not separated by color.',shared:'shared',qMark:'Mark as added',qVars:'variants',qsAll:'All',qsTodo:'Todo',qsDone:'Done',qMarkAll:'Mark all',qUnmarkAll:'Unmark all'});
+Object.assign(T.ar,{vNoColor:'بلا لون',vPick:'اضغط ثم اختر لوناً',vPhotos:'صور هذا اللون',vAdd:'إضافة لون جديد',vHint:'اختر لوناً من اللوحة أدناه.',vDelAsk:'حذف هذا اللون وصوره؟',vActHint:'⬇ يطبّق على النوع المحدد',boardT2:'اضغط على لون للإضافة/الحذف',vIntro:'لكل لون رمزه ومخزونه وصوره.',imgShared:'صور مشتركة (لكل الألوان)',imgNote2:'ضع الصور هنا إذا لم تكن مقسمة بالألوان.',shared:'مشترك',qMark:'تحديد كمضاف',qVars:'ألوان/رموز',qsAll:'الكل',qsTodo:'غير مضاف',qsDone:'مضاف',qMarkAll:'تحديد الكل',qUnmarkAll:'إلغاء الكل'});
+Object.assign(T.ku,{optT:'خێراکردنی وێبسایت (چاککردنی وێنەکان)',optHint:'وێنە قورسەکان دەگوازێتەوە تا سایتەکە خێرا ببێتەوە.',optSize:'قەبارەی داتا',optHeavy:'بەرهەمی قورس',optGo:'چاککردن',optDone:'✓ {n} بەرهەم چاک کرا. قەبارە: {a} KB ← {b} KB',optNone:'✓ هەموو شتێک خێرایە.'});
+Object.assign(T.en,{optT:'Optimize photos',optHint:'Moves heavy photos to speed up the storefront.',optSize:'Data size',optHeavy:'Heavy products',optGo:'Optimize',optDone:'✓ Optimized {n} products ({a} KB → {b} KB)',optNone:'✓ Everything is already fast.'});
+Object.assign(T.ar,{optT:'تسريع الموقع',optHint:'ينقل الصور الكبيرة لتسريع الموقع.',optSize:'حجم البيانات',optHeavy:'منتجات ثقيلة',optGo:'تحسين',optDone:'✓ تم تحسين {n} منتج ({a} KB → {b} KB)',optNone:'✓ كل شيء سريع.'});
+Object.assign(T.ku,{rulesNeed:'ڕێساکانی Firebase نوێ بکەرەوە.',bkDone:'✓ باکئەپ دابەزی'});
+Object.assign(T.en,{rulesNeed:'Please publish firestore.rules.',bkDone:'✓ Backup downloaded'});
+Object.assign(T.ar,{rulesNeed:'يرجى تحديث قواعد Firebase.',bkDone:'✓ تم تنزيل النسخة الاحتياطية'});
+Object.assign(T.ku,{navOrders:'داواکارییەکان',navAdd:'زیادکردنی بەرهەم',navProducts:'بەرهەمەکانم',navPhotos:'وێنە بە کۆمەڵ',navCoupons:'کۆپۆن',navUsers:'بەکارهێنەران',navSettings:'ڕێکخستنەکان',navShop:'بینینی وێبسایت',vSizes:'قیاسەکانی ئەم ڕەنگە',szAllOk:'هەموو ماوە',szAllOut:'هەموو نەماوە',szCopy:'وەک پێشوو',szLegend:'بەتاڵ = ماوە ✓ · ٠ = نەماوە',pasteBtn:'📋 پەیستی وێنە',pasteTip:'Ctrl+V',pasteNone:'هیچ وێنەیەک نییە لە کلیپبۆرد',pasteFail:'Ctrl+V بەکاربهێنە.',szFirst:'سەرەتا قیاسەکان لە هەنگاوی ٣ هەڵبژێرە.'});
+Object.assign(T.en,{navOrders:'Orders',navAdd:'Add product',navProducts:'My products',navPhotos:'Bulk photos',navCoupons:'Coupons',navUsers:'Users',navSettings:'Settings',navShop:'View website',vSizes:'Sizes of this color',szAllOk:'All available',szAllOut:'All sold out',szCopy:'Same as previous',szLegend:'Empty = available · 0 = sold out',pasteBtn:'📋 Paste photo',pasteTip:'Ctrl+V',pasteNone:'No image in clipboard',pasteFail:'Use Ctrl+V.',szFirst:'First choose sizes in Step 3.'});
+Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navProducts:'منتجاتي',navPhotos:'صور بالجملة',navCoupons:'القسائم',navUsers:'المستخدمون',navSettings:'الإعدادات',navShop:'عرض الموقع',vSizes:'مقاسات هذا اللون',szAllOk:'الكل متوفر',szAllOut:'الكل نفذ',szCopy:'مثل السابق',szLegend:'فارغ = متوفر · 0 = نفذ',pasteBtn:'📋 لصق صورة',pasteTip:'Ctrl+V',pasteNone:'لا توجد صورة',pasteFail:'استخدم Ctrl+V.',szFirst:'اختر المقاسات في الخطوة 3 أولاً.'});
 
 let page='products',szList=[],pasteVi=-1,role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
 let vars=[],vAct=null;
@@ -77,8 +74,8 @@ const agk=p=>{const g=['men','women','kids'].filter(x=>catsOf(p).includes(x));re
 const MIXES=['black+white','white+black','black+red','black+orange','black+grey','black+yellow','black+pink','black+blue','black+green','white+red','white+blue','white+navy','white+grey','white+green','white+pink','navy+red','navy+orange','grey+white'];
 
 const szGrid=(v,i)=>{if(!szList.length)return`<small class="szfirst">${t('szFirst')}</small>`;
-  return`<div class="szgrid"><b class="cb-h">${t('vSizes')}</b><div class="szcells">${szList.map(s=>{const q=v.szq&&v.szq[s],st=(q===undefined||q===null||q==='')?'ok':(+q===0?'out':'cnt');return`<label class="szcell ${st}"><span>${esc(s)}</span><input type="number" min="0" step="1" data-vsz="${i}:${esc(s)}" value="${q===undefined||q===null?'':q}" placeholder="✓"></label>`}).join('')}</div>
-  <div class="szbtns"><button type="button" class="pill" data-szfill="${i}:ok">${t('szAllOk')}</button><button type="button" class="pill" data-szfill="${i}:out">${t('szAllOut')}</button>${i?`<button type="button" class="pill" data-szfill="${i}:copy">${t('szCopy')}</button>`:''}</div><small>${t('szLegend')}</small></div>`};
+  return`<details class="cdet"><summary>${t('vSizes')} (${szList.length})</summary><div class="szgrid"><div class="szcells">${szList.map(s=>{const q=v.szq&&v.szq[s],st=(q===undefined||q===null||q==='')?'ok':(+q===0?'out':'cnt');return`<label class="szcell ${st}"><span>${esc(s)}</span><input type="number" min="0" step="1" data-vsz="${i}:${esc(s)}" value="${q===undefined||q===null?'':q}" placeholder="✓"></label>`}).join('')}</div>
+  <div class="szbtns"><button type="button" class="pill" data-szfill="${i}:ok">${t('szAllOk')}</button><button type="button" class="pill" data-szfill="${i}:out">${t('szAllOut')}</button>${i?`<button type="button" class="pill" data-szfill="${i}:copy">${t('szCopy')}</button>`:''}</div><small>${t('szLegend')}</small></div></details>`};
 const varsUI=()=>`<div class="vars"><small>${t('vIntro')}</small>${vars.map((v,i)=>`<div class="vcard ${vAct===i?'act':''} ${v.color?'':'nocol'} ${pasteVi===i?'pt':''}" data-vi="${i}">
   <div class="vhead"><button type="button" class="vdot" data-vact="${i}" title="${t('vPick')}"><span class="dot" style="background:${v.color?cbg(v.color):'repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)'}"></span></button><b>${v.color?esc(cname(v.color)):t('vNoColor')}</b><button type="button" class="pill" data-vdel="${i}">${t('del')}</button></div>
   <div class="vgrid"><label>${t('code')}<input data-vcode="${i}" dir="ltr" value="${esc(v.code||'')}" placeholder="NKDH3158-101"></label><label>${t('stock')}<input type="number" min="0" step="1" data-vqty="${i}" value="${v.qty===''||v.qty==null?'':v.qty}" placeholder="—"></label></div>
@@ -89,11 +86,15 @@ const varsUI=()=>`<div class="vars"><small>${t('vIntro')}</small>${vars.map((v,i
 const colorUI=()=>{const ks=Object.keys(COLORS),opt=(v,none)=>(none?`<option value="">—</option>`:'')+ks.filter(k=>k!=='multi').map(k=>`<option value="${k}" ${v===k?'selected':''}>${t(k)}</option>`).join('');
  return`<div class="cb">${varsUI()}
  <div><b class="cb-h">${t('boardT2')}</b>${vAct!==null?`<small class="hintact">${t('vActHint')}</small>`:''}<div class="board">${ks.map(k=>`<button type="button" class="sw2 ${vars.some(v=>v.color===k)?'on':''}" data-cpick="${k}" style="background:${cbg(k)}" title="${esc(t(k))}" aria-label="${esc(t(k))}"></button>`).join('')}</div></div>
- <div><b class="cb-h">${t('customT')}</b><div class="row2"><input type="color" id="cc" value="#ff8800"><button type="button" class="pill" data-cadd="1">${t('addB')}</button></div></div>
- <div><b class="cb-h">${t('mixT')}</b><div class="row2"><span class="mixprev" id="mixprev" style="background:${cbg(mixV.filter(Boolean).join('+'))}"></span>
-  <select id="ma" aria-label="${t('mixA')}">${opt(mixV[0])}</select><select id="mb" aria-label="${t('mixB')}">${opt(mixV[1])}</select><select id="mc" aria-label="${t('mixC')}">${opt(mixV[2],1)}</select>
-  <button type="button" class="pill" data-madd="1">${t('mixAdd')}</button></div></div>
- <div><b class="cb-h">${t('mixReady')}</b><div class="presets">${MIXES.map(m=>`<button type="button" class="sw2" data-mpre="${m}" style="background:${cbg(m)}" title="${esc(cname(m))}" aria-label="${esc(cname(m))}"></button>`).join('')}</div></div></div>`};
+ <details class="cdet"><summary>🎨 ${t('advColors')}</summary>
+   <div style="display:grid;gap:10px;padding-top:8px">
+     <div><b class="cb-h">${t('customT')}</b><div class="row2"><input type="color" id="cc" value="#ff8800"><button type="button" class="pill" data-cadd="1">${t('addB')}</button></div></div>
+     <div><b class="cb-h">${t('mixT')}</b><div class="row2"><span class="mixprev" id="mixprev" style="background:${cbg(mixV.filter(Boolean).join('+'))}"></span>
+      <select id="ma" aria-label="${t('mixA')}">${opt(mixV[0])}</select><select id="mb" aria-label="${t('mixB')}">${opt(mixV[1])}</select><select id="mc" aria-label="${t('mixC')}">${opt(mixV[2],1)}</select>
+      <button type="button" class="pill" data-madd="1">${t('mixAdd')}</button></div></div>
+     <div><b class="cb-h">${t('mixReady')}</b><div class="presets">${MIXES.map(m=>`<button type="button" class="sw2" data-mpre="${m}" style="background:${cbg(m)}" title="${esc(cname(m))}" aria-label="${esc(cname(m))}"></button>`).join('')}</div></div>
+   </div>
+ </details></div>`};
 const colorRefresh=()=>{const b=$('colorbox');if(b)b.innerHTML=colorUI()};
 function pickColor(k){
   if(vAct!==null&&vars[vAct]){vars[vAct].color=k;const nx=vars.findIndex((v,i)=>!v.color&&i!==vAct);vAct=nx>=0?nx:null}
@@ -172,7 +173,7 @@ function discRowsHtml(){
     return`<div class="drow ${inf.excl?'excl':''}">
       <label class="dchk"><input type="checkbox" data-dsel="${esc(p.id)}" ${chk?'checked':''}><span></span></label>
       <div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div>
-      <div class="dinfo"><b>${esc(pname(p))}</b> ${srcBadge}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small> · <small>${orig>0?`${t('dOrig')}: <b>${fmt(orig)}</b> → ${t('dNow')}: <b class="nowp">${fmt(inf.price)}</b>`:t('dNoPrice')}</small></div>
+      <div class="dinfo"><b>${esc(pname(p))}</b> ${hasParts(p)?`<span class="set-badge">👕👖</span>`:''} ${srcBadge}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small> · <small>${orig>0?`${t('dOrig')}: <b>${fmt(orig)}</b> → ${t('dNow')}: <b class="nowp">${fmt(inf.price)}</b>`:t('dNoPrice')}</small></div>
       <div class="dact">
         <div class="dpick"><input type="number" min="0" max="99" step="1" data-dpval="${esc(p.id)}" value="${ip||''}" placeholder="%" ${orig>0?'':'disabled'}><button type="button" class="pill" data-dpset="${esc(p.id)}" ${orig>0?'':'disabled'}>${t('dApply')}</button>${ip?`<button type="button" class="pill" data-dpclr="${esc(p.id)}" title="${t('dRemove')}">×</button>`:''}</div>
         <button type="button" class="pill ${inf.excl?'danger':''}" data-dexcl="${esc(p.id)}">${inf.excl?t('dInclBtn'):t('dExclBtn')}</button>
@@ -263,7 +264,7 @@ async function toggleExcl(ids,add){
 
 function listRows(){
   const q=lq.trim().toLowerCase();
-  const L=list.filter(p=>(!q||[p.code,p.n&&p.n.ku,p.n&&p.n.en,p.n&&p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='noimg'&&!(p.img||(p.imgs&&p.imgs.length)))||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
+  const L=list.filter(p=>(!q||[p.code,p.n&&p.n.ku,p.n&&p.n.en,p.n&&p.n.ar].join(' ').toLowerCase().includes(q))&&(lg==='all'||catsOf(p).includes(lg))&&(lf==='all'||(lf==='set'&&hasParts(p))||(lf==='noimg'&&!(p.img||(p.imgs&&p.imgs.length)))||(lf==='out'&&stCls(p)==='out')||(lf==='low'&&(stCls(p)==='low'||stCls(p)==='out'))));
   const c=$('lcnt');if(c)c.textContent=L.length===list.length?list.length:L.length+' / '+list.length;
   document.querySelectorAll('[data-lf]').forEach(b=>b.classList.toggle('on',b.dataset.lf===lf));document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===lg));
   return L.length?L.map(p=>{const inf=effPriceInfo(p,S);return`<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="${p.img?`background-image:url(${p.img})`:''}"></div><div>${esc(pname(p))} ${hasParts(p)?`<span class="set-badge">👕👖 ${t('setBadge')}</span> `:''}${inf.pct?`<span class="dpct-badge ${inf.src}">-${inf.pct}%</span>`:''}<br>${agk(p)?`<span class="gtag g-${agk(p)}">${t(agk(p))}</span> `:''}${(p.types||[]).map(k=>`<span class="tag ty">${t(k)}</span>`).join(' ')}<br><small dir="ltr" class="code">${esc(p.code||'—')}</small><br><small class="tm" data-tm="${esc(p.id)}">${tmHtml(p)}</small><br><small>${catsOf(p).map(c=>t(c)).join('، ')} · ${inf.price?fmt(inf.price):'—'}${inf.old>inf.price?` <del>${fmt(inf.old)}</del>`:''}</small></div></div>
@@ -287,8 +288,8 @@ function quickPick(i){
   document.querySelectorAll('.ty').forEach(x=>x.checked=(c.types||[]).includes(x.value));
   document.querySelectorAll('.sz').forEach(x=>x.checked=c.sz.includes(x.value));
   $('sizes').value=c.cs||'';szList=readSizes();
-  if((c.vs||[]).length>1){if(vars.some(v=>v.imgs.length)&&!confirm(t('vDelAsk')))return;vars=c.vs.map(x=>({vid:newVid(),color:'',code:x.c,qty:x.q,szq:{},imgs:[]}));vAct=0;colorRefresh();$('code').value='';$('qty').value=''}
-  else{$('code').value=c.code||'';$('qty').value=c.qty!=null?c.qty:''}
+  if((c.vs||[]).length>1){if(vars.some(v=>v.imgs.length)&&!confirm(t('vDelAsk')))return;vars=c.vs.map(x=>({vid:newVid(),color:'',code:x.c,qty:x.q,szq:{},imgs:[]}));vAct=0;colorRefresh();if($('code'))$('code').value='';if($('qty'))$('qty').value=''}
+  else{if($('code'))$('code').value=c.code||'';if($('qty'))$('qty').value=c.qty!=null?c.qty:''}
   $('err').textContent='';
   $('nen').scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -330,56 +331,84 @@ const prevHtml=(vi=-1)=>{const L=plist(vi);return L.map((s,i)=>`<div class="pv" 
   <div class="mv"><button type="button" data-pmv="${vi}:${i}:-1" aria-label="left" ${i?'':'disabled'}>◀</button>${i?`<button type="button" class="st" data-pmain="${vi}:${i}" title="${t('mainImg')}">★</button>`:'<span class="st on">★</span>'}<button type="button" data-pmv="${vi}:${i}:1" aria-label="right" ${i<L.length-1?'':'disabled'}>▶</button></div></div>`).join('')};
 const prevRefresh=(vi=-1)=>{if(vi<0){const e=$('prev');if(e)e.innerHTML=prevHtml(-1);imgInfo()}else colorRefresh()};
 
-const partsBox=p=>{const pt=p&&p.parts&&p.parts.length>=2?p.parts:null,on=!!pt;
-  const p0=pt?pt[0]:{n:{ku:'سەرەوە',en:'Top',ar:'العلوية'},price:'',sizes:[]},p1=pt?pt[1]:{n:{ku:'خوارەوە',en:'Bottom',ar:'السفلية'},price:'',sizes:[]};
+/* Clean, world-class, step-by-step Add Product Form (isSet=false for Single Product, isSet=true for Two-Piece Set) */
+function productStudio(p,isSet){
+  const pt=isSet&&p&&p.parts&&p.parts.length>=2?p.parts:null;
+  const p0=pt?pt[0]:{n:{ku:'سەرەوە',en:'Top',ar:'العلوية'},price:'',qty:'',sizes:[]};
+  const p1=pt?pt[1]:{n:{ku:'خوارەوە',en:'Bottom',ar:'السفلية'},price:'',qty:'',sizes:[]};
   const sum=(+p0.price||0)+(+p1.price||0);
-  return`<div class="parts-adm">
-    <label class="dswitch"><input type="checkbox" id="hasParts" ${on?'checked':''}><span><b>👕👖 ${t('hasPartsL')}</b></span></label>
-    <div id="partsBody" style="${on?'':'display:none'}">
-      <small>${t('hasPartsHint')}</small>
-      <div class="part-box"><b>${t('part1T')}</b>
-        <div class="vgrid"><input id="pt0ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p0.n?.ku)}"><input id="pt0en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p0.n?.en)}"></div>
-        <div class="vgrid"><input id="pt0ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p0.n?.ar)}"><input id="pt0pr" type="number" min="0" step="0.01" placeholder="${t('partPrice')}" value="${p0.price||''}"></div>
-        <input id="pt0sz" dir="ltr" placeholder="${t('partSz')}" value="${esc((p0.sizes||[]).join(', '))}">
-      </div>
-      <div class="part-box"><b>${t('part2T')}</b>
-        <div class="vgrid"><input id="pt1ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p1.n?.ku)}"><input id="pt1en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p1.n?.en)}"></div>
-        <div class="vgrid"><input id="pt1ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p1.n?.ar)}"><input id="pt1pr" type="number" min="0" step="0.01" placeholder="${t('partPrice')}" value="${p1.price||''}"></div>
-        <input id="pt1sz" dir="ltr" placeholder="${t('partSz')}" value="${esc((p1.sizes||[]).join(', '))}">
-      </div>
-      <div class="part-sum">${t('bothSum')}: <b id="ptSum">${fmt(sum)}</b></div>
-    </div>
-  </div>`};
+  const title=isSet?(p?t('editSetTitle'):t('setTitle')):(p?t('editP'):t('addP'));
 
-function form(p){
-  return`<div class="panel"><h2>${p?t('editP'):t('addP')}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
-   <div class="quick"><label>⚡ ${t('quick')}</label>
-   <div class="qg">${[['all','qAll'],['shoes','qShoes'],['clothes','qClothes'],['acc','qAcc']].map(([g,k])=>`<button type="button" class="chip ${g===qg?'on':''}" data-qg="${g}">${t(k)}</button>`).join('')}</div>
-   <div class="qg">${[['all','qsAll'],['todo','qsTodo'],['done','qsDone']].map(([k,l])=>`<button type="button" class="chip ${k===qs?'on':''}" data-qs="${k}">${t(l)}</button>`).join('')}<button type="button" class="pill" data-qmark="1">${t('qMarkAll')}</button><button type="button" class="pill" data-qmark="0">${t('qUnmarkAll')}</button></div>
-   <input id="cs" placeholder="${t('quickPh')}" autocomplete="off"><div class="cres" id="cres"></div><small>${t('qHint')}</small></div>
-   <label>${t('nKu')}</label><input id="nku" dir="rtl" value="${esc(p?.n?.ku)}">
-   <label>${t('nEn')}</label><input id="nen" dir="ltr" value="${esc(p?.n?.en)}">
-   <label>${t('nAr')}</label><input id="nar" dir="rtl" value="${esc(p?.n?.ar)}">
-   <label>${t('catsL')}</label><div class="sw ccs">${CATS.map(c=>`<label class="szc"><input type="checkbox" class="cc" value="${c}" ${catsOf(p).includes(c)?'checked':''}><span>${t(c)}</span></label>`).join('')}</div>
-   <label>${t('typesL')}</label><div class="sw ccs">${TYPE_KEYS.map(k=>`<label class="szc"><input type="checkbox" class="ty" value="${k}" ${(p&&p.types||[]).includes(k)?'checked':''}><span>${t(k)}</span></label>`).join('')}</div><small>${t('typesHint')}</small>
-   <label>${t('price')}</label><input id="price" type="number" min="0" step="0.01" value="${p?.price||''}">
-   <label>${t('old')}</label><input id="old" type="number" min="0" step="0.01" value="${p?.old||''}">
-   ${partsBox(p)}
-   <label>${t('code')}</label><input id="code" dir="ltr" placeholder="NKDH3158-101" value="${esc(p?.code)}">
-   <label>${t('stock')}</label><input id="qty" type="number" min="0" step="1" placeholder="${t('stockPh')}" value="${p&&p.qty!==undefined&&p.qty!==null&&p.qty!==''?p.qty:''}"><small>${t('stockHint')}</small>
-   <label>${t('sizes').split('(')[0].trim()}</label>${szHtml(p?p.sizes:[])}
-   <label>${t('colors')}</label><div id="colorbox">${colorUI()}</div>
-   <label>${t('descL')}</label>
-   <label>${t('dKu')}</label><textarea id="dku" dir="rtl" rows="3">${esc(p?.desc?.ku)}</textarea>
-   <label>${t('dEn')}</label><textarea id="den" dir="ltr" rows="3">${esc(p?.desc?.en)}</textarea>
-   <label>${t('dAr')}</label><textarea id="dar" dir="rtl" rows="3">${esc(p?.desc?.ar)}</textarea>
-   <label>${t('imgShared')}</label><small>${t('imgNote')}</small><small>${t('imgNote2')}</small>
-   <div class="drop" id="imgdrop"><b>📷 ${t('dropT')}</b><small>${t('dropS')}</small><input type="file" id="file" accept="image/*" multiple></div><button type="button" class="pill" data-pbtn="-1">${t('pasteBtn')}</button>
-   <label>${t('copyFrom')}</label><select id="copyf"><option value="">—</option>${list.filter(x=>(!p||x.id!==p.id)&&((x.imgs&&x.imgs.length)||x.img)).map(x=>`<option value="${esc(x.id)}">${esc(pname(x))}${x.code?' · '+esc(x.code.split(',')[0]):''}</option>`).join('')}</select>
-   <small>${t('moveHint')}</small><div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small>
-   <p id="err" style="color:#d62828"></p>
-   <div style="display:flex;gap:8px"><button class="btn" id="save">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>`;
+  const stepQuick=`<details class="step"><summary>${t('stQuick')}</summary>
+    <div class="quick" style="margin-top:10px">
+      <div class="qg">${[['all','qAll'],['shoes','qShoes'],['clothes','qClothes'],['acc','qAcc']].map(([g,k])=>`<button type="button" class="chip ${g===qg?'on':''}" data-qg="${g}">${t(k)}</button>`).join('')}</div>
+      <div class="qg">${[['all','qsAll'],['todo','qsTodo'],['done','qsDone']].map(([k,l])=>`<button type="button" class="chip ${k===qs?'on':''}" data-qs="${k}">${t(l)}</button>`).join('')}<button type="button" class="pill" data-qmark="1">${t('qMarkAll')}</button><button type="button" class="pill" data-qmark="0">${t('qUnmarkAll')}</button></div>
+      <input id="cs" placeholder="${t('quickPh')}" autocomplete="off"><div class="cres" id="cres"></div><small>${t('qHint')}</small>
+    </div></details>`;
+
+  const stepBasic=`<div class="step"><h3><i>1</i>${t('stBasic')}</h3>
+    <div class="g3">
+      <div><label>${t('nKu')}</label><input id="nku" dir="rtl" value="${esc(p?.n?.ku)}"></div>
+      <div><label>${t('nEn')}</label><input id="nen" dir="ltr" value="${esc(p?.n?.en)}"></div>
+      <div><label>${t('nAr')}</label><input id="nar" dir="rtl" value="${esc(p?.n?.ar)}"></div>
+    </div>
+    <label>${t('catsL')}</label><div class="sw ccs">${CATS.map(c=>`<label class="szc"><input type="checkbox" class="cc" value="${c}" ${catsOf(p).includes(c)?'checked':''}><span>${t(c)}</span></label>`).join('')}</div>
+    <label>${t('typesL')}</label><div class="sw ccs">${TYPE_KEYS.map(k=>`<label class="szc"><input type="checkbox" class="ty" value="${k}" ${(p&&p.types||[]).includes(k)?'checked':''}><span>${t(k)}</span></label>`).join('')}</div>
+  </div>`;
+
+  const stepPrice=isSet?`<div class="step"><h3><i>2</i>${t('stPieces')}</h3>
+    <small>${t('setHintPage')}</small>
+    <div class="g2">
+      <div class="part-box"><b>👕 ${t('part1T')}</b>
+        <div class="g3"><input id="pt0ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p0.n?.ku)}"><input id="pt0en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p0.n?.en)}"><input id="pt0ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p0.n?.ar)}"></div>
+        <div class="g2"><div><label>${t('partPrice')}</label><input id="pt0pr" type="number" min="0" step="0.01" value="${p0.price||''}"></div><div><label>${t('partQtyL')}</label><input id="pt0qt" type="number" min="0" step="1" placeholder="—" value="${p0.qty==null?'':p0.qty}"></div></div>
+        <label>${t('partSz')}</label><input id="pt0sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p0.sizes||[]).join(', '))}">
+      </div>
+      <div class="part-box"><b>👖 ${t('part2T')}</b>
+        <div class="g3"><input id="pt1ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p1.n?.ku)}"><input id="pt1en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p1.n?.en)}"><input id="pt1ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p1.n?.ar)}"></div>
+        <div class="g2"><div><label>${t('partPrice')}</label><input id="pt1pr" type="number" min="0" step="0.01" value="${p1.price||''}"></div><div><label>${t('partQtyL')}</label><input id="pt1qt" type="number" min="0" step="1" placeholder="—" value="${p1.qty==null?'':p1.qty}"></div></div>
+        <label>${t('partSz')}</label><input id="pt1sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p1.sizes||[]).join(', '))}">
+      </div>
+    </div>
+    <div class="part-sum">${t('bothSum')}: <b id="ptSum">${fmt(sum)}</b></div>
+    <div class="g3">
+      <div><label>${t('bundlePrice')}</label><input id="bundlePrice" type="number" min="0" step="0.01" placeholder="${sum||''}" value="${p?.bundlePrice||''}"></div>
+      <div><label>${t('code')}</label><input id="code" dir="ltr" placeholder="NKSET-001" value="${esc(p?.code)}"></div>
+      <div><label>${t('stock')}</label><input id="qty" type="number" min="0" step="1" placeholder="${t('stockPh')}" value="${p&&p.qty!==undefined&&p.qty!==null&&p.qty!==''?p.qty:''}"></div>
+    </div>
+  </div>`:`<div class="step"><h3><i>2</i>${t('stPrice')}</h3>
+    <div class="g2">
+      <div><label>${t('price')}</label><input id="price" type="number" min="0" step="0.01" value="${p?.price||''}"></div>
+      <div><label>${t('old')}</label><input id="old" type="number" min="0" step="0.01" value="${p?.old||''}"></div>
+      <div><label>${t('code')}</label><input id="code" dir="ltr" placeholder="NKDH3158-101" value="${esc(p?.code)}"></div>
+      <div><label>${t('stock')}</label><input id="qty" type="number" min="0" step="1" placeholder="${t('stockPh')}" value="${p&&p.qty!==undefined&&p.qty!==null&&p.qty!==''?p.qty:''}"></div>
+    </div><small>${t('stockHint')}</small>
+  </div>`;
+
+  const stepSizes=`<div class="step"><h3><i>3</i>${t('stSizes')}</h3>${szHtml(p?p.sizes:[])}</div>`;
+
+  const stepMedia=`<div class="step"><h3><i>4</i>${t('stMedia')}</h3>
+    <label>${t('colors')}</label><div id="colorbox">${colorUI()}</div>
+    <label>${t('imgShared')}</label><small>${t('imgNote')}</small>
+    <div class="drop" id="imgdrop"><b>📷 ${t('dropT')}</b><small>${t('dropS')}</small><input type="file" id="file" accept="image/*" multiple></div><button type="button" class="pill" data-pbtn="-1">${t('pasteBtn')}</button>
+    <details class="cdet"><summary>${t('copyFrom')}</summary><select id="copyf" style="margin-top:6px"><option value="">—</option>${list.filter(x=>(!p||x.id!==p.id)&&((x.imgs&&x.imgs.length)||x.img)).map(x=>`<option value="${esc(x.id)}">${esc(pname(x))}${x.code?' · '+esc(x.code.split(',')[0]):''}</option>`).join('')}</select></details>
+    <small>${t('moveHint')}</small><div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small>
+  </div>`;
+
+  const stepDesc=`<details class="step"><summary>${t('stDesc')}</summary>
+    <div class="g3" style="margin-top:10px">
+      <div><label>${t('dKu')}</label><textarea id="dku" dir="rtl" rows="3">${esc(p?.desc?.ku)}</textarea></div>
+      <div><label>${t('dEn')}</label><textarea id="den" dir="ltr" rows="3">${esc(p?.desc?.en)}</textarea></div>
+      <div><label>${t('dAr')}</label><textarea id="dar" dir="rtl" rows="3">${esc(p?.desc?.ar)}</textarea></div>
+    </div></details>`;
+
+  return`<div class="panel addp" data-isset="${isSet?1:0}">
+    <h2>${isSet?'👕👖':'➕'} ${title}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
+    ${stepQuick}${stepBasic}${stepPrice}${stepSizes}${stepMedia}${stepDesc}
+    <div class="savebar"><p id="err" style="color:#d62828"></p><div style="display:flex;gap:8px"><button class="btn" id="save" style="flex:1">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>
+  </div>`;
 }
+
 const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
   <label>${t('customer')}</label><select id="cu">${users.map(u=>`<option value="${esc(u.id)}">${esc(u.name||'')} · ${esc(u.email||'')}</option>`).join('')}</select>
   <label>${t('percent')}</label><input id="cp" type="number" min="1" max="100" value="10">
@@ -389,7 +418,7 @@ const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
   <div><button class="pill" data-cused="${esc(c.id)}">${c.used?'↩':t('used')}</button><button class="pill" data-cdel="${esc(c.id)}">${t('del')}</button></div></div>`).join('')}</div>`;
 const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#2a9d4b"></p></div>`;
 
-const NAV=[['orders','🧾','navOrders','orders',1],['add','➕','navAdd','products'],['products','📦','navProducts','products'],['discounts','🏷','navDiscounts','discounts'],['photos','📸','navPhotos','products'],['coupons','🎟','navCoupons','coupons',1],['users','👥','navUsers','users',1],['settings','⚙️','navSettings','settings']];
+const NAV=[['orders','🧾','navOrders','orders',1],['add','➕','navAdd','products'],['addset','👕👖','navAddSet','products'],['products','📦','navProducts','products'],['discounts','🏷','navDiscounts','discounts'],['photos','📸','navPhotos','products'],['coupons','🎟','navCoupons','coupons',1],['users','👥','navUsers','users',1],['settings','⚙️','navSettings','settings']];
 const navOK=n=>(!n[4]||DB.live)&&can(n[3]);
 function routeNow(){const h=(location.hash||'').slice(1);if(NAV.some(n=>n[0]===h&&navOK(n)))page=h;else if(!NAV.some(n=>n[0]===page&&navOK(n))){const f=NAV.find(navOK);page=f?f[0]:'products'}}
 function go(p){page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}}
@@ -397,7 +426,7 @@ const navHtml=()=>`<nav class="anav">${NAV.filter(navOK).map(n=>`<a href="#${n[0
 const ordersPanel=()=>`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`;
 const listPanel=()=>`<div class="panel"><h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
    <input id="ls" type="search" placeholder="${t('searchL')}" value="${esc(lq)}" autocomplete="off">
-   <div class="qg">${[['all','stAll'],['low','stLow'],['out','stOut'],['noimg','noImg']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
+   <div class="qg">${[['all','stAll'],['set','fSet'],['low','stLow'],['out','stOut'],['noimg','noImg']].map(([k,l])=>`<button type="button" class="chip ${k===lf?'on':''}" data-lf="${k}">${t(l)}</button>`).join('')}</div>
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
    <div id="plist">${listRows()}</div></div>`;
 const songPanel=()=>`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
@@ -419,7 +448,8 @@ const setPanel=()=>{const L=DB.live,th=S.theme||'';return `<div class="panel"><h
    <button class="btn danger" id="out">${t('logout')}</button></div></div>`};
 const pageHtml=()=>{switch(page){
   case'orders':return ordersPanel();
-  case'add':return form(editing);
+  case'add':return productStudio(editing,false);
+  case'addset':return productStudio(editing,true);
   case'products':return listPanel();
   case'discounts':return discountsPanel();
   case'photos':return bulkPanel();
@@ -445,7 +475,8 @@ document.addEventListener('click',async e=>{
   else if(g('[data-out]')){await DB.logout();if(!DB.live){ok=false;render()}}
   else if(g('#out')){await DB.logout();if(!DB.live){ok=false;render()}}
   else if(g('#save')){
-    const price=+v('price')||0,sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value);
+    const isSet=page==='addset';
+    const sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value);
     if(!v('nku')&&!v('nen')&&!v('nar')){$('err').textContent=t('needName');return}
     const nm=v('nku')||v('nen')||v('nar'),btn=$('save');btn.disabled=true;
     const variants=vars.map(x=>{const szq={};sizes.forEach(s=>{const q=x.szq&&x.szq[s];if(q!==undefined&&q!==null&&q!=='')szq[s]=Math.max(0,Math.floor(+q))});
@@ -454,16 +485,19 @@ document.addEventListener('click',async e=>{
     let qty=v('qty')===''?null:Math.max(0,Math.floor(+v('qty')||0));if(variants.length&&variants.every(x=>x.qty!==null))qty=variants.reduce((a,x)=>a+x.qty,0);
     const code=[...new Set(variants.map(x=>x.code).concat(v('code').split(/[,;]+/).map(x=>x.trim())).filter(Boolean))].join(', ');
     const pm={};if(imgs.length)pm.shared=imgs;vars.forEach(x=>{if(x.imgs.length)pm[x.vid]=x.imgs});
-    let parts=[],finalPrice=price;
-    if($('hasParts')&&$('hasParts').checked){
-      const sp=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
-      const p0={id:'p0',n:{ku:v('pt0ku')||'سەرەوە',en:v('pt0en')||'Top',ar:v('pt0ar')||'العلوية'},price:+v('pt0pr')||0,sizes:sp(v('pt0sz'))};
-      const p1={id:'p1',n:{ku:v('pt1ku')||'خوارەوە',en:v('pt1en')||'Bottom',ar:v('pt1ar')||'السفلية'},price:+v('pt1pr')||0,sizes:sp(v('pt1sz'))};
-      if(p0.price>0||p1.price>0){parts=[p0,p1];finalPrice=+(p0.price+p1.price).toFixed(2)}
+
+    let parts=[],bundlePrice=0,price=+v('price')||0,old=+v('old')||0;
+    if(isSet){
+      const sp=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean),pq=id=>v(id)===''?null:Math.max(0,Math.floor(+v(id)||0));
+      const p0={id:'p0',n:{ku:v('pt0ku')||'سەرەوە',en:v('pt0en')||'Top',ar:v('pt0ar')||'العلوية'},price:+v('pt0pr')||0,qty:pq('pt0qt'),sizes:sp(v('pt0sz'))};
+      const p1={id:'p1',n:{ku:v('pt1ku')||'خوارەوە',en:v('pt1en')||'Bottom',ar:v('pt1ar')||'السفلية'},price:+v('pt1pr')||0,qty:pq('pt1qt'),sizes:sp(v('pt1sz'))};
+      parts=[p0,p1];bundlePrice=+v('bundlePrice')||0;
+      const sum=+(p0.price+p1.price).toFixed(2);
+      price=bundlePrice>0?bundlePrice:sum;old=editing?(editing.old||0):0;
     }
-    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price:finalPrice,old:+v('old')||0,sizes,colors,variants,parts,imgs:[],img:thumb};
+    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old,sizes,colors,variants,parts,bundlePrice,imgs:[],img:thumb};
     await DB.saveProduct(obj);await DB.savePhotos(obj.id,pm,loadedKeys);
-    editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');await render();window.scrollTo(0,0);
+    editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');toast(t('saved'));await render();window.scrollTo(0,0);
   }
   else if(g('#gAdm')){await DB.signIn('google',false)}
   else if(g('[data-cpick]')){pickColor(g('[data-cpick]').dataset.cpick)}
@@ -478,7 +512,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-szfill]')){const [i,m]=g('[data-szfill]').dataset.szfill.split(':'),v=vars[+i];if(m==='copy'&&+i>0)v.szq={...vars[+i-1].szq};else{v.szq={};if(m==='out')szList.forEach(s=>v.szq[s]=0)}colorRefresh()}
   else if(g('[data-pbtn]')){const vi=+g('[data-pbtn]').dataset.pbtn;try{const its=await navigator.clipboard.read(),fs=[];for(const it of its)for(const ty of it.types)if(ty.startsWith('image/')){const bl=await it.getType(ty);fs.push(new File([bl],'paste.'+ty.split('/')[1],{type:ty}))}
     if(fs.length)await addFiles(fs,vi);else alert(t('pasteNone'))}catch(err){alert(t('pasteFail'))}}
-  else if(g('[data-nav=add]')){if(editing){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[]}if(page==='add'){e.preventDefault();panel()}}
+  else if(g('[data-nav=add]')||g('[data-nav=addset]')){const tg=g('[data-nav]').dataset.nav;if(editing){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[]}if(page===tg){e.preventDefault();panel()}}
   else if(g('#saveGS')){const gs={...(S.globalSale||{}),active:$('gsActive').checked,pct:Math.max(1,Math.min(99,Math.round(+$('gsPct').value||25))),title:($('gsTitle').value||'').trim(),override:$('gsOverride').checked};
     S.globalSale=gs;await DB.saveSettings({globalSale:gs});toast(t('dSaved'));panel()}
   else if(g('#clrExcl')){const gs={...(S.globalSale||{}),exclude:[]};S.globalSale=gs;await DB.saveSettings({globalSale:gs});toast(t('dSaved'));panel()}
@@ -510,7 +544,7 @@ document.addEventListener('click',async e=>{
   else if(g('[data-prm]')){const [vi,i]=g('[data-prm]').dataset.prm.split(':').map(Number);plist(vi).splice(i,1);prevRefresh(vi)}
   else if(g('#cancel')){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');panel()}
   else if(g('[data-edit]')){const ed=list.find(p=>p.id===g('[data-edit]').dataset.edit),m=await loadPh(ed);editing=ed;loadedKeys=Object.keys(m);imgs=[...(m.shared||[])];
-    vars=((editing.variants&&editing.variants.length)?editing.variants:(editing.colors||[]).map(c=>({color:c,code:''}))).map(x=>({vid:x.vid||newVid(),color:x.color||'',code:x.code||'',qty:x.qty==null?'':x.qty,szq:{...(x.szq||{})},imgs:[...(m[x.vid]||[])]}));vAct=null;szList=[...(editing.sizes||[])];go('add');panel();window.scrollTo(0,0)}
+    vars=((editing.variants&&editing.variants.length)?editing.variants:(editing.colors||[]).map(c=>({color:c,code:''}))).map(x=>({vid:x.vid||newVid(),color:x.color||'',code:x.code||'',qty:x.qty==null?'':x.qty,szq:{...(x.szq||{})},imgs:[...(m[x.vid]||[])]}));vAct=null;szList=[...(editing.sizes||[])];go(hasParts(ed)?'addset':'add');panel();window.scrollTo(0,0)}
   else if(g('[data-del]')){if(confirm(t('sure'))){await DB.delProduct(g('[data-del]').dataset.del);render()}}
   else if(g('#mkC')){const u=users.find(x=>x.id===v('cu'));if(!u)return;await DB.createCoupon({uid:u.id,email:u.email||'',name:u.name||'',percent:Math.min(100,+v('cp')||10),note:v('cn')});await render()}
   else if(g('[data-cused]')){const c=coups.find(x=>x.id===g('[data-cused]').dataset.cused);await DB.setCoupon(c.id,{used:!c.used});await render()}
@@ -523,7 +557,7 @@ document.addEventListener('click',async e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s,ph})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click();alert(t('bkDone'))}
   }catch(err){alert(err.message)}
 });
-document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}if(e.target.id==='ds'){discQ=e.target.value;discRefresh()}if(e.target.id==='pt0pr'||e.target.id==='pt1pr'){const sm=(+(($('pt0pr')||{}).value||0))+(+(($('pt1pr')||{}).value||0));if($('ptSum'))$('ptSum').textContent=fmt(sm);if($('price')&&sm>0)$('price').value=+sm.toFixed(2)}});
+document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}if(e.target.id==='ds'){discQ=e.target.value;discRefresh()}if(e.target.id==='pt0pr'||e.target.id==='pt1pr'){const sm=(+(($('pt0pr')||{}).value||0))+(+(($('pt1pr')||{}).value||0));if($('ptSum'))$('ptSum').textContent=fmt(sm)}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
 
 let dragPi=null,dragPv=null;
@@ -539,7 +573,6 @@ document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.clo
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw'))$('go').click()});
 document.addEventListener('change',async e=>{
   try{
-  if(e.target.id==='hasParts'&&$('partsBody'))$('partsBody').style.display=e.target.checked?'':'none';
   if(e.target.classList&&e.target.classList.contains('sz'))szSync();
   if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
   if(e.target.dataset&&e.target.dataset.dsel!==undefined){const id=e.target.dataset.dsel;e.target.checked?discSel.add(id):discSel.delete(id);const sc=$('dscnt');if(sc)sc.textContent=discSel.size;const b=$('dbulkbar');if(b)b.classList.toggle('on',discSel.size>0)}
