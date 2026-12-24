@@ -21,26 +21,29 @@ Object.assign(T.ar,{users:'المستخدمون',uAllN:'الكل',uNew:'جدد (
 Object.assign(T.ku,{mainImg:'وێنەی سەرەکی',moveHint:'تیرەکان بەکاربهێنە یان وێنە ڕابکێشە. یەکەم وێنە (★) دەبێتە وێنەی سەرەکی.',dropT:'وێنەکان لێرە دابنێ یان کلیک بکە (Ctrl+V یش دەکرێت)',dropS:'هەر چەند وێنەیەک بە یەکجار',copyFrom:'وێنەی بەرهەمێکی تر بەکاربهێنە',bulkT:'زیادکردنی وێنە بە کۆمەڵ',bulkHint:'ناوی هەر وێنەیەک بکە بە کۆدی بەرهەمەکە، بۆ نموونە NKIM6368-001.jpg.',bulkDrop:'وێنەکان لێرە دابنێ یان کلیک بکە',bulkAdd:'زیادکردن بۆ وێنە کۆنەکان',bulkRep:'جێگۆڕکێ',bulkOk:'دۆزرایەوە',bulkUn:'نەدۆزرایەوە',bulkSave:'پاشەکەوتکردنی هەموو',bulkDone:'✓ وێنەی {n} بەرهەم نوێ کرانەوە',noImg:'بێ وێنە',pickProd:'— بەرهەم هەڵبژێرە —',bulkRead:'خوێندنەوەی وێنەکان...',bulkSaving:'پاشەکەوتکردن...'});
 Object.assign(T.en,{mainImg:'Main photo',moveHint:'Use arrows or drag to reorder. First photo (★) is the main one.',dropT:'Drop photos here or click (Ctrl+V works)',dropS:'Any number of photos',copyFrom:'Copy photos from another product',bulkT:'Bulk photos',bulkHint:'Name each photo with its product code, e.g. NKIM6368-001.jpg.',bulkDrop:'Drop photos here or click',bulkAdd:'Add to existing photos',bulkRep:'Replace old photos',bulkOk:'matched',bulkUn:'Not matched',bulkSave:'Save all',bulkDone:'✓ Updated {n} products',noImg:'No photo',pickProd:'— choose product —',bulkRead:'Reading...',bulkSaving:'Saving...'});
 Object.assign(T.ar,{mainImg:'الصورة الرئيسية',moveHint:'استخدم الأسهم أو اسحب للترتيب. الأولى (★) هي الرئيسية.',dropT:'اسحب الصور هنا أو اضغط (Ctrl+V يعمل)',dropS:'أي عدد من الصور',copyFrom:'نسخ صور من منتج آخر',bulkT:'صور بالجملة',bulkHint:'سمِّ كل صورة برمز المنتج مثل NKIM6368-001.jpg.',bulkDrop:'اسحب الصور هنا أو اضغط',bulkAdd:'إضافة للصور الحالية',bulkRep:'استبدال القديمة',bulkOk:'مطابق',bulkUn:'غير مطابق',bulkSave:'حفظ الكل',bulkDone:'✓ تم تحديث {n} منتج',noImg:'بدون صورة',pickProd:'— اختر المنتج —',bulkRead:'جاري القراءة...',bulkSaving:'جاري الحفظ...'});
-Object.assign(T.ku,{vNoColor:'ڕەنگ دیاری نەکراوە',vPick:'کلیک بکە و ڕەنگێک هەڵبژێرە',vPhotos:'وێنەی ئەم ڕەنگە',vAdd:'ڕەنگێکی نوێ زیاد بکە',vHint:'ڕەنگێک لە تەختەکە هەڵبژێرە بۆ ئەم جۆرە.',vDelAsk:'ئەم ڕەنگە و وێنەکانی دەسڕێنەوە. دڵنیایت؟',vActHint:'⬇ ڕەنگەکە بۆ ئەو جۆرە دادەنرێت کە هەڵتبژاردووە',boardT2:'کلیک لە ڕەنگێک بکە بۆ زیادکردنی',vIntro:'هەر ڕەنگێک کۆد و ستۆک و وێنەی خۆی هەیە.',imgShared:'وێنە هاوبەشەکان (بۆ هەموو ڕەنگەکان)',imgNote2:'ئەگەر ڕەنگت دیاری نەکردووە وێنەکان لێرە دابنێ.',shared:'هاوبەش',qMark:'دیاریکردن وەک زیادکراو',qVars:'ڕەنگ/کۆد',qsAll:'هەموو',qsTodo:'زیادنەکراوە',qsDone:'زیادکراوە',qMarkAll:'هەمووی دیاری بکە',qUnmarkAll:'هەمووی لابەرە'});
-Object.assign(T.en,{vNoColor:'No color',vPick:'Click then pick a color',vPhotos:'Photos of this color',vAdd:'Add a color variant',vHint:'Pick a color from the board below.',vDelAsk:'Delete this color and its photos?',vActHint:'⬇ Applied to the selected variant',boardT2:'Tap a color to add/remove',vIntro:'Each color has its own code, stock and photos.',imgShared:'Shared photos (all colors)',imgNote2:'Put photos here if not separated by color.',shared:'shared',qMark:'Mark as added',qVars:'variants',qsAll:'All',qsTodo:'Todo',qsDone:'Done',qMarkAll:'Mark all',qUnmarkAll:'Unmark all'});
-Object.assign(T.ar,{vNoColor:'بلا لون',vPick:'اضغط ثم اختر لوناً',vPhotos:'صور هذا اللون',vAdd:'إضافة لون جديد',vHint:'اختر لوناً من اللوحة أدناه.',vDelAsk:'حذف هذا اللون وصوره؟',vActHint:'⬇ يطبّق على النوع المحدد',boardT2:'اضغط على لون للإضافة/الحذف',vIntro:'لكل لون رمزه ومخزونه وصوره.',imgShared:'صور مشتركة (لكل الألوان)',imgNote2:'ضع الصور هنا إذا لم تكن مقسمة بالألوان.',shared:'مشترك',qMark:'تحديد كمضاف',qVars:'ألوان/رموز',qsAll:'الكل',qsTodo:'غير مضاف',qsDone:'مضاف',qMarkAll:'تحديد الكل',qUnmarkAll:'إلغاء الكل'});
+Object.assign(T.ku,{vNoColor:'ڕەنگ دیاری نەکراوە',vPick:'کلیک بکە و ڕەنگێک هەڵبژێرە',vPhotos:'وێنەی ئەم ڕەنگە',vAdd:'ڕەنگێکی نوێ زیاد بکە',vHint:'ڕەنگێک لە تەختەکە هەڵبژێرە بۆ ئەم جۆرە.',vDelAsk:'ئەم ڕەنگە و وێنەکانی دەسڕێنەوە. دڵنیایت؟',vActHint:'⬇ ڕەنگەکە بۆ ئەو جۆرە دادەنرێت کە هەڵتبژاردووە',boardT2:'کلیک لە ڕەنگێک بکە بۆ زیادکردنی',vIntro:'هەر ڕەنگێک کۆد و ستۆک و وێنەی خۆی هەیە.',imgShared:'وێنە هاوبەشەکان (بۆ هەموو ڕەنگەکان)',shared:'هاوبەش',qMark:'دیاریکردن وەک زیادکراو',qVars:'ڕەنگ/کۆد',qsAll:'هەموو',qsTodo:'زیادنەکراوە',qsDone:'زیادکراوە',qMarkAll:'هەمووی دیاری بکە',qUnmarkAll:'هەمووی لابەرە'});
+Object.assign(T.en,{vNoColor:'No color',vPick:'Click then pick a color',vPhotos:'Photos of this color',vAdd:'Add a color variant',vHint:'Pick a color from the board below.',vDelAsk:'Delete this color and its photos?',vActHint:'⬇ Applied to the selected variant',boardT2:'Tap a color to add/remove',vIntro:'Each color has its own code, stock and photos.',imgShared:'Shared photos (all colors)',shared:'shared',qMark:'Mark as added',qVars:'variants',qsAll:'All',qsTodo:'Todo',qsDone:'Done',qMarkAll:'Mark all',qUnmarkAll:'Unmark all'});
+Object.assign(T.ar,{vNoColor:'بلا لون',vPick:'اضغط ثم اختر لوناً',vPhotos:'صور هذا اللون',vAdd:'إضافة لون جديد',vHint:'اختر لوناً من اللوحة أدناه.',vDelAsk:'حذف هذا اللون وصوره؟',vActHint:'⬇ يطبّق على النوع المحدد',boardT2:'اضغط على لون للإضافة/الحذف',vIntro:'لكل لون رمزه ومخزونه وصوره.',imgShared:'صور مشتركة (لكل الألوان)',shared:'مشترك',qMark:'تحديد كمضاف',qVars:'ألوان/رموز',qsAll:'الكل',qsTodo:'غير مضاف',qsDone:'مضاف',qMarkAll:'تحديد الكل',qUnmarkAll:'إلغاء الكل'});
 Object.assign(T.ku,{optT:'خێراکردنی وێبسایت (چاککردنی وێنەکان)',optHint:'وێنە قورسەکان دەگوازێتەوە تا سایتەکە خێرا ببێتەوە.',optSize:'قەبارەی داتا',optHeavy:'بەرهەمی قورس',optGo:'چاککردن',optDone:'✓ {n} بەرهەم چاک کرا. قەبارە: {a} KB ← {b} KB',optNone:'✓ هەموو شتێک خێرایە.'});
 Object.assign(T.en,{optT:'Optimize photos',optHint:'Moves heavy photos to speed up the storefront.',optSize:'Data size',optHeavy:'Heavy products',optGo:'Optimize',optDone:'✓ Optimized {n} products ({a} KB → {b} KB)',optNone:'✓ Everything is already fast.'});
 Object.assign(T.ar,{optT:'تسريع الموقع',optHint:'ينقل الصور الكبيرة لتسريع الموقع.',optSize:'حجم البيانات',optHeavy:'منتجات ثقيلة',optGo:'تحسين',optDone:'✓ تم تحسين {n} منتج ({a} KB → {b} KB)',optNone:'✓ كل شيء سريع.'});
 Object.assign(T.ku,{rulesNeed:'ڕێساکانی Firebase نوێ بکەرەوە.',bkDone:'✓ باکئەپ دابەزی'});
 Object.assign(T.en,{rulesNeed:'Please publish firestore.rules.',bkDone:'✓ Backup downloaded'});
 Object.assign(T.ar,{rulesNeed:'يرجى تحديث قواعد Firebase.',bkDone:'✓ تم تنزيل النسخة الاحتياطية'});
-Object.assign(T.ku,{navOrders:'داواکارییەکان',navAdd:'زیادکردنی بەرهەم',navProducts:'بەرهەمەکانم',navPhotos:'وێنە بە کۆمەڵ',navCoupons:'کۆپۆن',navUsers:'بەکارهێنەران',navSettings:'ڕێکخستنەکان',navShop:'بینینی وێبسایت',vSizes:'قیاسەکانی ئەم ڕەنگە',szAllOk:'هەموو ماوە',szAllOut:'هەموو نەماوە',szCopy:'وەک پێشوو',szLegend:'بەتاڵ = ماوە ✓ · ٠ = نەماوە',pasteBtn:'📋 پەیستی وێنە',pasteTip:'Ctrl+V',pasteNone:'هیچ وێنەیەک نییە لە کلیپبۆرد',pasteFail:'Ctrl+V بەکاربهێنە.',szFirst:'سەرەتا قیاسەکان لە هەنگاوی ٣ هەڵبژێرە.'});
-Object.assign(T.en,{navOrders:'Orders',navAdd:'Add product',navProducts:'My products',navPhotos:'Bulk photos',navCoupons:'Coupons',navUsers:'Users',navSettings:'Settings',navShop:'View website',vSizes:'Sizes of this color',szAllOk:'All available',szAllOut:'All sold out',szCopy:'Same as previous',szLegend:'Empty = available · 0 = sold out',pasteBtn:'📋 Paste photo',pasteTip:'Ctrl+V',pasteNone:'No image in clipboard',pasteFail:'Use Ctrl+V.',szFirst:'First choose sizes in Step 3.'});
-Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navProducts:'منتجاتي',navPhotos:'صور بالجملة',navCoupons:'القسائم',navUsers:'المستخدمون',navSettings:'الإعدادات',navShop:'عرض الموقع',vSizes:'مقاسات هذا اللون',szAllOk:'الكل متوفر',szAllOut:'الكل نفذ',szCopy:'مثل السابق',szLegend:'فارغ = متوفر · 0 = نفذ',pasteBtn:'📋 لصق صورة',pasteTip:'Ctrl+V',pasteNone:'لا توجد صورة',pasteFail:'استخدم Ctrl+V.',szFirst:'اختر المقاسات في الخطوة 3 أولاً.'});
+Object.assign(T.ku,{navOrders:'داواکارییەکان',navAdd:'زیادکردنی بەرهەم',navProducts:'بەرهەمەکانم',navPhotos:'وێنە بە کۆمەڵ',navCoupons:'کۆپۆن',navUsers:'بەکارهێنەران',navSettings:'ڕێکخستنەکان',navShop:'بینینی وێبسایت',vSizes:'قیاسەکانی ئەم ڕەنگە',szAllOk:'هەموو ماوە',szAllOut:'هەموو نەماوە',szCopy:'وەک پێشوو',szLegend:'بەتاڵ = ماوە ✓ · ٠ = نەماوە',pasteBtn:'📋 پەیستی وێنە',pasteTip:'Ctrl+V',pasteNone:'هیچ وێنەیەک نییە لە کلیپبۆرد',pasteFail:'Ctrl+V بەکاربهێنە.',szFirst:'سەرەتا قیاسەکان دیاری بکە.'});
+Object.assign(T.en,{navOrders:'Orders',navAdd:'Add product',navProducts:'My products',navPhotos:'Bulk photos',navCoupons:'Coupons',navUsers:'Users',navSettings:'Settings',navShop:'View website',vSizes:'Sizes of this color',szAllOk:'All available',szAllOut:'All sold out',szCopy:'Same as previous',szLegend:'Empty = available · 0 = sold out',pasteBtn:'📋 Paste photo',pasteTip:'Ctrl+V',pasteNone:'No image in clipboard',pasteFail:'Use Ctrl+V.',szFirst:'First set sizes above.'});
+Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navProducts:'منتجاتي',navPhotos:'صور بالجملة',navCoupons:'القسائم',navUsers:'المستخدمون',navSettings:'الإعدادات',navShop:'عرض الموقع',vSizes:'مقاسات هذا اللون',szAllOk:'الكل متوفر',szAllOut:'الكل نفذ',szCopy:'مثل السابق',szLegend:'فارغ = متوفر · 0 = نفذ',pasteBtn:'📋 لصق صورة',pasteTip:'Ctrl+V',pasteNone:'لا توجد صورة',pasteFail:'استخدم Ctrl+V.',szFirst:'حدّد المقاسات أولاً.'});
 
-let page='products',szList=[],pasteVi=-1,role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
-let vars=[],vAct=null;
+let page='products',szList=[],role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
+let vState={main:[],p0:[],p1:[]},vAct={main:null,p0:null,p1:null},pasteTarget={k:'main',vi:-1};
 let discQ='',discF='all',discSel=new Set(),discBusy=false;
 
 const readSizes=()=>[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat((($('sizes')||{}).value||'').split(',').map(x=>x.trim()).filter(Boolean)))];
-function szSync(){szList=readSizes();colorRefresh()}
-const newVid=()=>'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const szListFor=k=>{if(k==='p0'||k==='p1'){const el=$(k==='p0'?'pt0sz':'pt1sz');const a=(el?el.value:'').split(',').map(x=>x.trim()).filter(Boolean);return a.length?a:szList}return szList};
+function szSync(){szList=readSizes();['main','p0','p1'].forEach(colorRefresh)}
+const newVid=(pre='v')=>pre+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function resetForm(){editing=null;loadedKeys=[];imgs=[];vState={main:[],p0:[],p1:[]};vAct={main:null,p0:null,p1:null};pasteTarget={k:'main',vi:-1};szList=[]}
+
 let catDone={};try{catDone=JSON.parse(localStorage.getItem('nfm_catdone')||'{}')||{}}catch(e){}
 const ckey=c=>c.k.replace(/[^A-Za-z0-9]+/g,'_');
 const isDone=(c,have)=>ckey(c) in catDone?!!catDone[ckey(c)]:have.has((c.en||'').toLowerCase());
@@ -73,60 +76,65 @@ const tmHtml=p=>`🕒 ${t('addedAt')}: ${p.ts?fdt(p.ts):'—'}${p.upd&&Math.abs(
 const agk=p=>{const g=['men','women','kids'].filter(x=>catsOf(p).includes(x));return g.length===1?g[0]:(g.length>1?'uni':'')};
 const MIXES=['black+white','white+black','black+red','black+orange','black+grey','black+yellow','black+pink','black+blue','black+green','white+red','white+blue','white+navy','white+grey','white+green','white+pink','navy+red','navy+orange','grey+white'];
 
-const szGrid=(v,i)=>{if(!szList.length)return`<small class="szfirst">${t('szFirst')}</small>`;
-  return`<details class="cdet"><summary>${t('vSizes')} (${szList.length})</summary><div class="szgrid"><div class="szcells">${szList.map(s=>{const q=v.szq&&v.szq[s],st=(q===undefined||q===null||q==='')?'ok':(+q===0?'out':'cnt');return`<label class="szcell ${st}"><span>${esc(s)}</span><input type="number" min="0" step="1" data-vsz="${i}:${esc(s)}" value="${q===undefined||q===null?'':q}" placeholder="✓"></label>`}).join('')}</div>
-  <div class="szbtns"><button type="button" class="pill" data-szfill="${i}:ok">${t('szAllOk')}</button><button type="button" class="pill" data-szfill="${i}:out">${t('szAllOut')}</button>${i?`<button type="button" class="pill" data-szfill="${i}:copy">${t('szCopy')}</button>`:''}</div><small>${t('szLegend')}</small></div></details>`};
-const varsUI=()=>`<div class="vars"><small>${t('vIntro')}</small>${vars.map((v,i)=>`<div class="vcard ${vAct===i?'act':''} ${v.color?'':'nocol'} ${pasteVi===i?'pt':''}" data-vi="${i}">
-  <div class="vhead"><button type="button" class="vdot" data-vact="${i}" title="${t('vPick')}"><span class="dot" style="background:${v.color?cbg(v.color):'repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)'}"></span></button><b>${v.color?esc(cname(v.color)):t('vNoColor')}</b><button type="button" class="pill" data-vdel="${i}">${t('del')}</button></div>
-  <div class="vgrid"><label>${t('code')}<input data-vcode="${i}" dir="ltr" value="${esc(v.code||'')}" placeholder="NKDH3158-101"></label><label>${t('stock')}<input type="number" min="0" step="1" data-vqty="${i}" value="${v.qty===''||v.qty==null?'':v.qty}" placeholder="—"></label></div>
-  ${szGrid(v,i)}
-  <div class="prevs">${prevHtml(i)}</div>
-  <div class="drop mini" data-vdrop="${i}"><b>📷 ${t('vPhotos')}</b><input type="file" accept="image/*" multiple data-vfile="${i}"></div><button type="button" class="pill" data-pbtn="${i}" title="${t('pasteTip')}">${t('pasteBtn')}</button></div>`).join('')}
-  <button type="button" class="btn alt" data-vadd="1">＋ ${t('vAdd')}</button>${vars.some(v=>!v.color)?`<small class="bad">${t('vHint')}</small>`:''}</div>`;
-const colorUI=()=>{const ks=Object.keys(COLORS),opt=(v,none)=>(none?`<option value="">—</option>`:'')+ks.filter(k=>k!=='multi').map(k=>`<option value="${k}" ${v===k?'selected':''}>${t(k)}</option>`).join('');
- return`<div class="cb">${varsUI()}
- <div><b class="cb-h">${t('boardT2')}</b>${vAct!==null?`<small class="hintact">${t('vActHint')}</small>`:''}<div class="board">${ks.map(k=>`<button type="button" class="sw2 ${vars.some(v=>v.color===k)?'on':''}" data-cpick="${k}" style="background:${cbg(k)}" title="${esc(t(k))}" aria-label="${esc(t(k))}"></button>`).join('')}</div></div>
+const szGrid=(k,v,i)=>{const SZS=szListFor(k);if(!SZS.length)return`<small class="szfirst">${t('szFirst')}</small>`;
+  return`<details class="cdet"><summary>${t('vSizes')} (${SZS.length})</summary><div class="szgrid"><div class="szcells">${SZS.map(s=>{const q=v.szq&&v.szq[s],st=(q===undefined||q===null||q==='')?'ok':(+q===0?'out':'cnt');return`<label class="szcell ${st}"><span>${esc(s)}</span><input type="number" min="0" step="1" data-vsz="${k}:${i}:${esc(s)}" value="${q===undefined||q===null?'':q}" placeholder="✓"></label>`}).join('')}</div>
+  <div class="szbtns"><button type="button" class="pill" data-szfill="${k}:${i}:ok">${t('szAllOk')}</button><button type="button" class="pill" data-szfill="${k}:${i}:out">${t('szAllOut')}</button>${i?`<button type="button" class="pill" data-szfill="${k}:${i}:copy">${t('szCopy')}</button>`:''}</div><small>${t('szLegend')}</small></div></details>`};
+
+const varsUI=k=>{const vs=vState[k]||[],act=vAct[k];return`<div class="vars"><small>${t('vIntro')}</small>${vs.map((v,i)=>`<div class="vcard ${act===i?'act':''} ${v.color?'':'nocol'} ${pasteTarget.k===k&&pasteTarget.vi===i?'pt':''}" data-vk="${k}" data-vi="${i}">
+  <div class="vhead"><button type="button" class="vdot" data-vact="${k}:${i}" title="${t('vPick')}"><span class="dot" style="background:${v.color?cbg(v.color):'repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)'}"></span></button><b>${v.color?esc(cname(v.color)):t('vNoColor')}</b><button type="button" class="pill" data-vdel="${k}:${i}">${t('del')}</button></div>
+  <div class="vgrid"><label>${t('code')}<input data-vcode="${k}:${i}" dir="ltr" value="${esc(v.code||'')}" placeholder="NKDH3158-101"></label><label>${t('stock')}<input type="number" min="0" step="1" data-vqty="${k}:${i}" value="${v.qty===''||v.qty==null?'':v.qty}" placeholder="—"></label></div>
+  ${szGrid(k,v,i)}
+  <div class="prevs">${prevHtml(k,i)}</div>
+  <div class="drop mini" data-vdrop="${k}:${i}"><b>📷 ${t('vPhotos')}</b><input type="file" accept="image/*" multiple data-vfile="${k}:${i}"></div><button type="button" class="pill" data-pbtn="${k}:${i}" title="${t('pasteTip')}">${t('pasteBtn')}</button></div>`).join('')}
+  <button type="button" class="btn alt" data-vadd="${k}">＋ ${t('vAdd')}</button>${vs.some(v=>!v.color)?`<small class="bad">${t('vHint')}</small>`:''}</div>`};
+
+const colorUI=(k='main')=>{const ks=Object.keys(COLORS),vs=vState[k]||[],act=vAct[k],opt=(v,none)=>(none?`<option value="">—</option>`:'')+ks.filter(x=>x!=='multi').map(x=>`<option value="${x}" ${v===x?'selected':''}>${t(x)}</option>`).join('');
+ return`<div class="cb">${varsUI(k)}
+ <div><b class="cb-h">${t('boardT2')}</b>${act!==null?`<small class="hintact">${t('vActHint')}</small>`:''}<div class="board">${ks.map(c=>`<button type="button" class="sw2 ${vs.some(v=>v.color===c)?'on':''}" data-cpick="${k}:${c}" style="background:${cbg(c)}" title="${esc(t(c))}" aria-label="${esc(t(c))}"></button>`).join('')}</div></div>
  <details class="cdet"><summary>🎨 ${t('advColors')}</summary>
    <div style="display:grid;gap:10px;padding-top:8px">
-     <div><b class="cb-h">${t('customT')}</b><div class="row2"><input type="color" id="cc" value="#ff8800"><button type="button" class="pill" data-cadd="1">${t('addB')}</button></div></div>
-     <div><b class="cb-h">${t('mixT')}</b><div class="row2"><span class="mixprev" id="mixprev" style="background:${cbg(mixV.filter(Boolean).join('+'))}"></span>
-      <select id="ma" aria-label="${t('mixA')}">${opt(mixV[0])}</select><select id="mb" aria-label="${t('mixB')}">${opt(mixV[1])}</select><select id="mc" aria-label="${t('mixC')}">${opt(mixV[2],1)}</select>
-      <button type="button" class="pill" data-madd="1">${t('mixAdd')}</button></div></div>
-     <div><b class="cb-h">${t('mixReady')}</b><div class="presets">${MIXES.map(m=>`<button type="button" class="sw2" data-mpre="${m}" style="background:${cbg(m)}" title="${esc(cname(m))}" aria-label="${esc(cname(m))}"></button>`).join('')}</div></div>
+     <div><b class="cb-h">${t('customT')}</b><div class="row2"><input type="color" id="cc-${k}" value="#ff8800"><button type="button" class="pill" data-cadd="${k}">${t('addB')}</button></div></div>
+     <div><b class="cb-h">${t('mixT')}</b><div class="row2"><span class="mixprev" id="mixprev-${k}" style="background:${cbg(mixV.filter(Boolean).join('+'))}"></span>
+      <select id="ma-${k}" data-mxs="${k}">${opt(mixV[0])}</select><select id="mb-${k}" data-mxs="${k}">${opt(mixV[1])}</select><select id="mc-${k}" data-mxs="${k}">${opt(mixV[2],1)}</select>
+      <button type="button" class="pill" data-madd="${k}">${t('mixAdd')}</button></div></div>
+     <div><b class="cb-h">${t('mixReady')}</b><div class="presets">${MIXES.map(m=>`<button type="button" class="sw2" data-mpre="${k}:${m}" style="background:${cbg(m)}" title="${esc(cname(m))}" aria-label="${esc(cname(m))}"></button>`).join('')}</div></div>
    </div>
  </details></div>`};
-const colorRefresh=()=>{const b=$('colorbox');if(b)b.innerHTML=colorUI()};
-function pickColor(k){
-  if(vAct!==null&&vars[vAct]){vars[vAct].color=k;const nx=vars.findIndex((v,i)=>!v.color&&i!==vAct);vAct=nx>=0?nx:null}
-  else{const ex=vars.findIndex(v=>v.color===k);if(ex>=0){if(vars[ex].imgs.length&&!confirm(t('vDelAsk')))return;vars.splice(ex,1)}else vars.push({vid:newVid(),color:k,code:'',qty:'',szq:{},imgs:[]})}
-  colorRefresh()}
+const colorRefresh=(k='main')=>{const b=$('colorbox-'+k);if(b)b.innerHTML=colorUI(k)};
+function pickColor(k,c){
+  const vs=vState[k]||(vState[k]=[]),act=vAct[k];
+  if(act!==null&&vs[act]){vs[act].color=c;const nx=vs.findIndex((v,i)=>!v.color&&i!==act);vAct[k]=nx>=0?nx:null}
+  else{const ex=vs.findIndex(v=>v.color===c);if(ex>=0){if(vs[ex].imgs.length&&!confirm(t('vDelAsk')))return;vs.splice(ex,1)}else vs.push({vid:newVid(k==='main'?'v':k+'_'),color:c,code:'',qty:'',szq:{},imgs:[]})}
+  colorRefresh(k)}
 
 const IMG_BUDGET=880000,imgBytes=()=>imgs.reduce((x,s)=>x+s.length,0);
 function reenc(src,max,q){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};im.onerror=()=>r(src);im.src=src})}
 async function fitList(arr){let max=800,q=.8;while(arr.reduce((x,s)=>x+s.length,0)>IMG_BUDGET&&max>200){max=Math.floor(max*.85);q=Math.max(.5,q-.03);arr=await Promise.all(arr.map(s=>reenc(s,max,q)))}return arr}
 async function fitImgs(){imgs=await fitList(imgs)}
-async function addFiles(fs,vi=-1){fs=[...fs].filter(f=>/^image\//.test(f.type));if(!fs.length)return;if(vi<0&&!$('prev'))return;const L=plist(vi);if(vi<0&&$('imgInfo'))$('imgInfo').textContent=t('imgWork');
-  for(const f of fs)L.push(await readImg(f));const n=await fitList(L);L.splice(0,L.length,...n);prevRefresh(vi)}
+async function addFiles(fs,k='main',vi=-1){fs=[...fs].filter(f=>/^image\//.test(f.type));if(!fs.length)return;if(vi<0&&!$('prev'))return;const L=plist(k,vi);if(vi<0&&$('imgInfo'))$('imgInfo').textContent=t('imgWork');
+  for(const f of fs)L.push(await readImg(f));const n=await fitList(L);L.splice(0,L.length,...n);prevRefresh(k,vi)}
 async function loadPh(p){let ph={};try{ph=await DB.photos(p.id)}catch(e){throw new Error(e.code==='permission-denied'?t('rulesNeed'):e.message)}const m={};for(const k in ph)if(ph[k]&&ph[k].length)m[k]=[...ph[k]];
-  if(!m.shared){const lg=p.imgs&&p.imgs.length?p.imgs:((!(p.variants&&p.variants.length)&&p.img&&!Object.keys(m).length)?[p.img]:[]);if(lg.length)m.shared=[...lg]}return m}
-const thumbOf=async(m,p)=>{const f=(m.shared&&m.shared[0])||((p.variants||[]).map(v=>m[v.vid]&&m[v.vid][0]).find(Boolean))||'';return f?await reenc(f,360,.72):''};
+  if(!m.shared){const lg=p.imgs&&p.imgs.length?p.imgs:((!(p.variants&&p.variants.length)&&!(p.parts&&p.parts.length)&&p.img&&!Object.keys(m).length)?[p.img]:[]);if(lg.length)m.shared=[...lg]}return m}
+const thumbOf=async(m,p)=>{const vs=[...(p.variants||[]),...((p.parts&&p.parts[0]&&p.parts[0].variants)||[]),...((p.parts&&p.parts[1]&&p.parts[1].variants)||[])];
+  const f=(m.shared&&m.shared[0])||(vs.map(v=>m[v.vid]&&m[v.vid][0]).find(Boolean))||'';return f?await reenc(f,360,.72):''};
 
 const nrm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 const codesOf=p=>String(p.code||'').split(/[,;\s\/]+/).map(nrm).filter(c=>c.length>=4);
+const allVarsOf=p=>[...(p.variants||[]),...((p.parts&&p.parts[0]&&p.parts[0].variants)||[]),...((p.parts&&p.parts[1]&&p.parts[1].variants)||[])];
 function matchProd(fn){const f=nrm(fn.replace(/\.[^.]+$/,'')),C=[];
-  for(const p of list){(p.variants||[]).forEach(v=>{const n=nrm(v.code);if(n.length>=4)C.push({p,vid:v.vid,n})});codesOf(p).forEach(n=>C.push({p,vid:'',n}))}
+  for(const p of list){allVarsOf(p).forEach(v=>{const n=nrm(v.code);if(n.length>=4)C.push({p,vid:v.vid,n})});codesOf(p).forEach(n=>C.push({p,vid:'',n}))}
   let best=null;for(const x of C)if(f.includes(x.n)&&(!best||x.n.length>best.n.length||(x.n.length===best.n.length&&x.vid&&!best.vid)))best=x;
   if(best)return{pid:best.p.id,vid:best.vid};
   let sb=null;for(const x of C){const st=x.n.split('-')[0];if(st.length>=5&&f.includes(st)&&(!sb||st.length>sb.st.length))sb={p:x.p,st}}
   if(sb)return{pid:sb.p.id,vid:''};
   const byName=list.filter(p=>f.length>=6&&nrm(p.n&&p.n.en||'').includes(f));return byName.length===1?{pid:byName[0].id,vid:''}:null}
-const vlabel=(p,vid)=>{if(!vid)return t('shared');const v=(p.variants||[]).find(x=>x.vid===vid);return v?[v.color?cname(v.color):'',v.code||''].filter(Boolean).join(' · '):''};
+const vlabel=(p,vid)=>{if(!vid)return t('shared');const v=allVarsOf(p).find(x=>x.vid===vid);return v?[v.color?cname(v.color):'',v.code||''].filter(Boolean).join(' · '):''};
 async function bulkRead(fs){fs=[...fs].filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!fs.length)return;bulkBusy=true;bulkNote='';
   for(let i=0;i<fs.length;i++){const r=$('bulkres');if(r)r.innerHTML=`<p class="msg">${t('bulkRead')} ${i+1}/${fs.length}</p>`;const m=matchProd(fs[i].name);bulk.push({name:fs[i].name,data:await readImg(fs[i]),pid:m?m.pid:'',vid:m?m.vid:''})}
   bulkBusy=false;bulkRender()}
 function bulkRender(){const r=$('bulkres');if(!r)return;if(!bulk.length){r.innerHTML=bulkNote?`<p class="msg okk">${bulkNote}</p>`:'';return}
   const ok=bulk.filter(x=>x.pid),un=bulk.map((x,i)=>[x,i]).filter(([x])=>!x.pid),by={};ok.forEach(x=>(by[x.pid+'|'+x.vid]=by[x.pid+'|'+x.vid]||[]).push(x));
-  const opts=`<option value="">${t('pickProd')}</option>`+list.map(p=>`<option value="${esc(p.id)}|">${esc(pname(p))}${p.code?' · '+esc(p.code.split(',')[0]):''}</option>`+(p.variants||[]).map(v=>`<option value="${esc(p.id)}|${esc(v.vid)}">&nbsp;&nbsp;↳ ${esc(vlabel(p,v.vid))}</option>`).join('')).join('');
+  const opts=`<option value="">${t('pickProd')}</option>`+list.map(p=>`<option value="${esc(p.id)}|">${esc(pname(p))}${p.code?' · '+esc(p.code.split(',')[0]):''}</option>`+allVarsOf(p).map(v=>`<option value="${esc(p.id)}|${esc(v.vid)}">&nbsp;&nbsp;↳ ${esc(vlabel(p,v.vid))}</option>`).join('')).join('');
   r.innerHTML=`<p class="msg"><b>${ok.length}</b> ✓ ${t('bulkOk')} · <b>${un.length}</b> ✗</p>`+
    Object.keys(by).map(k=>{const [pid,vid]=k.split('|'),p=list.find(x=>x.id===pid);return`<div class="bg"><div><b>${esc(pname(p))}</b><br><small dir="ltr" class="code">${esc(vlabel(p,vid))}</small> <small>×${by[k].length}</small></div><div class="bth">${by[k].map(x=>`<span class="bthumb" style="background-image:url(${x.data})" title="${esc(x.name)}"></span>`).join('')}</div></div>`}).join('')+
    (un.length?`<p class="msg bad">${t('bulkUn')}</p>`+un.map(([x,i])=>`<div class="bg un"><span class="bthumb" style="background-image:url(${x.data})"></span><div><small dir="ltr">${esc(x.name)}</small><select data-bassign="${i}">${opts}</select></div></div>`).join(''):'')+
@@ -288,8 +296,10 @@ function quickPick(i){
   document.querySelectorAll('.ty').forEach(x=>x.checked=(c.types||[]).includes(x.value));
   document.querySelectorAll('.sz').forEach(x=>x.checked=c.sz.includes(x.value));
   $('sizes').value=c.cs||'';szList=readSizes();
-  if((c.vs||[]).length>1){if(vars.some(v=>v.imgs.length)&&!confirm(t('vDelAsk')))return;vars=c.vs.map(x=>({vid:newVid(),color:'',code:x.c,qty:x.q,szq:{},imgs:[]}));vAct=0;colorRefresh();if($('code'))$('code').value='';if($('qty'))$('qty').value=''}
-  else{if($('code'))$('code').value=c.code||'';if($('qty'))$('qty').value=c.qty!=null?c.qty:''}
+  if(page==='add'){
+    if((c.vs||[]).length>1){if(vState.main.some(v=>v.imgs.length)&&!confirm(t('vDelAsk')))return;vState.main=c.vs.map(x=>({vid:newVid(),color:'',code:x.c,qty:x.q,szq:{},imgs:[]}));vAct.main=0;colorRefresh('main');if($('code'))$('code').value='';if($('qty'))$('qty').value=''}
+    else{if($('code'))$('code').value=c.code||'';if($('qty'))$('qty').value=c.qty!=null?c.qty:''}
+  }else{colorRefresh('p0');colorRefresh('p1')}
   $('err').textContent='';
   $('nen').scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -326,12 +336,11 @@ const ordersHtml=()=>orders.length?orders.map(o=>`<div class="ord ${o.status==='
   <select data-st="${esc(o.id)}">${['pending','approved','completed','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${t('s_'+s)}</option>`).join('')}</select></div></div>`).join(''):'<p class="msg">—</p>';
 function ordersCount(){const n=orders.filter(o=>o.status==='pending').length,c=$('ocnt'),bd=$('nbadge');if(bd)bd.textContent=n||'';if(c)c.textContent=n?`(${n} ${t('s_pending')})`:'';document.title=(n?`(${n}) `:'')+'Admin'}
 
-const plist=vi=>vi<0?imgs:(vars[vi]?vars[vi].imgs:[]);
-const prevHtml=(vi=-1)=>{const L=plist(vi);return L.map((s,i)=>`<div class="pv" draggable="true" data-pv="${vi}" data-pi="${i}"><div class="thumb" style="background-image:url(${s})"></div><button type="button" class="x" data-prm="${vi}:${i}" aria-label="remove">×</button>
-  <div class="mv"><button type="button" data-pmv="${vi}:${i}:-1" aria-label="left" ${i?'':'disabled'}>◀</button>${i?`<button type="button" class="st" data-pmain="${vi}:${i}" title="${t('mainImg')}">★</button>`:'<span class="st on">★</span>'}<button type="button" data-pmv="${vi}:${i}:1" aria-label="right" ${i<L.length-1?'':'disabled'}>▶</button></div></div>`).join('')};
-const prevRefresh=(vi=-1)=>{if(vi<0){const e=$('prev');if(e)e.innerHTML=prevHtml(-1);imgInfo()}else colorRefresh()};
+const plist=(k,vi)=>vi<0?imgs:((vState[k]&&vState[k][vi])?vState[k][vi].imgs:[]);
+const prevHtml=(k='main',vi=-1)=>{const L=plist(k,vi);return L.map((s,i)=>`<div class="pv" draggable="true" data-pv="${k}:${vi}" data-pi="${i}"><div class="thumb" style="background-image:url(${s})"></div><button type="button" class="x" data-prm="${k}:${vi}:${i}" aria-label="remove">×</button>
+  <div class="mv"><button type="button" data-pmv="${k}:${vi}:${i}:-1" aria-label="left" ${i?'':'disabled'}>◀</button>${i?`<button type="button" class="st" data-pmain="${k}:${vi}:${i}" title="${t('mainImg')}">★</button>`:'<span class="st on">★</span>'}<button type="button" data-pmv="${k}:${vi}:${i}:1" aria-label="right" ${i<L.length-1?'':'disabled'}>▶</button></div></div>`).join('')};
+const prevRefresh=(k='main',vi=-1)=>{if(vi<0){const e=$('prev');if(e)e.innerHTML=prevHtml('main',-1);imgInfo()}else colorRefresh(k)};
 
-/* Clean, world-class, step-by-step Add Product Form (isSet=false for Single Product, isSet=true for Two-Piece Set) */
 function productStudio(p,isSet){
   const pt=isSet&&p&&p.parts&&p.parts.length>=2?p.parts:null;
   const p0=pt?pt[0]:{n:{ku:'سەرەوە',en:'Top',ar:'العلوية'},price:'',qty:'',sizes:[]};
@@ -358,17 +367,23 @@ function productStudio(p,isSet){
 
   const stepPrice=isSet?`<div class="step"><h3><i>2</i>${t('stPieces')}</h3>
     <small>${t('setHintPage')}</small>
-    <div class="g2">
-      <div class="part-box"><b>👕 ${t('part1T')}</b>
-        <div class="g3"><input id="pt0ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p0.n?.ku)}"><input id="pt0en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p0.n?.en)}"><input id="pt0ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p0.n?.ar)}"></div>
-        <div class="g2"><div><label>${t('partPrice')}</label><input id="pt0pr" type="number" min="0" step="0.01" value="${p0.price||''}"></div><div><label>${t('partQtyL')}</label><input id="pt0qt" type="number" min="0" step="1" placeholder="—" value="${p0.qty==null?'':p0.qty}"></div></div>
-        <label>${t('partSz')}</label><input id="pt0sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p0.sizes||[]).join(', '))}">
+    <div class="part-box"><b>👕 ${t('part1T')}</b>
+      <div class="g3"><input id="pt0ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p0.n?.ku)}"><input id="pt0en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p0.n?.en)}"><input id="pt0ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p0.n?.ar)}"></div>
+      <div class="g3">
+        <div><label>${t('partPrice')}</label><input id="pt0pr" type="number" min="0" step="0.01" value="${p0.price||''}"></div>
+        <div><label>${t('partQtyL')}</label><input id="pt0qt" type="number" min="0" step="1" placeholder="—" value="${p0.qty==null?'':p0.qty}"></div>
+        <div><label>${t('partSz')}</label><input id="pt0sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p0.sizes||[]).join(', '))}"></div>
       </div>
-      <div class="part-box"><b>👖 ${t('part2T')}</b>
-        <div class="g3"><input id="pt1ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p1.n?.ku)}"><input id="pt1en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p1.n?.en)}"><input id="pt1ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p1.n?.ar)}"></div>
-        <div class="g2"><div><label>${t('partPrice')}</label><input id="pt1pr" type="number" min="0" step="0.01" value="${p1.price||''}"></div><div><label>${t('partQtyL')}</label><input id="pt1qt" type="number" min="0" step="1" placeholder="—" value="${p1.qty==null?'':p1.qty}"></div></div>
-        <label>${t('partSz')}</label><input id="pt1sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p1.sizes||[]).join(', '))}">
+      <label>🎨 ${t('partColorsL')} (${t('part1T')})</label><div id="colorbox-p0">${colorUI('p0')}</div>
+    </div>
+    <div class="part-box"><b>👖 ${t('part2T')}</b>
+      <div class="g3"><input id="pt1ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p1.n?.ku)}"><input id="pt1en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p1.n?.en)}"><input id="pt1ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p1.n?.ar)}"></div>
+      <div class="g3">
+        <div><label>${t('partPrice')}</label><input id="pt1pr" type="number" min="0" step="0.01" value="${p1.price||''}"></div>
+        <div><label>${t('partQtyL')}</label><input id="pt1qt" type="number" min="0" step="1" placeholder="—" value="${p1.qty==null?'':p1.qty}"></div>
+        <div><label>${t('partSz')}</label><input id="pt1sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p1.sizes||[]).join(', '))}"></div>
       </div>
+      <label>🎨 ${t('partColorsL')} (${t('part2T')})</label><div id="colorbox-p1">${colorUI('p1')}</div>
     </div>
     <div class="part-sum">${t('bothSum')}: <b id="ptSum">${fmt(sum)}</b></div>
     <div class="g3">
@@ -387,12 +402,12 @@ function productStudio(p,isSet){
 
   const stepSizes=`<div class="step"><h3><i>3</i>${t('stSizes')}</h3>${szHtml(p?p.sizes:[])}</div>`;
 
-  const stepMedia=`<div class="step"><h3><i>4</i>${t('stMedia')}</h3>
-    <label>${t('colors')}</label><div id="colorbox">${colorUI()}</div>
+  const stepMedia=`<div class="step"><h3><i>4</i>${isSet?t('stMediaSet'):t('stMedia')}</h3>
+    ${isSet?'':`<label>${t('colors')}</label><div id="colorbox-main">${colorUI('main')}</div>`}
     <label>${t('imgShared')}</label><small>${t('imgNote')}</small>
-    <div class="drop" id="imgdrop"><b>📷 ${t('dropT')}</b><small>${t('dropS')}</small><input type="file" id="file" accept="image/*" multiple></div><button type="button" class="pill" data-pbtn="-1">${t('pasteBtn')}</button>
+    <div class="drop" id="imgdrop"><b>📷 ${t('dropT')}</b><small>${t('dropS')}</small><input type="file" id="file" accept="image/*" multiple></div><button type="button" class="pill" data-pbtn="main:-1">${t('pasteBtn')}</button>
     <details class="cdet"><summary>${t('copyFrom')}</summary><select id="copyf" style="margin-top:6px"><option value="">—</option>${list.filter(x=>(!p||x.id!==p.id)&&((x.imgs&&x.imgs.length)||x.img)).map(x=>`<option value="${esc(x.id)}">${esc(pname(x))}${x.code?' · '+esc(x.code.split(',')[0]):''}</option>`).join('')}</select></details>
-    <small>${t('moveHint')}</small><div class="prevs" id="prev">${prevHtml()}</div><small id="imgInfo"></small>
+    <small>${t('moveHint')}</small><div class="prevs" id="prev">${prevHtml('main',-1)}</div><small id="imgInfo"></small>
   </div>`;
 
   const stepDesc=`<details class="step"><summary>${t('stDesc')}</summary>
@@ -479,40 +494,44 @@ document.addEventListener('click',async e=>{
     const sizes=[...new Set([...document.querySelectorAll('.sz:checked')].map(c=>c.value).concat(v('sizes').split(',').map(x=>x.trim()).filter(Boolean)))],cats=[...document.querySelectorAll('.cc:checked')].map(c=>c.value);
     if(!v('nku')&&!v('nen')&&!v('nar')){$('err').textContent=t('needName');return}
     const nm=v('nku')||v('nen')||v('nar'),btn=$('save');btn.disabled=true;
-    const variants=vars.map(x=>{const szq={};sizes.forEach(s=>{const q=x.szq&&x.szq[s];if(q!==undefined&&q!==null&&q!=='')szq[s]=Math.max(0,Math.floor(+q))});
-      let q=(x.qty===''||x.qty==null)?null:Math.max(0,Math.floor(+x.qty||0));if(sizes.length&&sizes.every(s=>szq[s]!==undefined))q=sizes.reduce((a,s)=>a+szq[s],0);
-      return{vid:x.vid,color:x.color||'',code:(x.code||'').trim(),qty:q,szq}}),colors=vars.map(x=>x.color).filter(Boolean);
-    let qty=v('qty')===''?null:Math.max(0,Math.floor(+v('qty')||0));if(variants.length&&variants.every(x=>x.qty!==null))qty=variants.reduce((a,x)=>a+x.qty,0);
-    const code=[...new Set(variants.map(x=>x.code).concat(v('code').split(/[,;]+/).map(x=>x.trim())).filter(Boolean))].join(', ');
-    const pm={};if(imgs.length)pm.shared=imgs;vars.forEach(x=>{if(x.imgs.length)pm[x.vid]=x.imgs});
-
-    let parts=[],bundlePrice=0,price=+v('price')||0,old=+v('old')||0;
-    if(isSet){
+    const buildVars=(k,psz)=>{const SZS=psz.length?psz:sizes;return (vState[k]||[]).map(x=>{const szq={};SZS.forEach(s=>{const q=x.szq&&x.szq[s];if(q!==undefined&&q!==null&&q!=='')szq[s]=Math.max(0,Math.floor(+q))});
+      let q=(x.qty===''||x.qty==null)?null:Math.max(0,Math.floor(+x.qty||0));if(SZS.length&&SZS.every(s=>szq[s]!==undefined))q=SZS.reduce((a,s)=>a+szq[s],0);
+      return{vid:x.vid,color:x.color||'',code:(x.code||'').trim(),qty:q,szq}})};
+    const pm={};if(imgs.length)pm.shared=imgs;
+    let variants=[],colors=[],parts=[],bundlePrice=0,price=+v('price')||0,old=+v('old')||0,allVs=[];
+    if(!isSet){
+      variants=buildVars('main',sizes);colors=variants.map(x=>x.color).filter(Boolean);allVs=variants;
+      (vState.main||[]).forEach(x=>{if(x.imgs.length)pm[x.vid]=x.imgs});
+    }else{
       const sp=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean),pq=id=>v(id)===''?null:Math.max(0,Math.floor(+v(id)||0));
-      const p0={id:'p0',n:{ku:v('pt0ku')||'سەرەوە',en:v('pt0en')||'Top',ar:v('pt0ar')||'العلوية'},price:+v('pt0pr')||0,qty:pq('pt0qt'),sizes:sp(v('pt0sz'))};
-      const p1={id:'p1',n:{ku:v('pt1ku')||'خوارەوە',en:v('pt1en')||'Bottom',ar:v('pt1ar')||'السفلية'},price:+v('pt1pr')||0,qty:pq('pt1qt'),sizes:sp(v('pt1sz'))};
-      parts=[p0,p1];bundlePrice=+v('bundlePrice')||0;
-      const sum=+(p0.price+p1.price).toFixed(2);
-      price=bundlePrice>0?bundlePrice:sum;old=editing?(editing.old||0):0;
+      const s0=sp(v('pt0sz')),s1=sp(v('pt1sz')),v0=buildVars('p0',s0),v1=buildVars('p1',s1);
+      const p0={id:'p0',n:{ku:v('pt0ku')||'سەرەوە',en:v('pt0en')||'Top',ar:v('pt0ar')||'العلوية'},price:+v('pt0pr')||0,qty:pq('pt0qt'),sizes:s0,variants:v0};
+      const p1={id:'p1',n:{ku:v('pt1ku')||'خوارەوە',en:v('pt1en')||'Bottom',ar:v('pt1ar')||'السفلية'},price:+v('pt1pr')||0,qty:pq('pt1qt'),sizes:s1,variants:v1};
+      parts=[p0,p1];bundlePrice=+v('bundlePrice')||0;allVs=[...v0,...v1];
+      colors=[...new Set(allVs.map(x=>x.color).filter(Boolean))];
+      (vState.p0||[]).concat(vState.p1||[]).forEach(x=>{if(x.imgs.length)pm[x.vid]=x.imgs});
+      const sum=+(p0.price+p1.price).toFixed(2);price=bundlePrice>0?bundlePrice:sum;old=editing?(editing.old||0):0;
     }
-    const thumb=await thumbOf(pm,{variants}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old,sizes,colors,variants,parts,bundlePrice,imgs:[],img:thumb};
+    let qty=v('qty')===''?null:Math.max(0,Math.floor(+v('qty')||0));if(!isSet&&variants.length&&variants.every(x=>x.qty!==null))qty=variants.reduce((a,x)=>a+x.qty,0);
+    const code=[...new Set(allVs.map(x=>x.code).concat(v('code').split(/[,;]+/).map(x=>x.trim())).filter(Boolean))].join(', ');
+    const thumb=await thumbOf(pm,{variants,parts}),obj={id:editing?editing.id:'',ts:editing?editing.ts:0,cat:cats[0]||'',cats,types:[...document.querySelectorAll('.ty:checked')].map(c=>c.value),code,qty,desc:{ku:v('dku'),en:v('den'),ar:v('dar')},n:{ku:v('nku')||nm,en:v('nen')||nm,ar:v('nar')||nm},price,old,sizes,colors,variants,parts,bundlePrice,imgs:[],img:thumb};
     await DB.saveProduct(obj);await DB.savePhotos(obj.id,pm,loadedKeys);
-    editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');toast(t('saved'));await render();window.scrollTo(0,0);
+    resetForm();go('products');toast(t('saved'));await render();window.scrollTo(0,0);
   }
   else if(g('#gAdm')){await DB.signIn('google',false)}
-  else if(g('[data-cpick]')){pickColor(g('[data-cpick]').dataset.cpick)}
-  else if(g('[data-cadd]')){pickColor($('cc').value)}
-  else if(g('[data-madd]')){const parts=[...new Set(['ma','mb','mc'].map(id=>$(id).value).filter(Boolean))];if(parts.length>1)pickColor(parts.join('+'))}
-  else if(g('[data-mpre]')){pickColor(g('[data-mpre]').dataset.mpre)}
-  else if(g('[data-vact]')){const i=+g('[data-vact]').dataset.vact;vAct=vAct===i?null:i;colorRefresh()}
-  else if(g('[data-vadd]')){vars.push({vid:newVid(),color:'',code:'',qty:'',szq:{},imgs:[]});vAct=vars.length-1;colorRefresh()}
-  else if(g('[data-vdel]')){const i=+g('[data-vdel]').dataset.vdel;if(vars[i].imgs.length&&!confirm(t('vDelAsk')))return;vars.splice(i,1);vAct=null;colorRefresh()}
+  else if(g('[data-cpick]')){const[k,c]=g('[data-cpick]').dataset.cpick.split(':');pickColor(k,c)}
+  else if(g('[data-cadd]')){const k=g('[data-cadd]').dataset.cadd;pickColor(k,$('cc-'+k).value)}
+  else if(g('[data-madd]')){const k=g('[data-madd]').dataset.madd,pts=[...new Set(['ma-','mb-','mc-'].map(p=>$(p+k).value).filter(Boolean))];if(pts.length>1)pickColor(k,pts.join('+'))}
+  else if(g('[data-mpre]')){const[k,m]=g('[data-mpre]').dataset.mpre.split(':');pickColor(k,m)}
+  else if(g('[data-vact]')){const[k,i]=g('[data-vact]').dataset.vact.split(':');vAct[k]=vAct[k]===+i?null:+i;colorRefresh(k)}
+  else if(g('[data-vadd]')){const k=g('[data-vadd]').dataset.vadd;(vState[k]=vState[k]||[]).push({vid:newVid(k==='main'?'v':k+'_'),color:'',code:'',qty:'',szq:{},imgs:[]});vAct[k]=vState[k].length-1;colorRefresh(k)}
+  else if(g('[data-vdel]')){const[k,i]=g('[data-vdel]').dataset.vdel.split(':'),vs=vState[k]||[];if(vs[+i]&&vs[+i].imgs.length&&!confirm(t('vDelAsk')))return;vs.splice(+i,1);vAct[k]=null;colorRefresh(k)}
   else if(g('[data-qmark]')){const on=g('[data-qmark]').dataset.qmark==='1';qHit.forEach(i=>{catDone[ckey(window.CATALOG[i])]=on});saveCD();quickRes()}
   else if(g('[data-qs]')){qs=g('[data-qs]').dataset.qs;quickRes()}
-  else if(g('[data-szfill]')){const [i,m]=g('[data-szfill]').dataset.szfill.split(':'),v=vars[+i];if(m==='copy'&&+i>0)v.szq={...vars[+i-1].szq};else{v.szq={};if(m==='out')szList.forEach(s=>v.szq[s]=0)}colorRefresh()}
-  else if(g('[data-pbtn]')){const vi=+g('[data-pbtn]').dataset.pbtn;try{const its=await navigator.clipboard.read(),fs=[];for(const it of its)for(const ty of it.types)if(ty.startsWith('image/')){const bl=await it.getType(ty);fs.push(new File([bl],'paste.'+ty.split('/')[1],{type:ty}))}
-    if(fs.length)await addFiles(fs,vi);else alert(t('pasteNone'))}catch(err){alert(t('pasteFail'))}}
-  else if(g('[data-nav=add]')||g('[data-nav=addset]')){const tg=g('[data-nav]').dataset.nav;if(editing){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[]}if(page===tg){e.preventDefault();panel()}}
+  else if(g('[data-szfill]')){const[k,i,m]=g('[data-szfill]').dataset.szfill.split(':'),vs=vState[k]||[],vv=vs[+i];if(m==='copy'&&+i>0)vv.szq={...vs[+i-1].szq};else{vv.szq={};if(m==='out')szListFor(k).forEach(s=>vv.szq[s]=0)}colorRefresh(k)}
+  else if(g('[data-pbtn]')){const[k,vi]=g('[data-pbtn]').dataset.pbtn.split(':');try{const its=await navigator.clipboard.read(),fs=[];for(const it of its)for(const ty of it.types)if(ty.startsWith('image/')){const bl=await it.getType(ty);fs.push(new File([bl],'paste.'+ty.split('/')[1],{type:ty}))}
+    if(fs.length)await addFiles(fs,k,+vi);else alert(t('pasteNone'))}catch(err){alert(t('pasteFail'))}}
+  else if(g('[data-nav=add]')||g('[data-nav=addset]')){const tg=g('[data-nav]').dataset.nav;if(editing)resetForm();if(page===tg){e.preventDefault();panel()}}
   else if(g('#saveGS')){const gs={...(S.globalSale||{}),active:$('gsActive').checked,pct:Math.max(1,Math.min(99,Math.round(+$('gsPct').value||25))),title:($('gsTitle').value||'').trim(),override:$('gsOverride').checked};
     S.globalSale=gs;await DB.saveSettings({globalSale:gs});toast(t('dSaved'));panel()}
   else if(g('#clrExcl')){const gs={...(S.globalSale||{}),exclude:[]};S.globalSale=gs;await DB.saveSettings({globalSale:gs});toast(t('dSaved'));panel()}
@@ -539,12 +558,15 @@ document.addEventListener('click',async e=>{
   else if(g('[data-qg]')){qg=g('[data-qg]').dataset.qg;quickRes()}
   else if(g('[data-szall]')){document.querySelectorAll('.sz[data-g="'+g('[data-szall]').dataset.szall+'"]').forEach(c=>c.checked=true);szSync()}
   else if(g('[data-szclr]')){document.querySelectorAll('.sz[data-g="'+g('[data-szclr]').dataset.szclr+'"]').forEach(c=>c.checked=false);szSync()}
-  else if(g('[data-pmv]')){const [vi,i,dd]=g('[data-pmv]').dataset.pmv.split(':').map(Number),L=plist(vi),j=i+dd;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];prevRefresh(vi)}}
-  else if(g('[data-pmain]')){const [vi,i]=g('[data-pmain]').dataset.pmain.split(':').map(Number),L=plist(vi);L.unshift(L.splice(i,1)[0]);prevRefresh(vi)}
-  else if(g('[data-prm]')){const [vi,i]=g('[data-prm]').dataset.prm.split(':').map(Number);plist(vi).splice(i,1);prevRefresh(vi)}
-  else if(g('#cancel')){editing=null;loadedKeys=[];imgs=[];vars=[];vAct=null;szList=[];go('products');panel()}
-  else if(g('[data-edit]')){const ed=list.find(p=>p.id===g('[data-edit]').dataset.edit),m=await loadPh(ed);editing=ed;loadedKeys=Object.keys(m);imgs=[...(m.shared||[])];
-    vars=((editing.variants&&editing.variants.length)?editing.variants:(editing.colors||[]).map(c=>({color:c,code:''}))).map(x=>({vid:x.vid||newVid(),color:x.color||'',code:x.code||'',qty:x.qty==null?'':x.qty,szq:{...(x.szq||{})},imgs:[...(m[x.vid]||[])]}));vAct=null;szList=[...(editing.sizes||[])];go(hasParts(ed)?'addset':'add');panel();window.scrollTo(0,0)}
+  else if(g('[data-pmv]')){const[k,vi,i,dd]=g('[data-pmv]').dataset.pmv.split(':'),L=plist(k,+vi),j=+i+ +dd;if(j>=0&&j<L.length){[L[+i],L[j]]=[L[j],L[+i]];prevRefresh(k,+vi)}}
+  else if(g('[data-pmain]')){const[k,vi,i]=g('[data-pmain]').dataset.pmain.split(':'),L=plist(k,+vi);L.unshift(L.splice(+i,1)[0]);prevRefresh(k,+vi)}
+  else if(g('[data-prm]')){const[k,vi,i]=g('[data-prm]').dataset.prm.split(':');plist(k,+vi).splice(+i,1);prevRefresh(k,+vi)}
+  else if(g('#cancel')){resetForm();go('products');panel()}
+  else if(g('[data-edit]')){const ed=list.find(p=>p.id===g('[data-edit]').dataset.edit),m=await loadPh(ed);editing=ed;loadedKeys=Object.keys(m);imgs=[...(m.shared||[])];szList=[...(ed.sizes||[])];
+    const mapV=arr=>(arr||[]).map(x=>({vid:x.vid||newVid(),color:x.color||'',code:x.code||'',qty:x.qty==null?'':x.qty,szq:{...(x.szq||{})},imgs:[...(m[x.vid]||[])]}));
+    if(hasParts(ed)){vState={main:[],p0:mapV(ed.parts[0].variants),p1:mapV(ed.parts[1].variants)};go('addset')}
+    else{vState={main:mapV((ed.variants&&ed.variants.length)?ed.variants:(ed.colors||[]).map(c=>({color:c,code:''}))),p0:[],p1:[]};go('add')}
+    vAct={main:null,p0:null,p1:null};pasteTarget={k:'main',vi:-1};panel();window.scrollTo(0,0)}
   else if(g('[data-del]')){if(confirm(t('sure'))){await DB.delProduct(g('[data-del]').dataset.del);render()}}
   else if(g('#mkC')){const u=users.find(x=>x.id===v('cu'));if(!u)return;await DB.createCoupon({uid:u.id,email:u.email||'',name:u.name||'',percent:Math.min(100,+v('cp')||10),note:v('cn')});await render()}
   else if(g('[data-cused]')){const c=coups.find(x=>x.id===g('[data-cused]').dataset.cused);await DB.setCoupon(c.id,{used:!c.used});await render()}
@@ -557,24 +579,24 @@ document.addEventListener('click',async e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:list,s,ph})],{type:'application/json'}));a.download='nike-family-mall-backup.json';a.click();alert(t('bkDone'))}
   }catch(err){alert(err.message)}
 });
-document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const [i,s]=ds.vsz.split(':'),vv=vars[+i];vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}if(e.target.id==='sizes')szSync();if(ds.vcode!==undefined)vars[+ds.vcode].code=e.target.value;if(ds.vqty!==undefined)vars[+ds.vqty].qty=e.target.value;if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}if(e.target.id==='ds'){discQ=e.target.value;discRefresh()}if(e.target.id==='pt0pr'||e.target.id==='pt1pr'){const sm=(+(($('pt0pr')||{}).value||0))+(+(($('pt1pr')||{}).value||0));if($('ptSum'))$('ptSum').textContent=fmt(sm)}});
+document.addEventListener('input',e=>{const ds=e.target.dataset||{};if(ds.vsz!==undefined){const[k,i,s]=ds.vsz.split(':'),vv=(vState[k]||[])[+i];if(vv){vv.szq=vv.szq||{};const x=e.target.value;if(x==='')delete vv.szq[s];else vv.szq[s]=Math.max(0,Math.floor(+x||0));const c=e.target.closest('.szcell');if(c)c.className='szcell '+(x===''?'ok':(+x===0?'out':'cnt'))}}if(e.target.id==='sizes')szSync();if(e.target.id==='pt0sz')colorRefresh('p0');if(e.target.id==='pt1sz')colorRefresh('p1');if(ds.vcode!==undefined){const[k,i]=ds.vcode.split(':');if(vState[k]&&vState[k][+i])vState[k][+i].code=e.target.value}if(ds.vqty!==undefined){const[k,i]=ds.vqty.split(':');if(vState[k]&&vState[k][+i])vState[k][+i].qty=e.target.value}if(e.target.id==='us'){uq=e.target.value;usersRefresh()}if(e.target.id==='cs')quickRes();if(e.target.id==='ls'){lq=e.target.value;$('plist').innerHTML=listRows()}if(e.target.id==='ds'){discQ=e.target.value;discRefresh()}if(e.target.id==='pt0pr'||e.target.id==='pt1pr'){const sm=(+(($('pt0pr')||{}).value||0))+(+(($('pt1pr')||{}).value||0));if($('ptSum'))$('ptSum').textContent=fmt(sm)}});
 document.addEventListener('focusin',e=>{if(e.target.id==='cs')quickRes()});
 
 let dragPi=null,dragPv=null;
-document.addEventListener('dragstart',e=>{const v=e.target.closest&&e.target.closest('.pv[data-pi]');if(v){dragPi=+v.dataset.pi;dragPv=+v.dataset.pv;if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','img')}}});
-document.addEventListener('dragover',e=>{const v=dragPi!==null&&e.target.closest&&e.target.closest('.pv[data-pi]');if(v&&+v.dataset.pv===dragPv)e.preventDefault()});
-document.addEventListener('drop',e=>{const v=e.target.closest&&e.target.closest('.pv[data-pi]');if(dragPi===null||!v||+v.dataset.pv!==dragPv)return;e.preventDefault();const to=+v.dataset.pi,L=plist(dragPv);if(to!==dragPi){L.splice(to,0,L.splice(dragPi,1)[0]);prevRefresh(dragPv)}dragPi=null});
+document.addEventListener('dragstart',e=>{const v=e.target.closest&&e.target.closest('.pv[data-pi]');if(v){dragPi=+v.dataset.pi;dragPv=v.dataset.pv;if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','img')}}});
+document.addEventListener('dragover',e=>{const v=dragPi!==null&&e.target.closest&&e.target.closest('.pv[data-pi]');if(v&&v.dataset.pv===dragPv)e.preventDefault()});
+document.addEventListener('drop',e=>{const v=e.target.closest&&e.target.closest('.pv[data-pi]');if(dragPi===null||!v||v.dataset.pv!==dragPv)return;e.preventDefault();const[k,vi]=dragPv.split(':'),to=+v.dataset.pi,L=plist(k,+vi);if(to!==dragPi){L.splice(to,0,L.splice(dragPi,1)[0]);prevRefresh(k,+vi)}dragPi=null});
 document.addEventListener('dragend',()=>{dragPi=null});
 
-document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.vcard');if(c){pasteVi=+c.dataset.vi;document.querySelectorAll('.vcard').forEach(x=>x.classList.toggle('pt',x===c))}else if(e.target.closest&&e.target.closest('#imgdrop,#prev')){pasteVi=-1;document.querySelectorAll('.vcard').forEach(x=>x.classList.remove('pt'))}});
-document.addEventListener('paste',e=>{const fs=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>/^image\//.test(f.type));if(fs.length&&($('colorbox')||$('prev'))&&!(e.target.matches&&e.target.matches('input[type=text],input:not([type]),textarea'))){e.preventDefault();addFiles(fs,pasteVi>=0&&vars[pasteVi]?pasteVi:-1)}});
-['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{const z=e.target.closest&&e.target.closest('#imgdrop,#bulkdrop,[data-vdrop]');if(!z)return;e.preventDefault();z.classList.toggle('hot',ev==='dragover');if(ev==='drop'){const fs=e.dataTransfer.files;z.id==='bulkdrop'?bulkRead(fs):(z.dataset.vdrop!==undefined?addFiles(fs,+z.dataset.vdrop):addFiles(fs))}}));
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.vcard');if(c){pasteTarget={k:c.dataset.vk,vi:+c.dataset.vi};document.querySelectorAll('.vcard').forEach(x=>x.classList.toggle('pt',x===c))}else if(e.target.closest&&e.target.closest('#imgdrop,#prev')){pasteTarget={k:'main',vi:-1};document.querySelectorAll('.vcard').forEach(x=>x.classList.remove('pt'))}});
+document.addEventListener('paste',e=>{const fs=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>/^image\//.test(f.type));if(fs.length&&($('addp')||$('prev'))&&!(e.target.matches&&e.target.matches('input[type=text],input:not([type]),textarea'))){e.preventDefault();const okV=pasteTarget.vi>=0&&vState[pasteTarget.k]&&vState[pasteTarget.k][pasteTarget.vi];addFiles(fs,okV?pasteTarget.k:'main',okV?pasteTarget.vi:-1)}});
+['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{const z=e.target.closest&&e.target.closest('#imgdrop,#bulkdrop,[data-vdrop]');if(!z)return;e.preventDefault();z.classList.toggle('hot',ev==='dragover');if(ev==='drop'){const fs=e.dataTransfer.files;if(z.id==='bulkdrop')bulkRead(fs);else if(z.dataset.vdrop!==undefined){const[k,vi]=z.dataset.vdrop.split(':');addFiles(fs,k,+vi)}else addFiles(fs,'main',-1)}}));
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop');if(z)z.classList.remove('hot')});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pw'))$('go').click()});
 document.addEventListener('change',async e=>{
   try{
   if(e.target.classList&&e.target.classList.contains('sz'))szSync();
-  if(['ma','mb','mc'].includes(e.target.id)){mixV=['ma','mb','mc'].map(id=>$(id).value);$('mixprev').style.background=cbg(mixV.filter(Boolean).join('+'))}
+  if(e.target.dataset&&e.target.dataset.mxs){const k=e.target.dataset.mxs;mixV=['ma-','mb-','mc-'].map(p=>$(p+k).value);$('mixprev-'+k).style.background=cbg(mixV.filter(Boolean).join('+'))}
   if(e.target.dataset&&e.target.dataset.dsel!==undefined){const id=e.target.dataset.dsel;e.target.checked?discSel.add(id):discSel.delete(id);const sc=$('dscnt');if(sc)sc.textContent=discSel.size;const b=$('dbulkbar');if(b)b.classList.toggle('on',discSel.size>0)}
   if(e.target.dataset&&e.target.dataset.urole){const u=users.find(x=>x.id===e.target.dataset.urole),nr=e.target.value;
     if(!u)return;if(!confirm(t('cRole')+' «'+t('r_'+nr)+'»\n\n'+(u.name||'')+' '+(u.email||''))){e.target.value=u.role||'customer';return}
@@ -583,12 +605,12 @@ document.addEventListener('change',async e=>{
     if(p){p.qty=val===''?null:Math.max(0,Math.floor(+val||0));await DB.saveProduct(p);e.target.closest('.sk').className='sk '+stCls(p);const tm=document.querySelector('[data-tm="'+p.id+'"]');if(tm)tm.textContent=tmHtml(p);e.target.value=p.qty===null?'':p.qty}}
   if(e.target.dataset&&e.target.dataset.st){const o=orders.find(x=>x.id===e.target.dataset.st);await DB.setStatus(o,e.target.value)}
   if(e.target.dataset&&e.target.dataset.cat&&e.target.files[0]){S.catImg={...(S.catImg||{}),[e.target.dataset.cat]:await readImg(e.target.files[0],e.target.dataset.cat==='hero'?1000:520)};await DB.saveSettings({catImg:S.catImg});panel();$('catMsg').textContent=t('saved')}
-  if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';await addFiles(fs)}
-  if(e.target.dataset&&e.target.dataset.vfile!==undefined){const fs=[...e.target.files],vi=+e.target.dataset.vfile;e.target.value='';await addFiles(fs,vi)}
+  if(e.target.id==='file'){const fs=[...e.target.files];e.target.value='';await addFiles(fs,'main',-1)}
+  if(e.target.dataset&&e.target.dataset.vfile!==undefined){const fs=[...e.target.files],[k,vi]=e.target.dataset.vfile.split(':');e.target.value='';await addFiles(fs,k,+vi)}
   if(e.target.dataset&&e.target.dataset.qdone!==undefined){catDone[ckey(window.CATALOG[+e.target.dataset.qdone])]=e.target.checked;saveCD();quickRes()}
   if(e.target.id==='bulkf'){const fs=[...e.target.files];e.target.value='';await bulkRead(fs)}
   if(e.target.dataset&&e.target.dataset.bassign!==undefined){const [pid,vid]=(e.target.value||'|').split('|');Object.assign(bulk[+e.target.dataset.bassign],{pid:pid||'',vid:vid||''});bulkRender()}
-  if(e.target.id==='copyf'&&e.target.value){const o=list.find(x=>x.id===e.target.value);if(o){const m=await loadPh(o);Object.keys(m).forEach(k=>m[k].forEach(s=>{if(!imgs.includes(s))imgs.push(s)}));e.target.value='';$('imgInfo').textContent=t('imgWork');await fitImgs();prevRefresh(-1)}}
+  if(e.target.id==='copyf'&&e.target.value){const o=list.find(x=>x.id===e.target.value);if(o){const m=await loadPh(o);Object.keys(m).forEach(k=>m[k].forEach(s=>{if(!imgs.includes(s))imgs.push(s)}));e.target.value='';$('imgInfo').textContent=t('imgWork');await fitImgs();prevRefresh('main',-1)}}
   if(e.target.id==='imp'&&e.target.files[0]){const d=JSON.parse(await e.target.files[0].text());for(const p of d.p){await DB.saveProduct(p);if(d.ph&&d.ph[p.id])await DB.savePhotos(p.id,d.ph[p.id])}if(d.s)await DB.saveSettings(d.s);render()}
   }catch(err){alert(err.message)}
 });
@@ -600,3 +622,4 @@ DB.onAdmin((isAdm,u)=>{
   render();
 });
 startClock();
+/* END OF admin.js */
