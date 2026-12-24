@@ -90,11 +90,10 @@ dSrcInd:['تایبەت','Custom','خاص'],dSrcGlob:['گشتی','Global','عام
 dOrig:['نرخی ئەسڵی','Original','الأصلي'],dNow:['نرخی ئێستا','Current','الحالي'],
 dNoPrice:['بێ نرخ','No price','بلا سعر'],
 dSaved:['✓ داشکاندنەکان نوێ کرانەوە','✓ Discounts updated','✓ تم تحديث الخصومات'],
-/* Clean Admin Pages + Two-Piece Set (Separate Page) */
 navAddSet:['زیادکردنی سێت (٢ پارچە)','Add 2-Piece Set','إضافة طقم (قطعتان)'],
 setTitle:['زیادکردنی سێتی دوو پارچە (سەر و بن)','Add Two-Piece Set (Top & Bottom)','إضافة طقم من قطعتين'],
 editSetTitle:['دەستکاریکردنی سێتی دوو پارچە','Edit Two-Piece Set','تعديل طقم من قطعتين'],
-setHintPage:['ئەم پەڕەیە تایبەتە بە سێتەکان (وەک تراکسووت یان تیشێرت و شۆرت). هەر پارچەیەک نرخ و قیاس و ستۆکی خۆی هەیە و کڕیار دەتوانێت بە تەنیا یان پێکەوە بیان کڕێت.','Dedicated page for two-piece sets. Each piece has its own price, sizes & stock, and customers can buy either piece alone or both together.','صفحة مخصصة للأطقم من قطعتين. لكل قطعة سعرها ومقاساتها ومخزونها، ويمكن للزبون شراؤها منفردة أو معاً.'],
+setHintPage:['ئەم پەڕەیە تایبەتە بە سێتەکان. هەر پارچەیەک ناو، نرخ، قیاس، ستۆک، ڕەنگ و وێنەی تایبەتی خۆی هەیە و کڕیار دەتوانێت بە تەنیا یان پێکەوە بیان کڕێت.','Dedicated page for two-piece sets. Each piece has its own price, sizes, stock, colors & photos, and customers can buy either alone or both together.','صفحة مخصصة للأطقم. لكل قطعة سعرها ومقاساتها وألوانها وصورها، ويمكن شراؤها منفردة أو معاً.'],
 setBadge:['٢ پارچە','2-Piece Set','قطعتان'],
 fSet:['سێت (٢ پارچە)','2-Piece Sets','أطقم (قطعتان)'],
 part1T:['پارچەی یەکەم (سەرەوە)','Piece 1 (Top)','القطعة الأولى (العلوية)'],
@@ -109,14 +108,14 @@ buyBoth:['هەردووکی پێکەوە','Both pieces (Set)','القطعتان �
 stQuick:['⚡ هەڵبژاردنی خێرا لە لیستی دووکان (ئارەزووییە)','⚡ Quick pick from shop stock (optional)','⚡ اختيار سريع من مخزون المحل (اختياري)'],
 stBasic:['١. ناو و جۆری بەرهەم','1. Name & category','1. الاسم والفئة'],
 stPrice:['٢. نرخ، کۆد و ستۆک','2. Price, code & stock','2. السعر والرمز والمخزون'],
-stPieces:['٢. پارچەکان و نرخەکان (سەرەوە و خوارەوە)','2. Pieces & pricing (Top & Bottom)','2. القطع والأسعار (علوي وسفلي)'],
+stPieces:['٢. پارچەکان، ڕەنگ و وێنەکانیان (سەرەوە و خوارەوە)','2. Pieces, colors & photos (Top & Bottom)','2. القطع والألوان والصور (علوي وسفلي)'],
 stSizes:['٣. قیاسەکان','3. Sizes','3. المقاسات'],
 stMedia:['٤. ڕەنگ و وێنەکان','4. Colors & photos','4. الألوان والصور'],
+stMediaSet:['٤. وێنە هاوبەشەکانی هەردوو پارچەکە پێکەوە (ئارەزووییە)','4. Shared outfit photos (optional)','4. صور مشتركة للقطعتين معاً (اختياري)'],
 stDesc:['٥. وەسفی بەرهەم (ئارەزووییە)','5. Description (optional)','5. الوصف (اختياري)'],
 advColors:['ڕەنگی دەستی یان تێکەڵاو (ئارەزووییە)','Custom or mixed colors (optional)','ألوان مخصصة أو مختلطة (اختياري)'],
-needPieces:'تکایە لانیکەم نرخی یەک پارچە بنووسە'
+partColorsL:['ڕەنگ و وێنەکانی ئەم پارچەیە','Colors & photos of this piece','ألوان وصور هذه القطعة']
 };
-D2.needPieces=['تکایە نرخی پارچەی یەکەم و دووەم بنووسە','Please enter prices for both pieces','يرجى إدخال سعر القطعتين'];
 Object.assign(D,D2);
 const T={ku:{},en:{},ar:{}};for(const k in D){T.ku[k]=D[k][0];T.en[k]=D[k][1];T.ar[k]=D[k][2]}
 const COLORS={black:'#111',white:'#fff',red:'#d62828',blue:'#1d6fe0',green:'#2a9d4b',grey:'#8d8d8d',beige:'#d8c3a5',navy:'#14213d'};
@@ -148,10 +147,11 @@ const effPrice=(p,s)=>effPriceInfo(p,s).price;
 const effOld=(p,s)=>effPriceInfo(p,s).old;
 const effPct=(p,s)=>effPriceInfo(p,s).pct;
 
-/* Two-Piece Set Helpers */
+/* Two-Piece Set Helpers (with independent variants, colors, sizes & stock per piece) */
 function hasParts(p){return !!(p&&Array.isArray(p.parts)&&p.parts.length>=2&&(+p.parts[0].price>0||+p.parts[1].price>0))}
 const pnamePart=pt=>(pt&&pt.n&&(pt.n[lang]||pt.n.en||pt.n.ku))||'';
-const partQty=(p,idx)=>{const s=(p&&p.qty!==undefined&&p.qty!==null&&p.qty!=='')?Math.max(0,+p.qty||0):Infinity;const pt=p&&p.parts&&p.parts[idx];const pq=(pt&&pt.qty!==undefined&&pt.qty!==null&&pt.qty!=='')?Math.max(0,+pt.qty||0):Infinity;return Math.min(s,pq)};
+const pVars=(p,idx)=>{const pt=p&&p.parts&&p.parts[idx];return(pt&&Array.isArray(pt.variants)&&pt.variants.length)?pt.variants:(p&&p.variants||[])};
+const partQty=(p,idx)=>{const s=(p&&p.qty!==undefined&&p.qty!==null&&p.qty!=='')?Math.max(0,+p.qty||0):Infinity;const pt=p&&p.parts&&p.parts[idx];const pq=(pt&&pt.qty!==undefined&&pt.qty!==null&&pt.qty!=='')?Math.max(0,+pt.qty||0):Infinity;const vs=(pt&&Array.isArray(pt.variants)&&pt.variants.length)?pt.variants:[];const vq=(vs.length&&vs.every(v=>v.qty!==undefined&&v.qty!==null&&v.qty!==''))?vs.reduce((a,v)=>a+Math.max(0,+v.qty||0),0):Infinity;return Math.min(s,pq,vq)};
 const partSold=(p,mode)=>mode==='p0'?partQty(p,0)<=0:(mode==='p1'?partQty(p,1)<=0:(partQty(p,0)<=0||partQty(p,1)<=0));
 function partPriceInfo(p,s,mode){
   if(!hasParts(p))return effPriceInfo(p,s);
