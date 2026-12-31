@@ -36,6 +36,21 @@ Object.assign(T.ku,{navOrders:'داواکارییەکان',navAdd:'زیادکر�
 Object.assign(T.en,{navOrders:'Orders',navAdd:'Add product',navProducts:'My products',navPhotos:'Bulk photos',navCoupons:'Coupons',navUsers:'Users',navSettings:'Settings',navShop:'View website',vSizes:'Sizes of this color',szAllOk:'All available',szAllOut:'All sold out',szCopy:'Same as previous',szLegend:'Empty = available · 0 = sold out',pasteBtn:'📋 Paste photo',pasteTip:'Ctrl+V',pasteNone:'No image in clipboard',pasteFail:'Use Ctrl+V.',szFirst:'First set sizes above.'});
 Object.assign(T.ar,{navOrders:'الطلبات',navAdd:'إضافة منتج',navProducts:'منتجاتي',navPhotos:'صور بالجملة',navCoupons:'القسائم',navUsers:'المستخدمون',navSettings:'الإعدادات',navShop:'عرض الموقع',vSizes:'مقاسات هذا اللون',szAllOk:'الكل متوفر',szAllOut:'الكل نفذ',szCopy:'مثل السابق',szLegend:'فارغ = متوفر · 0 = نفذ',pasteBtn:'📋 لصق صورة',pasteTip:'Ctrl+V',pasteNone:'لا توجد صورة',pasteFail:'استخدم Ctrl+V.',szFirst:'حدّد المقاسات أولاً.'});
 
+/* Crisp Lucide-style SVG icons for the Glassy Sidebar Dock */
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONS={
+  orders:ic('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>'),
+  add:ic('<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>'),
+  addset:ic('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'),
+  products:ic('<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'),
+  discounts:ic('<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'),
+  photos:ic('<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'),
+  coupons:ic('<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2m0 10v2m0-8v2"/>'),
+  users:ic('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  settings:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+  shop:ic('<path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/>')
+};
+
 let page='products',szList=[],role='owner',ufilter='all',uq='',bulk=[],bulkNote='',bulkBusy=false,qs='all',qHit=[],optNote='',optBusy=false,loadedKeys=[];
 let vState={main:[],p0:[],p1:[]},vAct={main:null,p0:null,p1:null},pasteTarget={k:'main',vi:-1};
 let discQ='',discF='all',discSel=new Set(),discBusy=false,visits={today:0,total:0};
@@ -54,9 +69,12 @@ function saveCD(){try{localStorage.setItem('nfm_catdone',JSON.stringify(catDone)
 const PERM={products:['owner','admin','staff'],orders:['owner','admin','staff'],discounts:['owner','admin'],settings:['owner','admin'],coupons:['owner','admin'],users:['owner','admin'],roles:['owner']};
 const can=k=>!DB.live||(PERM[k]||[]).includes(role);
 const isTeam=u=>['owner','admin','staff'].includes(u.role);
-const meBar=()=>`<div class="panel me dash-greet"><div><small>${t('greetAdm')}</small><h2>👋 ${esc((gUser&&gUser.displayName)||(gUser&&gUser.email&&gUser.email.split('@')[0])||t('admin'))}</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${DB.live?`<span class="rb r-${role}">${t('r_'+role)}</span><button class="pill" data-out="1">${t('logout')}</button>`:''}</div></div>`;
+const meBar=()=>`<div class="panel me dash-greet"><div><small>${t('greetAdm')}</small><h2>👋 ${esc((gUser&&gUser.displayName)||(gUser&&gUser.email&&gUser.email.split('@')[0])||t('admin'))}</h2></div>
+  <div class="dash-actions">
+    ${can('products')?`<a href="#add" class="pill ${page==='add'?'on':''}" data-nav="add">＋ ${t('navAdd')}</a><a href="#addset" class="pill ${page==='addset'?'on':''}" data-nav="addset">＋ ${t('navAddSet')}</a>`:''}
+    ${DB.live?`<span class="rb r-${role}">${t('r_'+role)}</span><button class="pill" data-out="1">${t('logout')}</button>`:''}
+  </div></div>`;
 
-/* Glassy Dashboard V2 KPIs + SVG Area Chart & Donut Chart */
 function dashChartsHtml(){
   const rev=orders.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+(+o.total||0),0);
   const pend=orders.filter(o=>o.status==='pending').length;
@@ -109,7 +127,7 @@ function usersRows(){
     <br><small>🆕 ${t('uJoined')}: ${u.ts?fdt(u.ts):'—'}</small><br><small>🔑 ${t('uLast')}: ${u.lastLogin?fdt(u.lastLogin)+' · '+ago(u.lastLogin):'—'} · ×${u.loginCount||0}</small>${u.provider?` <small class="pv">${u.provider==='google.com'?'Google':'Email'}</small>`:''}<br><small>🧾 ${t('ordersN')}: ${nOrd}</small>${blk&&u.statusAt?`<br><small class="bad">⛔ ${esc(u.statusBy||'')} · ${fdt(u.statusAt)}</small>`:''}</div>
     <div class="uact">${can('roles')&&!self?`<select data-urole="${esc(u.id)}">${['customer','staff','admin'].map(r=>`<option value="${r}" ${(u.role||'customer')===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select>`:''}${canBlock?`<button class="pill ${blk?'':'danger'}" data-ublock="${esc(u.id)}">${blk?t('unblock'):t('block')}</button>`:''}${can('roles')&&!self?`<button class="pill" data-udel="${esc(u.id)}">${t('del')}</button>`:''}</div></div>`}).join(''):`<p class="msg">${t('qNone')}</p>`;
 }
-const usersPanel=()=>`<div class="panel"><h2>👥 ${t('users')} (<span id="ucnt">${users.length}</span>)</h2><div class="ustats" id="ustats">${ustats()}</div>
+const usersPanel=()=>`<div class="panel"><h2>${ICONS.users ? `<span class="hicon">${t('users')}</span>`:t('users')} (<span id="ucnt">${users.length}</span>)</h2><div class="ustats" id="ustats">${ustats()}</div>
   <details class="rhelp"><summary>${t('rolesInfo')}</summary><ul>${['owner','admin','staff','customer','blocked'].map(r=>`<li><span class="rb r-${r}">${t('r_'+r)}</span> ${t('d_'+r)}</li>`).join('')}</ul></details>
   <input id="us" type="search" placeholder="${t('uSearch')}" value="${esc(uq)}" autocomplete="off">
   <div class="qg">${[['all','uAll'],['team','uTeamF'],['cust','uCust'],['blocked','uBlockedF']].map(([k,l])=>`<button type="button" class="chip ${k===ufilter?'on':''}" data-uf="${k}">${t(l)}</button>`).join('')}</div>
@@ -201,7 +219,7 @@ async function optimizeRun(){const before=dataKB(),res=$('optres'),heavy=list.fi
     const m=await loadPh(p);for(const k in m)m[k]=await fitList(m[k]);await DB.savePhotos(p.id,m);p.imgs=[];p.img=await thumbOf(m,p);await DB.saveProduct(p,true);n++}
   if(can('settings')&&S.catImg&&Object.keys(S.catImg).length){const ci={};for(const k in S.catImg){const x=S.catImg[k];ci[k]=x?await reenc(x,k==='hero'?900:360,.7):''}await DB.saveSettings({catImg:ci});S.catImg=ci}
   await render();optNote=n||true?(n?t('optDone').replace('{n}',n).replace('{a}',before).replace('{b}',dataKB()):t('optNone')):'';const r=$('optres');if(r)r.innerHTML=`<p class="msg okk">${optNote}</p>`;const k=document.querySelector('#optp .ustats');if(k)k.innerHTML=`<div><b>${dataKB()} KB</b><small>${t('optSize')}</small></div><div><b>${list.filter(isHeavy).length}</b><small>${t('optHeavy')}</small></div>`}
-const bulkPanel=()=>`<div class="panel" id="bulkp"><h2>📸 ${t('bulkT')}</h2><small>${t('bulkHint')}</small>
+const bulkPanel=()=>`<div class="panel" id="bulkp"><h2>${t('bulkT')}</h2><small>${t('bulkHint')}</small>
   <div class="drop" id="bulkdrop"><b>📷 ${t('bulkDrop')}</b><input type="file" id="bulkf" accept="image/*" multiple></div>
   <div class="mode"><label><input type="radio" name="bm" value="add" checked> ${t('bulkAdd')}</label><label><input type="radio" name="bm" value="rep"> ${t('bulkRep')}</label></div>
   <div id="bulkres"></div></div>`;
@@ -246,7 +264,7 @@ function discountsPanel(){
   const exclCnt=(gs.exclude||[]).filter(id=>list.some(p=>p.id===id)).length;
   const globOnCnt=gs.active?list.filter(p=>effPriceInfo(p,S).src==='global').length:0;
   return`<div class="panel dcard">
-    <h2>🏷 ${t('gsTitle')}</h2>
+    <h2>${t('gsTitle')}</h2>
     <small>${t('gsHint')}</small>
     <div class="dgrid">
       <label class="dswitch"><input type="checkbox" id="gsActive" ${gs.active?'checked':''}><span><b>${t('gsActive')}</b></span></label>
@@ -265,7 +283,7 @@ function discountsPanel(){
     </div>
   </div>
   <div class="panel">
-    <h2>🔎 ${t('indTitle')} (<span id="dcnt">${discFiltered().length} / ${list.length}</span>)</h2>
+    <h2>${t('indTitle')} (<span id="dcnt">${discFiltered().length} / ${list.length}</span>)</h2>
     <small>${t('indHint')}</small>
     <input id="ds" type="search" placeholder="${t('dSearchPh')}" value="${esc(discQ)}" autocomplete="off">
     <div class="qg">
@@ -412,23 +430,23 @@ function productStudio(p,isSet){
 
   const stepPrice=isSet?`<div class="step"><h3><i>2</i>${t('stPieces')}</h3>
     <small>${t('setHintPage')}</small>
-    <div class="part-box"><b>👕 ${t('part1T')}</b>
+    <div class="part-box"><b>${t('part1T')}</b>
       <div class="g3"><input id="pt0ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p0.n?.ku)}"><input id="pt0en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p0.n?.en)}"><input id="pt0ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p0.n?.ar)}"></div>
       <div class="g3">
         <div><label>${t('partPrice')}</label><input id="pt0pr" type="number" min="0" step="0.01" value="${p0.price||''}"></div>
         <div><label>${t('partQtyL')}</label><input id="pt0qt" type="number" min="0" step="1" placeholder="—" value="${p0.qty==null?'':p0.qty}"></div>
         <div><label>${t('partSz')}</label><input id="pt0sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p0.sizes||[]).join(', '))}"></div>
       </div>
-      <label>🎨 ${t('partColorsL')} (${t('part1T')})</label><div id="colorbox-p0">${colorUI('p0')}</div>
+      <label>${t('partColorsL')} (${t('part1T')})</label><div id="colorbox-p0">${colorUI('p0')}</div>
     </div>
-    <div class="part-box"><b>👖 ${t('part2T')}</b>
+    <div class="part-box"><b>${t('part2T')}</b>
       <div class="g3"><input id="pt1ku" dir="rtl" placeholder="${t('nKu')}" value="${esc(p1.n?.ku)}"><input id="pt1en" dir="ltr" placeholder="${t('nEn')}" value="${esc(p1.n?.en)}"><input id="pt1ar" dir="rtl" placeholder="${t('nAr')}" value="${esc(p1.n?.ar)}"></div>
       <div class="g3">
         <div><label>${t('partPrice')}</label><input id="pt1pr" type="number" min="0" step="0.01" value="${p1.price||''}"></div>
         <div><label>${t('partQtyL')}</label><input id="pt1qt" type="number" min="0" step="1" placeholder="—" value="${p1.qty==null?'':p1.qty}"></div>
         <div><label>${t('partSz')}</label><input id="pt1sz" dir="ltr" placeholder="S, M, L, XL" value="${esc((p1.sizes||[]).join(', '))}"></div>
       </div>
-      <label>🎨 ${t('partColorsL')} (${t('part2T')})</label><div id="colorbox-p1">${colorUI('p1')}</div>
+      <label>${t('partColorsL')} (${t('part2T')})</label><div id="colorbox-p1">${colorUI('p1')}</div>
     </div>
     <div class="part-sum">${t('bothSum')}: <b id="ptSum">${fmt(sum)}</b></div>
     <div class="g3">
@@ -463,13 +481,13 @@ function productStudio(p,isSet){
     </div></details>`;
 
   return`<div class="panel addp" id="addp" data-isset="${isSet?1:0}">
-    <h2>${isSet?'👕👖':'➕'} ${title}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
+    <h2>${title}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
     ${stepQuick}${stepBasic}${stepPrice}${stepSizes}${stepMedia}${stepDesc}
     <div class="savebar"><p id="err" style="color:#ff6b6b"></p><div style="display:flex;gap:8px"><button class="btn" id="save" style="flex:1">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>
   </div>`;
 }
 
-const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
+const couponsPanel=()=>`<div class="panel"><h2>${t('coupons')}</h2>
   <label>${t('customer')}</label><select id="cu">${users.map(u=>`<option value="${esc(u.id)}">${esc(u.name||'')} · ${esc(u.email||'')}</option>`).join('')}</select>
   <label>${t('percent')}</label><input id="cp" type="number" min="1" max="100" value="10">
   <label>${t('noteC')}</label><input id="cn">
@@ -478,11 +496,11 @@ const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
   <div><button class="pill" data-cused="${esc(c.id)}">${c.used?'↩':t('used')}</button><button class="pill" data-cdel="${esc(c.id)}">${t('del')}</button></div></div>`).join('')}</div>`;
 const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#34d399"></p></div>`;
 
-const NAV=[['orders','🧾','navOrders','orders',1],['add','➕','navAdd','products'],['addset','👕👖','navAddSet','products'],['products','📦','navProducts','products'],['discounts','🏷','navDiscounts','discounts'],['photos','📸','navPhotos','products'],['coupons','🎟','navCoupons','coupons',1],['users','👥','navUsers','users',1],['settings','⚙️','navSettings','settings']];
+const NAV=[['orders','orders','navOrders','orders',1],['add','add','navAdd','products'],['addset','addset','navAddSet','products'],['products','products','navProducts','products'],['discounts','discounts','navDiscounts','discounts'],['photos','photos','navPhotos','products'],['coupons','coupons','navCoupons','coupons',1],['users','users','navUsers','users',1],['settings','settings','navSettings','settings']];
 const navOK=n=>(!n[4]||DB.live)&&can(n[3]);
 function routeNow(){const h=(location.hash||'').slice(1);if(NAV.some(n=>n[0]===h&&navOK(n)))page=h;else if(!NAV.some(n=>n[0]===page&&navOK(n))){const f=NAV.find(navOK);page=f?f[0]:'products'}}
 function go(p){page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}}
-const navHtml=()=>`<nav class="anav">${NAV.filter(navOK).map(n=>`<a href="#${n[0]}" class="${page===n[0]?'on':''}" data-nav="${n[0]}"><span class="ni">${n[1]}</span><b>${t(n[2])}</b>${n[0]==='orders'?'<i class="nbadge" id="nbadge"></i>':''}</a>`).join('')}<a class="shoplink" href="index.html"><span class="ni">🛍</span><b>${t('navShop')}</b></a></nav>`;
+const navHtml=()=>`<nav class="anav">${NAV.filter(navOK).map(n=>`<a href="#${n[0]}" class="${page===n[0]?'on':''}" data-nav="${n[0]}"><span class="ni">${ICONS[n[1]]||''}</span><b>${t(n[2])}</b>${n[0]==='orders'?'<i class="nbadge" id="nbadge"></i>':''}</a>`).join('')}<a class="shoplink" href="index.html"><span class="ni">${ICONS.shop}</span><b>${t('navShop')}</b></a></nav>`;
 const ordersPanel=()=>`<div class="panel" id="dashCharts">${dashChartsHtml()}</div><div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`;
 const listPanel=()=>`<div class="panel">
    <div class="ustats"><div><b>${visits.today}</b><small>👁 ${t('vToday')}</small></div><div><b>${visits.total}</b><small>🌐 ${t('vTotal')}</small></div><div><b>${list.length}</b><small>📦 ${t('list')}</small></div></div>
