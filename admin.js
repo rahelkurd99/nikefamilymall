@@ -1,4 +1,6 @@
-Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)'});Object.assign(T.en,{google:'Sign in with Google (Gmail)'});Object.assign(T.ar,{google:'تسجيل الدخول عبر Google (Gmail)'});
+Object.assign(T.ku,{google:'چوونەژوورەوە بە Google (Gmail)',greetAdm:'بەخێربێیت،',revTotal:'کۆی فرۆش',ordTotal:'داواکارییەکان',chart7d:'ئاماری ٧ ڕۆژی ڕابردوو',chartStatus:'دابەشبوونی دۆخی داواکارییەکان'});
+Object.assign(T.en,{google:'Sign in with Google (Gmail)',greetAdm:'Good to see you,',revTotal:'Total Revenue',ordTotal:'Orders',chart7d:'Last 7 days activity',chartStatus:'Order status breakdown'});
+Object.assign(T.ar,{google:'تسجيل الدخول عبر Google (Gmail)',greetAdm:'أهلاً بك،',revTotal:'إجمالي المبيعات',ordTotal:'الطلبات',chart7d:'نشاط آخر 7 أيام',chartStatus:'توزيع حالة الطلبات'});
 Object.assign(T.ku,{g_clothes:'جلوبەرگ',g_shoes:'پێڵاو (٢٩ - ٤٥)',g_kids:'منداڵان (تەمەن)',selAll:'هەموو',clr:'پاککردنەوە',szCustom:'قیاسی تر (بە کۆما جیا بکەرەوە)',catsL:'جۆرەکان (دەتوانیت چەند دانەیەک هەڵبژێریت)',descL:'وەسفی بەرهەم / نووسینی زیاتر (ئارەزووییە)',dKu:'وەسف بە کوردی',dEn:'وەسف بە ئینگلیزی',dAr:'وەسف بە عەرەبی',needCat:'تکایە لانیکەم یەک جۆر هەڵبژێرە'});
 Object.assign(T.en,{g_clothes:'Clothes',g_shoes:'Shoes (29 - 45)',g_kids:'Kids (age)',selAll:'All',clr:'Clear',szCustom:'Other sizes (separate with commas)',catsL:'Categories (you can pick more than one)',descL:'Product description / more details (optional)',dKu:'Description in Kurdish',dEn:'Description in English',dAr:'Description in Arabic',needCat:'Please pick at least one category'});
 Object.assign(T.ar,{g_clothes:'ملابس',g_shoes:'أحذية (29 - 45)',g_kids:'أطفال (العمر)',selAll:'الكل',clr:'مسح',szCustom:'مقاسات أخرى (افصل بينها بفواصل)',catsL:'الفئات (يمكنك اختيار أكثر من فئة)',descL:'وصف المنتج / تفاصيل أكثر (اختياري)',dKu:'الوصف بالكردية',dEn:'الوصف بالإنجليزية',dAr:'الوصف بالعربية',needCat:'يرجى اختيار فئة واحدة على الأقل'});
@@ -52,7 +54,49 @@ function saveCD(){try{localStorage.setItem('nfm_catdone',JSON.stringify(catDone)
 const PERM={products:['owner','admin','staff'],orders:['owner','admin','staff'],discounts:['owner','admin'],settings:['owner','admin'],coupons:['owner','admin'],users:['owner','admin'],roles:['owner']};
 const can=k=>!DB.live||(PERM[k]||[]).includes(role);
 const isTeam=u=>['owner','admin','staff'].includes(u.role);
-const meBar=()=>DB.live?`<div class="panel me"><span>👤 <b dir="ltr">${esc(gUser&&gUser.email||'')}</b></span> <span class="rb r-${role}">${t('r_'+role)}</span><button class="pill" data-out="1">${t('logout')}</button></div>`:'';
+const meBar=()=>`<div class="panel me dash-greet"><div><small>${t('greetAdm')}</small><h2>👋 ${esc((gUser&&gUser.displayName)||(gUser&&gUser.email&&gUser.email.split('@')[0])||t('admin'))}</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${DB.live?`<span class="rb r-${role}">${t('r_'+role)}</span><button class="pill" data-out="1">${t('logout')}</button>`:''}</div></div>`;
+
+/* Glassy Dashboard V2 KPIs + SVG Area Chart & Donut Chart */
+function dashChartsHtml(){
+  const rev=orders.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+(+o.total||0),0);
+  const pend=orders.filter(o=>o.status==='pending').length;
+  const days=Array.from({length:7},(_,i)=>{const ts=Date.now()-(6-i)*864e5,p=_parts(ts);return{key:p.year+'-'+String(p.month).padStart(2,'0')+'-'+String(p.day).padStart(2,'0'),lbl:p.day+'/'+p.month,val:0}});
+  orders.filter(o=>o.status!=='cancelled').forEach(o=>{const p=_parts(o.ts||0),k=p.year+'-'+String(p.month).padStart(2,'0')+'-'+String(p.day).padStart(2,'0'),d=days.find(x=>x.key===k);if(d)d.val+=(+o.total||0)});
+  const mx=Math.max(10,...days.map(d=>d.val)),W=360,H=120,pts=days.map((d,i)=>[14+i*((W-28)/6), H-24-(d.val/mx)*(H-38)]);
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area=line+` L${pts[pts.length-1][0].toFixed(1)},${H-20} L${pts[0][0].toFixed(1)},${H-20} Z`;
+  const sts=[['pending','#f59e0b'],['approved','#3b82f6'],['completed','#10b981'],['cancelled','#ef4444']];
+  const cnts=sts.map(([k,col])=>({k,col,n:orders.filter(o=>o.status===k).length})),tot=Math.max(1,orders.length);
+  let off=0;const C=2*Math.PI*36;
+  const rings=cnts.map(c=>{const len=(c.n/tot)*C,el=`<circle cx="48" cy="48" r="36" fill="none" stroke="${c.col}" stroke-width="11" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`;off+=len;return el}).join('');
+  return`<div class="ustats">
+    <div><b>${fmt(rev)}</b><small>💰 ${t('revTotal')}</small></div>
+    <div><b>${orders.length}</b><small>🧾 ${t('ordTotal')}${pend?` (${pend} ${t('s_pending')})`:''}</small></div>
+    <div><b>${visits.today} / ${visits.total}</b><small>👁 ${t('vToday')}</small></div>
+    <div><b>${list.length}</b><small>📦 ${t('list')}</small></div>
+  </div>
+  <div class="dash-charts">
+    <div class="chart-card"><b>📈 ${t('chart7d')}</b>
+      <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+        <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff5514" stop-opacity=".48"/><stop offset="100%" stop-color="#ff5514" stop-opacity="0"/></linearGradient></defs>
+        <path d="${area}" fill="url(#gArea)"/>
+        <path d="${line}" fill="none" stroke="#ff7a3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#fff" stroke="#ff5514" stroke-width="2"/><text x="${p[0].toFixed(1)}" y="${H-4}" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="9">${days[i].lbl}</text>`).join('')}
+      </svg>
+    </div>
+    <div class="chart-card"><b>📊 ${t('chartStatus')}</b>
+      <div class="donut-wrap">
+        <svg viewBox="0 0 96 96" style="width:104px;height:104px;flex:none">
+          <circle cx="48" cy="48" r="36" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="11"/>
+          <g transform="rotate(-90 48 48)">${orders.length?rings:''}</g>
+          <text x="48" y="53" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${orders.length}</text>
+        </svg>
+        <div class="donut-leg">${cnts.map(c=>`<span><i style="background:${c.col}"></i>${t('s_'+c.k)}: <b>${c.n}</b></span>`).join('')}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
 const ustats=()=>{const n=Date.now(),d=864e5;return[[t('vToday'),visits.today],[t('vTotal'),visits.total],[t('uAllN'),users.length],[t('uNew'),users.filter(u=>u.ts>n-d).length],[t('uActive'),users.filter(u=>u.lastLogin>n-d).length],[t('uTeam'),users.filter(isTeam).length],[t('uBlockedN'),users.filter(u=>u.status==='blocked').length]].map(([l,c])=>`<div><b>${c}</b><small>${l}</small></div>`).join('')};
 function usersRows(){
   const q=uq.trim().toLowerCase(),me=gUser?gUser.uid:'';
@@ -320,22 +364,22 @@ async function render(){
     if(S&&S.catDone)catDone=Object.assign({},catDone,S.catDone);
     if(DB.live){users=can('users')?await DB.users():[];coups=can('coupons')?await DB.coupons():[]}
     panel();
-  }catch(e){console.error(e);app.innerHTML='<div class="panel"><p style="color:#d62828">'+esc(e.message)+'</p></div>'}
+  }catch(e){console.error(e);app.innerHTML='<div class="panel"><p style="color:#ff6b6b">'+esc(e.message)+'</p></div>'}
 }
 function loginView(){
-  app.innerHTML=`<div class="panel">${gUser?`<p style="color:#d62828">${t('noAccess')}</p>`:''}
+  app.innerHTML=`<div class="panel" style="max-width:460px;margin:40px auto">${gUser?`<p style="color:#ff6b6b">${t('noAccess')}</p>`:''}
    ${DB.live?`<label>${t('email')}</label><input id="em" type="email" dir="ltr" autocomplete="username">`:`<p>${t('demo')}</p>`}
-   <label>${t('pass')}</label><input type="password" id="pw" autocomplete="current-password"><p id="err" style="color:#d62828"></p>
+   <label>${t('pass')}</label><input type="password" id="pw" autocomplete="current-password"><p id="err" style="color:#ff6b6b"></p>
    <button class="btn" id="go">${t('login')}</button>${DB.live?`<button class="btn alt" id="gAdm" type="button">${t('google')}</button>`:''}${gUser?`<button class="btn alt" id="out">${t('logout')}</button>`:''}</div>`;
 }
 const ordersHtml=()=>orders.length?orders.map(o=>`<div class="ord ${o.status==='pending'?'fresh':''}">
   <div class="row"><b>${esc(o.name||o.email)}</b><small>${new Date(o.ts).toLocaleString()}</small></div>
-  <small dir="ltr">${esc(o.email)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></small>
+  <small dir="ltr">${esc(o.email)} · <a href="tel:${esc(o.phone)}" style="color:#93c5fd">${esc(o.phone)}</a></small>
   ${o.note?`<div>📍 ${esc(o.note)}</div>`:''}
   <ul>${(o.items||[]).map(i=>`<li>${esc((i.n&&(i.n[lang]||i.n.en))||'')} · ${esc(i.size)} · ${cname(i.color)}${i.code?' · <b dir="ltr">'+esc(i.code)+'</b>':''} · ×${i.qty} · ${fmt(i.price*i.qty)}</li>`).join('')}</ul>
   <div class="row"><b>${fmt(o.total)}</b>${o.coupon?`<small>🎟 ${esc(o.coupon)} (-${o.percent}%)</small>`:''}
   <select data-st="${esc(o.id)}">${['pending','approved','completed','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${t('s_'+s)}</option>`).join('')}</select></div></div>`).join(''):'<p class="msg">—</p>';
-function ordersCount(){const n=orders.filter(o=>o.status==='pending').length,c=$('ocnt'),bd=$('nbadge');if(bd)bd.textContent=n||'';if(c)c.textContent=n?`(${n} ${t('s_pending')})`:'';document.title=(n?`(${n}) `:'')+'Admin'}
+function ordersCount(){const n=orders.filter(o=>o.status==='pending').length,c=$('ocnt'),bd=$('nbadge'),dc=$('dashCharts');if(bd)bd.textContent=n||'';if(c)c.textContent=n?`(${n} ${t('s_pending')})`:'';if(dc)dc.innerHTML=dashChartsHtml();document.title=(n?`(${n}) `:'')+'Admin'}
 
 const plist=(k,vi)=>vi<0?imgs:((vState[k]&&vState[k][vi])?vState[k][vi].imgs:[]);
 const prevHtml=(k='main',vi=-1)=>{const L=plist(k,vi);return L.map((s,i)=>`<div class="pv" draggable="true" data-pv="${k}:${vi}" data-pi="${i}"><div class="thumb" style="background-image:url(${s})"></div><button type="button" class="x" data-prm="${k}:${vi}:${i}" aria-label="remove">×</button>
@@ -418,10 +462,10 @@ function productStudio(p,isSet){
       <div><label>${t('dAr')}</label><textarea id="dar" dir="rtl" rows="3">${esc(p?.desc?.ar)}</textarea></div>
     </div></details>`;
 
-  return`<div class="panel addp" data-isset="${isSet?1:0}">
+  return`<div class="panel addp" id="addp" data-isset="${isSet?1:0}">
     <h2>${isSet?'👕👖':'➕'} ${title}</h2>${p?`<small class="tm">${tmHtml(p)}</small>`:''}<small>${t('optHint')}</small>
     ${stepQuick}${stepBasic}${stepPrice}${stepSizes}${stepMedia}${stepDesc}
-    <div class="savebar"><p id="err" style="color:#d62828"></p><div style="display:flex;gap:8px"><button class="btn" id="save" style="flex:1">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>
+    <div class="savebar"><p id="err" style="color:#ff6b6b"></p><div style="display:flex;gap:8px"><button class="btn" id="save" style="flex:1">${t('save')}</button>${p?`<button class="btn alt" id="cancel">${t('cancel')}</button>`:''}</div></div>
   </div>`;
 }
 
@@ -432,14 +476,14 @@ const couponsPanel=()=>`<div class="panel"><h2>🎟 ${t('coupons')}</h2>
   <button class="btn" id="mkC">${t('create')}</button>
   ${coups.map(c=>`<div class="row"><div><b dir="ltr">${esc(c.id)}</b><br><small>${esc(c.name||'')} · ${esc(c.email||'')}</small></div><small>-${c.percent}% ${esc(c.note||'')}</small>
   <div><button class="pill" data-cused="${esc(c.id)}">${c.used?'↩':t('used')}</button><button class="pill" data-cdel="${esc(c.id)}">${t('del')}</button></div></div>`).join('')}</div>`;
-const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#2a9d4b"></p></div>`;
+const catPanel=()=>`<div class="panel"><h2>${t('catPhotos')}</h2><div class="prevs">${['hero','p1','p2',...CATS].map(c=>{const cm=(S.catImg||{})[c],im=cm||DEFIMG[c];return`<div style="display:grid;gap:4px;justify-items:center"><b>${t(c)}</b><div class="pv"><div class="thumb" style="width:80px;height:80px;${im?`background-image:url(${im})`:''}"></div>${cm?`<button class="x" data-catrm="${c}">×</button>`:''}</div><input type="file" accept="image/*" data-cat="${c}" style="width:110px"></div>`}).join('')}</div><p id="catMsg" style="color:#34d399"></p></div>`;
 
 const NAV=[['orders','🧾','navOrders','orders',1],['add','➕','navAdd','products'],['addset','👕👖','navAddSet','products'],['products','📦','navProducts','products'],['discounts','🏷','navDiscounts','discounts'],['photos','📸','navPhotos','products'],['coupons','🎟','navCoupons','coupons',1],['users','👥','navUsers','users',1],['settings','⚙️','navSettings','settings']];
 const navOK=n=>(!n[4]||DB.live)&&can(n[3]);
 function routeNow(){const h=(location.hash||'').slice(1);if(NAV.some(n=>n[0]===h&&navOK(n)))page=h;else if(!NAV.some(n=>n[0]===page&&navOK(n))){const f=NAV.find(navOK);page=f?f[0]:'products'}}
 function go(p){page=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}}
 const navHtml=()=>`<nav class="anav">${NAV.filter(navOK).map(n=>`<a href="#${n[0]}" class="${page===n[0]?'on':''}" data-nav="${n[0]}"><span class="ni">${n[1]}</span><b>${t(n[2])}</b>${n[0]==='orders'?'<i class="nbadge" id="nbadge"></i>':''}</a>`).join('')}<a class="shoplink" href="index.html"><span class="ni">🛍</span><b>${t('navShop')}</b></a></nav>`;
-const ordersPanel=()=>`<div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`;
+const ordersPanel=()=>`<div class="panel" id="dashCharts">${dashChartsHtml()}</div><div class="panel"><h2>${t('orders')} <span id="ocnt"></span></h2><div id="orders" style="display:grid;gap:10px">${ordersHtml()}</div></div>`;
 const listPanel=()=>`<div class="panel">
    <div class="ustats"><div><b>${visits.today}</b><small>👁 ${t('vToday')}</small></div><div><b>${visits.total}</b><small>🌐 ${t('vTotal')}</small></div><div><b>${list.length}</b><small>📦 ${t('list')}</small></div></div>
    <h2>${t('list')} (<span id="lcnt">${list.length}</span>)</h2>
@@ -448,7 +492,7 @@ const listPanel=()=>`<div class="panel">
    <div class="qg">${['all','men','women','kids'].map(g=>`<button type="button" class="chip g-${g} ${g===lg?'on':''}" data-lg="${g}">${g==='all'?t('stAll'):t(g)}</button>`).join('')}</div>
    <div id="plist">${listRows()}</div></div>`;
 const songPanel=()=>`<div class="panel"><h2>♫ ${t('yt')}</h2><input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${esc(S.yt)}">
-   <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#2a9d4b"></p></div>`;
+   <button class="btn" id="saveSong">${t('save')}</button><p id="songMsg" style="color:#34d399"></p></div>`;
 const setPanel=()=>{const L=DB.live,th=S.theme||'';return `<div class="panel"><h2>${t('set')}</h2>
    <label>${t('themeL')}</label>
    <div class="themes">${[['','🛍','th_def'],['xmas','🎄','th_xmas'],['bf','🖤','th_bf'],['ny','🎆','th_ny']].map(([k,ic,lb])=>`<button type="button" class="thc th-${k||'def'} ${th===k?'on':''}" data-theme="${k}"><span>${ic}</span><b>${t(lb)}</b></button>`).join('')}</div>
@@ -460,7 +504,7 @@ const setPanel=()=>{const L=DB.live,th=S.theme||'';return `<div class="panel"><h
    <label>${t('addr')}</label><input id="addr" value="${esc(S.addr)}">
    <label>${t('hours')}</label><input id="hrs" value="${esc(S.hours)}">
    ${L?'':`<label>${t('newPass')}</label><input id="np" type="password">`}
-   <button class="btn" id="saveSet">${t('save')}</button><p id="setMsg" style="color:#2a9d4b"></p>
+   <button class="btn" id="saveSet">${t('save')}</button><p id="setMsg" style="color:#34d399"></p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exp">${t('exp')}</button>
    <label class="btn alt">${t('imp')}<input type="file" id="imp" accept=".json" hidden></label>
    <button class="btn danger" id="out">${t('logout')}</button></div></div>`};
@@ -477,7 +521,7 @@ const pageHtml=()=>{switch(page){
   default:return''}};
 function panel(){
   routeNow();const L=DB.live;
-  app.innerHTML=`<div class="adm">${navHtml()}<div class="amain page-${page}">${meBar()}${L?'':`<div class="panel" style="background:#fff4e5">${t('demo')}</div>`}${pageHtml()}</div></div>`;
+  app.innerHTML=`<div class="adm">${navHtml()}<div class="amain page-${page}">${meBar()}${L?'':`<div class="panel" style="background:rgba(245,158,11,.15);border-color:rgba(251,191,36,.4)">${t('demo')}</div>`}${pageHtml()}</div></div>`;
   ordersCount();quickRes();imgInfo();bulkRender();
 }
 window.addEventListener('hashchange',()=>{if(ok){routeNow();panel();window.scrollTo(0,0)}});
