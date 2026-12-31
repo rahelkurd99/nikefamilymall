@@ -1,4 +1,4 @@
-/* style.css - Glassy V2 (Apple VisionOS / Liquid Glass Storefront & Dashboard) */
+/* style.css - Glassy V2 (Apple VisionOS / Liquid Glass Storefront, Menus & Dashboard) */
 :root{
   --body:"Vazirmatn","Noto Sans Arabic","Poppins",Tahoma,sans-serif;
   --head:"Reem Kufi","Vazirmatn","Poppins",sans-serif;
@@ -6,10 +6,10 @@
   --bg:#0e1117;
   --card:rgba(255,255,255,.08);
   --glass:rgba(255,255,255,.09);
-  --glass2:rgba(255,255,255,.15);
-  --gborder:rgba(255,255,255,.22);
-  --gblur:blur(24px) saturate(165%);
-  --gshadow:0 18px 46px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.24);
+  --glass2:rgba(255,255,255,.16);
+  --gborder:rgba(255,255,255,.24);
+  --gblur:blur(26px) saturate(175%);
+  --gshadow:0 20px 50px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28);
   --accent:#ff5514;
   --emerald:#10b981;
   --line:rgba(255,255,255,.16);
@@ -17,7 +17,7 @@
   --txt:#f6f7fb;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px;overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:hidden;max-width:100%}
 body{
   font-family:var(--body);color:var(--txt);line-height:1.55;overflow-x:clip;overflow-anchor:none;max-width:100vw;position:relative;-webkit-font-smoothing:antialiased;
   background:
@@ -41,32 +41,43 @@ img,svg,iframe,video{max-width:100%}
 h1,h2,.logo,.big{font-family:var(--head);font-weight:700}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] .logo{letter-spacing:1px;font-weight:400}
 
-/* Glass Announcement + Frosted Header + Clock */
+/* Floating Glass Header, Pill Navigation Menu & Clock */
 .announce{background:linear-gradient(90deg,rgba(255,85,20,.25),rgba(255,255,255,.08),rgba(255,85,20,.25));backdrop-filter:blur(14px);color:#fff;text-align:center;padding:8px 12px;font-weight:700;font-size:.86rem;letter-spacing:.3px;border-bottom:1px solid var(--gborder)}
-header{background:rgba(16,19,27,.62);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 5vw;position:sticky;top:0;z-index:15;flex-wrap:wrap;border-bottom:1px solid var(--gborder);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+header{
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 18px;margin:12px 4vw 0;border-radius:24px;position:sticky;top:10px;z-index:15;flex-wrap:wrap;
+  border:1px solid rgba(255,255,255,.28);box-shadow:var(--gshadow);
+}
 .lg{display:inline-block;width:1.4em;height:1.4em;vertical-align:middle;color:inherit}
 .lg svg,.lg img{width:100%;height:100%;display:block;object-fit:contain}
 header .lg img,#splash .lg img,.marq .lg img,footer .lg img,.hero .lg img,.cat .lg img{filter:invert(1)}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.35rem;letter-spacing:.6px;text-decoration:none;color:#fff;direction:ltr}
-.logo .lg{width:40px;height:32px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.28rem;letter-spacing:.6px;text-decoration:none;color:#fff;direction:ltr}
+.logo .lg{width:38px;height:30px}
 .logo b{color:var(--accent)}
-.nclock{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid var(--gborder);border-radius:14px;padding:4px 12px;direction:ltr;color:#fff;backdrop-filter:blur(12px)}
-.nclock .lg{width:20px;height:20px}
+.nclock{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;direction:ltr;color:#fff}
+.nclock .lg{width:18px;height:18px}
 .nclock .ct{display:grid;line-height:1}
-.nclock .t{font-family:'Bebas Neue','Poppins',sans-serif;font-size:1.45rem;letter-spacing:1px}
+.nclock .t{font-family:'Bebas Neue','Poppins',sans-serif;font-size:1.35rem;letter-spacing:1px}
 .nclock .t i{font-style:normal;animation:blink 1s steps(2,start) infinite}
-.nclock .d{font-size:.62rem;opacity:.75;white-space:nowrap}
-.nclock .sbar{width:3px;height:24px;border-radius:3px;background:var(--accent);animation:pls 2s ease-in-out infinite}
+.nclock .d{font-size:.6rem;opacity:.75;white-space:nowrap}
+.nclock .sbar{width:3px;height:20px;border-radius:3px;background:var(--accent);animation:pls 2s ease-in-out infinite}
 @keyframes blink{50%{opacity:.15}}@keyframes pls{50%{opacity:.35}}
-.nav{display:flex;gap:18px}
-.nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.92rem;font-weight:600;transition:color .2s}
-.nav a:hover{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.4)}
+
+/* Glass Pill Navigation Menu (Storefront) */
+.nav{display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px;backdrop-filter:blur(12px)}
+.nav a{color:rgba(255,255,255,.84);text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 15px;border-radius:999px;white-space:nowrap;transition:all .22s cubic-bezier(.22,1,.36,1)}
+.nav a:hover{background:rgba(255,255,255,.94);color:#111;box-shadow:0 4px 16px rgba(255,255,255,.26);transform:translateY(-1px)}
+
 .tools{display:flex;gap:8px;align-items:center}
-.lang{display:flex;border:1px solid var(--gborder);background:rgba(255,255,255,.07);border-radius:12px;overflow:hidden}
-.lang button{background:none;border:0;color:#fff;padding:6px 11px;font-size:.85rem;transition:background .2s}
-.lang button.on{background:rgba(255,255,255,.92);color:#111;font-weight:700}
-.cartbtn{background:rgba(255,255,255,.92);color:#111;border:0;border-radius:12px;padding:7px 14px;font-weight:700;transition:transform .2s,box-shadow .2s}
-.cartbtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,255,255,.2)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.22);border-radius:999px;padding:3px;gap:2px}
+.lang button{background:none;border:0;color:rgba(255,255,255,.85);padding:5px 11px;border-radius:999px;font-size:.82rem;font-weight:600;transition:all .2s}
+.lang button.on{background:rgba(255,255,255,.95);color:#111;font-weight:700;box-shadow:0 2px 10px rgba(255,255,255,.2)}
+.cartbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 15px;font-weight:700;backdrop-filter:blur(12px);transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.cartbtn:hover{background:rgba(255,255,255,.95);color:#111;transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,255,255,.2)}
+#openCart{background:linear-gradient(135deg,var(--accent),#ff7a3d);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 6px 18px rgba(255,85,20,.3)}
+#openCart:hover{color:#fff;box-shadow:0 10px 24px rgba(255,85,20,.45)}
 
 /* Glass Buttons, Chips, Pills */
 .btn{background:linear-gradient(135deg,var(--accent),#ff7a3d);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:12px 26px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 26px rgba(255,85,20,.32);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
@@ -80,8 +91,8 @@ header .lg img,#splash .lg img,.marq .lg img,footer .lg img,.hero .lg img,.cat .
 .chip:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
 .chip.on{background:#fff;color:#111;border-color:#fff;box-shadow:0 6px 18px rgba(255,255,255,.22)}
 .chip i{font-style:normal;opacity:.75;margin-inline-start:5px;font-size:.82em}
-.pill{border:1px solid var(--gborder);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:6px 12px;margin:2px;font-weight:600;backdrop-filter:blur(10px);transition:all .18s}
-.pill:hover{background:rgba(255,255,255,.2)}
+.pill{border:1px solid var(--gborder);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 14px;margin:2px;font-weight:600;backdrop-filter:blur(10px);transition:all .18s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.pill:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
 .pill.on{background:#fff;color:#111;border-color:#fff}
 .pill.danger{background:#dc2626;color:#fff;border-color:#ef4444}
 .linkb{background:none;border:0;color:#ff8954;text-decoration:underline;padding:4px;font-weight:600}
@@ -116,8 +127,8 @@ html:not(.js) #splash{animation:splashFail .4s 5s forwards}
 @keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(160deg)}}
 
 /* Glass Hero Card + Marquee */
-.hero{padding:22px 5vw 0}
-.hero-card{position:relative;overflow:hidden;background:rgba(255,255,255,.08);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);color:#fff;border-radius:28px;display:grid;grid-template-columns:1.1fr .9fr;min-height:410px;border:1px solid var(--gborder);box-shadow:var(--gshadow)}
+.hero{padding:20px 4vw 0}
+.hero-card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.04));backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);color:#fff;border-radius:28px;display:grid;grid-template-columns:1.1fr .9fr;min-height:410px;border:1px solid var(--gborder);box-shadow:var(--gshadow)}
 .hero-text{position:relative;z-index:1;padding:44px 4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;min-width:0}
 .hero-text h1{font-size:clamp(2rem,5.5vw,4rem);line-height:1.12;max-width:15ch;overflow-wrap:anywhere}
 html[lang=en] .hero h1{font-size:clamp(2.8rem,7vw,5rem)}
@@ -137,7 +148,7 @@ html[lang=en] .hero h1{font-size:clamp(2.8rem,7vw,5rem)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* Sections, Fresh Strip, Categories, Promos */
-.sec{padding:36px 5vw 8px}
+.sec{padding:36px 4vw 8px}
 .sec h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:14px}
 .shophead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px}
@@ -212,8 +223,8 @@ html[lang=en] .hero h1{font-size:clamp(2.8rem,7vw,5rem)}
 .card.sk .info i:last-child{width:55%}
 @keyframes shim{to{background-position:-300% 0}}
 
-/* Offer, Features, Location, Footer (Glass Panels) */
-.offer{margin:36px 5vw 0;background:linear-gradient(135deg,rgba(255,85,20,.42),rgba(230,50,10,.35));backdrop-filter:var(--gblur);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:26px;padding:40px 6vw;text-align:center;position:relative;overflow:hidden;box-shadow:var(--gshadow)}
+/* Offer, Features, Location, Footer */
+.offer{margin:36px 4vw 0;background:linear-gradient(135deg,rgba(255,85,20,.42),rgba(230,50,10,.35));backdrop-filter:var(--gblur);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:26px;padding:40px 6vw;text-align:center;position:relative;overflow:hidden;box-shadow:var(--gshadow)}
 .offer h2{font-size:clamp(1.5rem,4vw,2.4rem)}
 .offer .big{font-size:clamp(1.8rem,6vw,3.4rem);margin:8px 0}
 .offer p{max-width:50ch;margin-inline:auto}
@@ -340,7 +351,7 @@ footer .disc{grid-column:1/-1;text-align:center;font-size:.85rem;color:var(--mut
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:rgba(255,255,255,.94);color:#111;padding:10px 22px;border-radius:999px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* Seasonal Themes (Compatible with Glassy V2) */
+/* Seasonal Themes */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
 #fx span{position:absolute;top:-30px;animation:fxfall linear infinite;color:#fff;text-shadow:0 1px 4px #0004}
 #fx span.snowdot{border-radius:50%;background:#fff;box-shadow:0 0 6px #fff8;text-shadow:none}
@@ -348,7 +359,7 @@ body[data-theme=bf] #fx span{color:#f5b800;text-shadow:0 0 6px #000a;font-weight
 @keyframes fxfall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(24px,55vh,0) rotate(180deg)}100%{transform:translate3d(-10px,112vh,0) rotate(360deg)}}
 
 body[data-theme=xmas]{--accent:#d0112b;background:radial-gradient(circle at 18% 18%,rgba(208,17,43,.28),transparent 42%),radial-gradient(circle at 82% 24%,rgba(212,175,55,.2),transparent 44%),linear-gradient(160deg,#071f14,#0f3d28 55%,#082317)}
-body[data-theme=xmas] header{background:rgba(9,36,23,.76);border-bottom:1.5px solid rgba(212,175,55,.55)}
+body[data-theme=xmas] header{background:rgba(9,36,23,.76);border-color:rgba(212,175,55,.55)}
 body[data-theme=xmas] header .logo::after{content:'';display:inline-block;width:26px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M12 32C15 14 31 4 49 8c6 1 9 8 7 15-4-4-11-3-16 2-8-3-19-2-28 7z' fill='%23d0112b'/%3E%3Ccircle cx='53' cy='23' r='6.5' fill='%23fff'/%3E%3Crect x='7' y='28' width='36' height='10' rx='5' transform='rotate(-8 25 33)' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 body[data-theme=xmas] .hero-card{border-color:rgba(191,230,255,.55)}
 body[data-theme=xmas] .hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:18px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0h200v7c-12 6-22 2-32 7-10 5-18-1-28 3-11 4-20-3-32 1-11 4-22-4-34 0-12 4-20-3-34 1-12 3-24-4-40-1V0z' fill='%23dff3ff' opacity='.88'/%3E%3Cpath d='M0 0h200v4c-15 4-28 1-42 5-14 3-24-2-38 2-15 3-26-2-42 1-15 3-28-2-44 1-12 2-24-1-34 1V0z' fill='%23ffffff'/%3E%3C/svg%3E") top/100% 100% no-repeat}
@@ -361,40 +372,50 @@ body[data-theme=bf] .hero-text::before{content:'BLACK FRIDAY';display:inline-blo
 body[data-theme=ny]{--accent:#d4a017;background:radial-gradient(circle at 75% 25%,rgba(212,160,23,.24),transparent 45%),#0d0e26}
 body[data-theme=ny] .hero-text::before{content:'🎆 HAPPY NEW YEAR 🎆';display:block;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;color:#ffd24c;margin-bottom:6px}
 
-/* ================= GLASSY DASHBOARD V2 (ADMIN) ================= */
-.wrap{max-width:1280px;margin:24px auto;padding:0 18px;display:grid;gap:20px}
-.adm{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
-.anav{position:sticky;top:82px;display:grid;gap:6px;background:var(--glass);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);border:1px solid var(--gborder);border-radius:22px;padding:12px;box-shadow:var(--gshadow)}
-.anav a{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:14px;font-weight:600;color:rgba(255,255,255,.82);text-decoration:none;transition:all .18s}
-.anav a:hover{background:rgba(255,255,255,.12);color:#fff}
-.anav a.on{background:#fff;color:#111;box-shadow:0 6px 18px rgba(255,255,255,.22)}
-.anav .ni{font-size:1.1rem}
-.nbadge{margin-inline-start:auto;background:var(--accent);color:#fff;border-radius:99px;padding:0 8px;font-style:normal;font-size:.76rem}
+/* ================= GLASSY DASHBOARD V2 (ADMIN DOCK & WORKSPACE) ================= */
+.wrap{max-width:1300px;margin:22px auto;padding:0 18px;display:grid;gap:20px}
+.adm{display:grid;grid-template-columns:258px minmax(0,1fr);gap:22px;align-items:start}
+.anav{
+  position:sticky;top:86px;display:grid;gap:7px;
+  background:linear-gradient(165deg,rgba(255,255,255,.15),rgba(255,255,255,.05));
+  backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid rgba(255,255,255,.28);border-radius:26px;padding:12px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.35);
+}
+.anav a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:16px;font-weight:600;color:rgba(255,255,255,.84);text-decoration:none;transition:all .22s cubic-bezier(.22,1,.36,1)}
+.anav .ni{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);flex:none;transition:all .22s}
+.anav .ni svg{width:18px;height:18px}
+.anav a:hover{background:rgba(255,255,255,.13);color:#fff;transform:translateX(-3px)}
+html[lang=en] .anav a:hover{transform:translateX(3px)}
+.anav a.on{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,255,255,.86));color:#111;box-shadow:0 10px 26px rgba(255,255,255,.22);transform:none}
+.anav a.on .ni{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(255,85,20,.42)}
+.nbadge{margin-inline-start:auto;background:var(--accent);color:#fff;border-radius:99px;padding:1px 8px;font-style:normal;font-size:.76rem;box-shadow:0 2px 8px rgba(255,85,20,.4)}
 .nbadge:empty{display:none}
-.shoplink{margin-top:6px;border-top:1px solid var(--line);padding-top:12px!important;color:#ff8450!important}
+.shoplink{margin-top:8px;background:rgba(16,185,129,.16)!important;border:1px solid rgba(16,185,129,.35);color:#a7f3d0!important}
+.shoplink .ni{background:rgba(16,185,129,.25);border-color:rgba(16,185,129,.45);color:#6ee7b7}
 .amain{display:grid;gap:18px;min-width:0;animation:glassIn .35s cubic-bezier(.22,1,.36,1)}
 @keyframes glassIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.panel{background:var(--glass);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);border:1px solid var(--gborder);border-radius:22px;padding:22px;display:grid;gap:14px;box-shadow:var(--gshadow)}
+.panel{background:var(--glass);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);border:1px solid var(--gborder);border-radius:24px;padding:22px;display:grid;gap:14px;box-shadow:var(--gshadow)}
 .panel input,.panel select,.panel textarea{padding:10px 13px;border:1px solid var(--gborder);border-radius:12px;width:100%;background:rgba(255,255,255,.09);color:#fff;transition:border-color .18s,background .18s}
 .panel input::placeholder,.panel textarea::placeholder{color:rgba(255,255,255,.45)}
 .panel input:focus,.panel select:focus,.panel textarea:focus{border-color:#fff;background:rgba(255,255,255,.14);outline:none}
 .panel label{font-weight:600;font-size:.9rem;display:block;margin-bottom:4px;color:rgba(255,255,255,.88)}
 .panel small{color:var(--muted)}
 .me{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.me .pill{margin-inline-start:auto}
-.rb{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.15);color:#fff}
+.rb{display:inline-block;padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.15);color:#fff}
 .rb.r-owner{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#111}.rb.r-admin{background:#3b82f6;color:#fff}.rb.r-staff{background:#10b981;color:#fff}.rb.r-blocked{background:#ef4444;color:#fff}
 
-/* Glass Dashboard Stats & Charts */
+/* Glass Dashboard Greeting, Action Pills, Stats & Charts */
 .ustats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
-.ustats div{background:rgba(255,255,255,.08);border:1px solid var(--gborder);border-radius:18px;padding:14px;text-align:center;display:grid;gap:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .22s}
-.ustats div:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.ustats div{background:rgba(255,255,255,.08);border:1px solid var(--gborder);border-radius:18px;padding:14px;text-align:center;display:grid;gap:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:transform .22s}
+.ustats div:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
 .ustats b{font-size:1.5rem;color:#fff}
 .ustats small{color:var(--muted);font-size:.82rem}
-.dash-greet{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.dash-greet h2{font-size:clamp(1.4rem,3vw,2rem);margin:0}
+.dash-greet{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.dash-greet h2{font-size:clamp(1.4rem,3vw,1.95rem);margin:0}
+.dash-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dash-charts{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.chart-card{background:rgba(255,255,255,.07);border:1px solid var(--gborder);border-radius:18px;padding:16px;display:grid;gap:10px}
+.chart-card{background:rgba(255,255,255,.07);border:1px solid var(--gborder);border-radius:20px;padding:16px;display:grid;gap:10px}
 .chart-card svg{width:100%;height:auto;display:block}
 .donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
 .donut-leg{display:grid;gap:6px;font-size:.84rem}
@@ -525,26 +546,27 @@ body[data-theme=ny] .hero-text::before{content:'🎆 HAPPY NEW YEAR 🎆';displa
 /* Responsive */
 @media(max-width:860px){
   .adm,.dash-charts{grid-template-columns:1fr}
-  .anav{position:static;display:flex;overflow-x:auto}
-  .anav a{white-space:nowrap}
-  .shoplink{margin-top:0;border-top:0;padding-top:11px!important}
+  .anav{position:static;display:flex;overflow-x:auto;border-radius:20px;padding:8px}
+  .anav a{white-space:nowrap;padding:8px 12px}
+  .anav a:hover{transform:none}
+  .shoplink{margin-top:0;padding-top:8px!important}
   .pdpgrid{grid-template-columns:1fr}
   .gal{position:static;padding:14px 4vw}
 }
 @media(max-width:760px){
   .hero-card{grid-template-columns:1fr}
   .hero-img{order:-1;min-height:200px;border-inline-start:0;border-block-end:1px solid var(--gborder)}
-  .nav{order:3;width:100%;overflow-x:auto;gap:14px;padding-bottom:4px}
+  .nav{order:3;width:100%;overflow-x:auto;gap:4px}
 }
 @media(max-width:640px){
-  header{padding:10px 4vw;gap:8px}
-  .logo{font-size:1.05rem}
-  .logo .lg{width:32px;height:26px}
+  header{margin:8px 3vw 0;border-radius:18px;top:8px;padding:9px 12px;gap:8px}
+  .logo{font-size:1.02rem}
+  .logo .lg{width:30px;height:24px}
   .nclock .d,.nclock .sbar{display:none}
-  .lang button{padding:5px 8px;font-size:.82rem}
-  .cartbtn{padding:6px 10px;font-size:.86rem}
-  .hero,.sec{padding-inline:4vw}
-  .offer{margin-inline:4vw}
+  .lang button{padding:4px 8px;font-size:.78rem}
+  .cartbtn{padding:6px 10px;font-size:.82rem}
+  .hero,.sec{padding-inline:3.5vw}
+  .offer{margin-inline:3.5vw}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .promos,.vgrid,.g2,.g3{grid-template-columns:1fr}
   .cat .circ{width:88px;height:88px}
